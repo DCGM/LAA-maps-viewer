@@ -47,6 +47,7 @@ add_executable(viewer WIN32
   src/sortfilterproxymodel.cpp
   src/uploader.cpp
   src/worker.cpp
+  src/screenshotsteps.cpp
   viewer.rc
   ${RESOURCES}
   ${TS_FILES}
