@@ -1,9 +1,9 @@
-import QtQuick 2.9
-import QtQuick.Layouts 1.3
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import Qt.labs.folderlistmodel 2.2
-import cz.mlich 1.0
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+import QtQuick.Dialogs
+import Qt.labs.folderlistmodel
+import cz.mlich
 import "functions.js" as F
 import "geom.js" as G
 import "csv.js" as CSVJS
@@ -54,7 +54,7 @@ ApplicationWindow {
         Menu {
             //% "&File"
             title: qsTrId("main-file-menu")
-            MenuItem {
+            Action {
                 //% "&Settings"
                 text: qsTrId("main-file-menu-settings")
                 onTriggered: {
@@ -62,7 +62,7 @@ ApplicationWindow {
                 }
                 shortcut: "Ctrl+E"
             }
-            MenuItem {
+            Action {
                 //% "&Refresh application"
                 text: qsTrId("main-file-menu-refresh-application")
                 enabled: (pathConfiguration.selectedCompetition != "")
@@ -73,7 +73,7 @@ ApplicationWindow {
                 }
                 shortcut: "F5"//"Ctrl+W"
             }
-            MenuItem {
+            Action {
                 //% "E&xit"
                 text: qsTrId("main-file-menu-exit")
                 onTriggered: {
@@ -99,7 +99,7 @@ ApplicationWindow {
             property bool resultsFileExist: false;
             property bool startListExist: false;
 
-            MenuItem {
+            Action {
                 //% "Evaluate all"
                 text: qsTrId("main-results-menu-evaluate-all");
                 onTriggered: {
@@ -111,7 +111,7 @@ ApplicationWindow {
                 shortcut: "Ctrl+R"
             }
 
-            MenuItem {
+            Action {
                 //% "Export result&s"
                 text: qsTrId("main-results-menu-export-final-results");
                 onTriggered: exportFinalResults();
@@ -119,7 +119,7 @@ ApplicationWindow {
                 shortcut: "Ctrl+X"
             }
 
-            MenuItem {
+            Action {
                 //% "&Show results"
                 text: qsTrId("main-results-menu-show-results")
                 onTriggered: showResults();
@@ -127,7 +127,7 @@ ApplicationWindow {
                 shortcut: "Ctrl+P"
             }
 
-            MenuItem {
+            Action {
                 //% "Show start &list"
                 text: qsTrId("main-results-menu-show-start-list")
                 onTriggered: showStartList();
@@ -139,20 +139,20 @@ ApplicationWindow {
         Menu {
             //% "&Map"
             title: qsTrId("main-map-menu")
-            ExclusiveGroup {
+            ActionGroup {
                 id: mapTypeExclusive
             }
 
-            MenuItem {
+            Action {
                 id: mapNone
                 //% "&None"
                 text: qsTrId("main-map-menu-none")
                 checkable: true;
-                exclusiveGroup: mapTypeExclusive
+                ActionGroup.group: mapTypeExclusive
                 onTriggered: {
                     config.set("v2_mapTypeExclusive", "main-map-menu-none");
                 }
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         map.url = "";
                         map.url_subdomains = [];
@@ -164,17 +164,17 @@ ApplicationWindow {
 
                 shortcut: "Ctrl+1"
             }
-            MenuItem {
+            Action {
                 id: mapLocal
                 //% "&Local"
                 text: qsTrId("main-map-menu-local")
                 checkable: true;
-                exclusiveGroup: mapTypeExclusive
+                ActionGroup.group: mapTypeExclusive
                 onTriggered: {
                     console.log("Cached OSM")
                     config.set("v2_mapTypeExclusive", "main-map-menu-local");
                 }
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         setLocalPath()
 
@@ -203,16 +203,16 @@ ApplicationWindow {
 
 
             }
-            MenuItem {
+            Action {
                 id: mapOsm
                 //% "&OSM Mapnik"
                 text: qsTrId("main-map-menu-osm")
                 checkable: true;
-                exclusiveGroup: mapTypeExclusive
+                ActionGroup.group: mapTypeExclusive
                 onTriggered: {
                     config.set("v2_mapTypeExclusive", "main-map-menu-osm");
                 }
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         map.url = "https://%(s)d.tile.openstreetmap.org/%(zoom)d/%(x)d/%(y)d.png";
                         map.url_subdomains = ['a','b', 'c'];
@@ -227,16 +227,16 @@ ApplicationWindow {
                 shortcut: "Ctrl+3"
 
             }
-            MenuItem {
+            Action {
                 id: mapGoogleRoadmap
                 //% "Google &Roadmap"
                 text: qsTrId("main-map-menu-google-roadmap")
                 checkable: true;
-                exclusiveGroup: mapTypeExclusive
+                ActionGroup.group: mapTypeExclusive
                 onTriggered: {
                     config.set("v2_mapTypeExclusive", "main-map-menu-google-roadmap");
                 }
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         map.url = "https://%(s)d.google.com/vt/lyrs=m@248407269&hl=x-local&x=%(x)d&y=%(y)d&z=%(zoom)d&s=Galileo"
                         map.url_subdomains = ['mt0','mt1','mt2','mt3']
@@ -250,16 +250,16 @@ ApplicationWindow {
 
             }
 
-            MenuItem {
+            Action {
                 id: mapGoogleTerrain
                 //% "Google &Terrain"
                 text: qsTrId("main-map-menu-google-terrain")
                 checkable: true;
-                exclusiveGroup: mapTypeExclusive
+                ActionGroup.group: mapTypeExclusive
                 onTriggered: {
                     config.set("v2_mapTypeExclusive", "main-map-menu-google-terrain");
                 }
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         map.url = "https://%(s)d.google.com/vt/lyrs=t,r&x=%(x)d&y=%(y)d&z=%(zoom)d"
                         map.url_subdomains = ['mt0','mt1','mt2','mt3']
@@ -272,16 +272,16 @@ ApplicationWindow {
                 shortcut: "Ctrl+5"
             }
 
-            MenuItem {
+            Action {
                 id: mapGoogleSatelite
                 //% "Google &Satellite"
                 text: qsTrId("main-map-menu-google-satellite")
-                exclusiveGroup: mapTypeExclusive
+                ActionGroup.group: mapTypeExclusive
                 checkable: true;
                 onTriggered: {
                     config.set("v2_mapTypeExclusive", "main-map-menu-google-satellite");
                 }
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         map.url = 'https://%(s)d.google.com/vt/lyrs=s&x=%(x)d&y=%(y)d&z=%(zoom)d';
                         map.url_subdomains = ['mt0','mt1','mt2','mt3']
@@ -294,17 +294,17 @@ ApplicationWindow {
                 shortcut: "Ctrl+6"
             }
 
-            MenuItem {
+            Action {
                 id: mapCustom
                 //% "Custom tile layer"
                 text: qsTrId("main-map-menu-custom-tile-layer")
-                exclusiveGroup: mapTypeExclusive
+                ActionGroup.group: mapTypeExclusive
                 checkable: true;
                 onTriggered: {
                     config.set("v2_mapTypeExclusive", "main-map-menu-custom-tile-layer");
                 }
 
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         mapurl_dialog.open();
                         map.url_subdomains = [];
@@ -316,14 +316,14 @@ ApplicationWindow {
                 shortcut: "Ctrl+7"
             }
 
-            MenuItem {
+            Action {
                 //% "Databáze letišť"
                 text: qsTrId("main-map-menu-databaze-letist")
-                exclusiveGroup: mapTypeExclusive
+                ActionGroup.group: mapTypeExclusive
                 checkable: true;
                 property string homePath: QStandardPathsHomeLocation+"/Maps/DL/"
                 property string binPath: QStandardPathsApplicationFilePath +"/../Maps/DL/"
-                visible: file_reader.is_dir_and_exists_local(binPath) || file_reader.is_dir_and_exists_local(homePath)
+                enabled: file_reader.is_dir_and_exists_local(binPath) || file_reader.is_dir_and_exists_local(homePath)
                 onTriggered: {
 
                     map.url_subdomains = [];
@@ -347,21 +347,21 @@ ApplicationWindow {
             }
 
 
-            ExclusiveGroup {
+            ActionGroup {
                 id: mapTypeSecondaryExclusive
             }
 
-            MenuItem {
+            Action {
                 id: airspaceOff
                 //% "Airspace Off"
                 text: qsTrId("main-map-menu-airspace-off")
-                exclusiveGroup: mapTypeSecondaryExclusive
+                ActionGroup.group: mapTypeSecondaryExclusive
                 checkable: true;
                 checked: true;
                 onTriggered: {
                     config.set("v2_mapTypeSecondaryExclusive", "main-map-menu-airspace-off");
                 }
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         map.airspaceUrl = ""
                         map.mapAirspaceVisible = false;
@@ -370,16 +370,16 @@ ApplicationWindow {
                 }
             }
 
-            MenuItem {
+            Action {
                 id: airspaceProsoar
                 //% "Airspace (skylines.aero)"
                 text: qsTrId("main-map-menu-airspace-prosoar")
-                exclusiveGroup: mapTypeSecondaryExclusive
+                ActionGroup.group: mapTypeSecondaryExclusive
                 checkable: true;
                 onTriggered: {
                     config.set("v2_mapTypeSecondaryExclusive", "main-map-menu-airspace-prosoar");
                 }
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         map.airspaceUrl = "https://skylines.aero/mapproxy/tiles/1.0.0/airspace+airports/EPSG3857/%(zoom)d/%(x)d/%(y)d.png"
                         map.mapAirspaceVisible = true;
@@ -388,16 +388,16 @@ ApplicationWindow {
                 }
             }
 
-            MenuItem {
+            Action {
                 id: airspaceLocal
                 //% "Airspace (local)"
                 text: qsTrId("main-map-menu-airspace-local")
-                exclusiveGroup: mapTypeSecondaryExclusive
+                ActionGroup.group: mapTypeSecondaryExclusive
                 checkable: true;
                 onTriggered: {
                     config.set("v2_mapTypeSecondaryExclusive", "main-map-menu-airspace-local");
                 }
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     if (checked) {
                         setLocalPath();
                     }
@@ -426,27 +426,13 @@ ApplicationWindow {
 
             }
 
-            MenuItem {
-                visible: false;
-                id: loadGfwMenuItem
-                //% "Load &gfw image"
-                text: qsTrId("main-map-menu-gfw")
-                checkable:  true;
-                onTriggered: {
-                    if (checked) {
-                        gfwDialog.show();
-
-                    }
-                    console.log("gfw + gif")
-                }
-            }
         }
 
         Menu {
             //% "&View"
             title: qsTrId("main-view-menu")
 
-            MenuItem {
+            Action {
                 //% "Select position"
                 text: qsTrId("main-view-menu-mark-position")
                 onTriggered: map.triggerSelectPosition();
@@ -454,7 +440,7 @@ ApplicationWindow {
                 shortcut: "Space"
             }
 
-            MenuItem {
+            Action {
                 //% "Center to position"
                 text: qsTrId("main-view-menu-zoom-to-position")
                 onTriggered: map.setCenterLatLon(map.currentPositionLat, map.currentPositionLon)
@@ -462,37 +448,37 @@ ApplicationWindow {
                 enabled: (igc.count > 0);
             }
 
-            MenuItem {
+            Action {
                 //% "&Zoom to track"
                 text: qsTrId("main-view-menu-zoom-to-points")
                 onTriggered: map.pointsInBounds();
                 shortcut: "Ctrl+0"
             }
 
-            MenuItem {
+            Action {
                 //% "Zoom &in"
                 text: qsTrId("main-view-menu-zoom-in")
                 onTriggered: map.zoomIn();
                 shortcut: "Ctrl++"
             }
-            MenuItem {
+            Action {
                 //% "Zoom &out"
                 text: qsTrId("main-view-menu-zoom-out")
                 onTriggered: map.zoomOut();
                 shortcut: "Ctrl+-"
             }
-            MenuItem {
+            Action {
                 id: mainViewMenuRuler;
                 //% "&Ruler"
                 text: qsTrId("main-view-menu-ruler")
                 checkable: true;
                 checked: map.showRuler
-                onCheckedChanged: {
+                onCheckedChanged: (checked) => {
                     map.showRuler = checked
 
                 }
             }
-            MenuItem {
+            Action {
                 id: mainViewMenuClipIgc
                 //% "Clip GPS log"
                 text: qsTrId("main-view-menu-clip-igc")
@@ -503,7 +489,7 @@ ApplicationWindow {
                 }
             }
 
-            MenuItem {
+            Action {
                 id: mainViewMenuTables
                 //% "&Contestants"
                 text: qsTrId("main-view-menu-contestants")
@@ -516,7 +502,7 @@ ApplicationWindow {
                 }
             }
 
-            MenuItem {
+            Action {
                 id: mainViewMenuAltChart
                 //% "&Altitude profile"
                 text: qsTrId("main-view-menu-altchart")
@@ -529,7 +515,7 @@ ApplicationWindow {
                 }
             }
 
-            MenuItem {
+            Action {
                 id: mainViewMenuCategoryCountersStatusBar
                 //% "Contestant &counters"
                 text: qsTrId("main-view-menu-category-counters-sb")
@@ -541,7 +527,7 @@ ApplicationWindow {
                     config.set("v2_mainViewMenuCategoryCountersStatusBar_checked", checked ? "yes" : "no");
                 }
             }
-            MenuItem {
+            Action {
                 id: mainViewMenuCompetitionPropertyStatusBar
                 //% "Competition &details"
                 text: qsTrId("main-view-menu-comp-property-sb")
@@ -558,7 +544,7 @@ ApplicationWindow {
         Menu {
             //% "&Help"
             title: qsTrId("main-help-menu")
-            MenuItem {
+            Action {
                 //% "&About"
                 text: qsTrId("main-help-menu-about")
                 onTriggered: aboutDialog.show()
@@ -571,7 +557,7 @@ ApplicationWindow {
 
         id: selectCompetitionOnlineDialog
 
-        onRefreshDataDownloaded: {
+        onRefreshDataDownloaded: (csvString) => {
 
             reloadContestants(csvString);
             selectCompetitionOnlineDialog.close();
@@ -605,18 +591,18 @@ ApplicationWindow {
 
     FileDialog {
         id: exportFileDialog;
-        selectExisting: false;
+        fileMode: FileDialog.SaveFile
 
         nameFilters: [
             "Keyhole Markup Language (*.kml)",
             "GPS exchange Format (*.gpx)",
         ]
         onAccepted: {
-            var str = String(fileUrl);
+            var str = String(selectedFile);
             if (str.match(/\.kml$/)) {
-                exportKml(fileUrl);
+                exportKml(selectedFile);
             } else if (str.match(/\.gpx$/)) {
-                exportGpx(fileUrl);
+                exportGpx(selectedFile);
             } else {
                 console.error("unsupported file format (please add file extension)")
             }
@@ -732,7 +718,7 @@ ApplicationWindow {
         id: igcChooseDialog
         datamodel: igcFolderModel
         cm: contestantsListModel
-        onChoosenFilename: {
+        onChoosenFilename: (filename, filePath) => {
 
             contestantsListModel.changeLisModel(crow, "filename", filename);
 
@@ -747,7 +733,7 @@ ApplicationWindow {
 
         property bool menuVisible: false
 
-        MenuItem {
+        Action {
             //% "Create crew"
             text: qsTrId("scorelist-table-menu-append-contestant")
             enabled: (tracks !== undefined)
@@ -789,7 +775,7 @@ ApplicationWindow {
             menuVisible = false;
         }
 
-        MenuItem {
+        Action {
             //% "Edit contestant"
             text: qsTrId("scorelist-table-menu-edit-contestant")
             enabled: (tracks !== undefined)
@@ -799,7 +785,7 @@ ApplicationWindow {
             }
         }
 
-        MenuItem {
+        Action {
             //% "Create crew"
             text: qsTrId("scorelist-table-menu-append-contestant")
             enabled: (tracks !== undefined)
@@ -812,7 +798,7 @@ ApplicationWindow {
             }
         }
 
-        MenuItem {
+        Action {
             //% "Remove contestant"
             text: qsTrId("scorelist-table-menu-remove-contestant")
             enabled: (tracks !== undefined)
@@ -832,7 +818,7 @@ ApplicationWindow {
             }
         }
 
-        MenuItem {
+        Action {
             //% "Recalculate"
             text: qsTrId("scorelist-table-menu-recalculate-score")
             onTriggered: {
@@ -840,7 +826,7 @@ ApplicationWindow {
             }
         }
 
-        MenuItem {
+        Action {
             //% "Generate contestant results"
             text: qsTrId("scorelist-table-menu-generate-contestant-results")
             onTriggered: {
@@ -912,7 +898,7 @@ ApplicationWindow {
 
         signal changeLisModel(int row, string role, variant value);
 
-        onChangeLisModel: {
+        onChangeLisModel: (row, role, value) => {
 
             //console.log("row: " + row + " role: " + role + " value: " + value + " count: " + contestantsListModel.count)
 
@@ -1039,12 +1025,11 @@ ApplicationWindow {
 
         Item {
             id: splitViewIgcResults
-            width: Math.min(Math.max(applicationWindow.width *0.9, 100) , 1090);
-            height: parent.height
+            SplitView.preferredWidth: Math.min(Math.max(applicationWindow.width *0.9, 100) , 1090);
             visible: mainViewMenuTables.checked
 
             ////
-            TableView {
+            DataTable {
                 id: contestantsTable;
                 model: contestantsListModel;
                 width: parent.width;
@@ -1056,7 +1041,7 @@ ApplicationWindow {
                 signal generateResults(int row, bool showOnFinished);
                 signal recalculateResults(int row);
 
-                onRecalculateResults: {
+                onRecalculateResults: (row) => {
 
                     contestantsListModel.setProperty(row, "score", "");        //compute new score
                     contestantsListModel.setProperty(row, "scorePoints", -1);
@@ -1065,7 +1050,7 @@ ApplicationWindow {
                     contestantsTable.selectRow(row);
                 }
 
-                onGenerateResults: {
+                onGenerateResults: (row, showOnFinished) => {
 
                     if (contestantsTable.currentRow !== row) {  // dont select if already selected
 
@@ -1096,7 +1081,7 @@ ApplicationWindow {
                     }
                 }
 
-                onSelectRow: {
+                onSelectRow: (row) => {
 
                     contestantsTable.selection.clear();
                     contestantsTable.selection.select(row);
@@ -1108,11 +1093,11 @@ ApplicationWindow {
 
                     id: contestantsTableDelegate
 
-                    onSelectRow: {
+                    onSelectRow: (row) => {
                         contestantsTable.selectRow(row);
                     }
 
-                    onChangeModel: {
+                    onChangeModel: (row, role, value) => {
                         contestantsListModel.changeLisModel(row, role, value);
                     }
 
@@ -1122,6 +1107,8 @@ ApplicationWindow {
                 }
 
                 rowDelegate: Rectangle {
+
+                    property var styleData: ({})
                     id: rowRectangle
                     height: 30;
                     color: styleData.selected ? "#0077cc" : (styleData.alternate? "#eee" : "#fff")
@@ -1130,7 +1117,7 @@ ApplicationWindow {
                         anchors.fill: rowRectangle;
                         acceptedButtons: Qt.LeftButton | Qt.RightButton
 
-                        onClicked: {
+                        onClicked: (mouse) => {
 
                             var row = isNaN(parseInt(styleData.row)) ? -1 : parseInt(styleData.row);
 
@@ -1226,65 +1213,65 @@ ApplicationWindow {
                     altChart.igcUpdate();
                 }
 
-                TableViewColumn {
+                TableColumn {
                     //% "Contestant"
                     title: qsTrId("filelist-table-contestants")
                     role: "name"
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "File name"
                     title: qsTrId("filelist-table-filename")
                     role: "filename";
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "Category"
                     title: qsTrId("filelist-table-category")
                     role: "category"
                     width: 120
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "StartTime"
                     title: qsTrId("filelist-table-start-time")
                     role: "startTime"
                     width: 100
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "Speed"
                     title: qsTrId("filelist-table-speed")
                     role: "speed"
                     width: 60
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "Aircraft registration"
                     title: qsTrId("filelist-table-aircraft-registration")
                     role: "aircraft_registration"
                     width: 120
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "Time gates score"
                     title: qsTrId("filelist-table-tgScoreSum");
                     role: "tgScoreSum"
                     width: 80
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "Score"
                     title: qsTrId("filelist-table-score")
                     role: "scorePoints"
                     width: 60
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "Score to 1000"
                     title: qsTrId("filelist-table-score-to-1000")
                     role: "scorePoints1000"
                     width: 60
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "Class order"
                     title: qsTrId("filelist-table-class-order")
                     role: "classOrder"
                     width: 60
                 }
-                TableViewColumn {
+                TableColumn {
                     //% "Classify"
                     title: qsTrId("filelist-table-classify")
                     role: "classify"
@@ -1439,7 +1426,7 @@ ApplicationWindow {
 
                 onCancel: {
                 }
-                onClickedMeasuredTime: {
+                onClickedMeasuredTime: (time) => {
                     map.currentPositionTimeUnix = time;
                 }
                 onSelectedPointsChaged: {
@@ -1544,8 +1531,8 @@ ApplicationWindow {
         ///// Map
         Rectangle {
             id: pinchMapOuter
-            width: 400;
-            Layout.fillWidth: true
+            SplitView.preferredWidth: 400;
+            SplitView.fillWidth: true
 
             clip: true;
 
@@ -1562,7 +1549,7 @@ ApplicationWindow {
                 currentPositionShow: (igc.count > 0);
                 selectedPoints: resultsDetailComponent.currentSelectedPositionsListAlias
 
-                onTpiComputedData:  {
+                onTpiComputedData: (tpi, polys) => {
                     if (!updateContestantMenu.menuVisible && !resultsDetailComponent.visible && !resultsExporterTimer.running) {
                         //computeScore(tpi, polys)
                         computingTimer.tpi = tpi;
@@ -1572,7 +1559,7 @@ ApplicationWindow {
                     }
                 }
 
-                onSelectPosition: {
+                onSelectPosition: (gpsindex, lat, lon, time, alt, azimuth) => {
 
                     var current = -1;
                     contestantsTable.selection.forEach( function(rowIndex) { current = rowIndex; } )
@@ -1673,7 +1660,7 @@ ApplicationWindow {
                     anchors.fill: parent;
                     gpsModel: igc;
                     currentPositionIndex: map.currentPositionIndex;
-                    onXClicked: {
+                    onXClicked: (pos) => {
                         map.currentPositionIndex = pos;
                     }
                 }
@@ -1879,7 +1866,7 @@ ApplicationWindow {
         }
     }
 
-    statusBar: StatusBar {
+    footer: ToolBar {
         id: tool_bar
 
         property string startTime
@@ -2619,6 +2606,11 @@ ApplicationWindow {
                     curCnt.prevResultsScore = (csvFileFromViewer ? F.replaceSingleQuotes(resultsCSV[j][39]) : "");
                     curCnt.prevResultsScoreJson = (csvFileFromViewer ? F.replaceSingleQuotes(resultsCSV[j][40]) : "");
 
+                }
+
+                // a crew without a classify choice gets the previous one
+                if (parseInt(curCnt.classify) === -1) {
+                    curCnt.classify = curCnt.prevResultsClassify;
                 }
 
                 // save changes
@@ -5359,6 +5351,7 @@ ApplicationWindow {
                     loadContestants(Qt.resolvedUrl(pathConfiguration.contestantsFile))
                     loadPrevResults();
                     applyPrevResults(); // do it for whole list (not just visible part)
+                    recalculateScoresTo1000();
                 }
 
                 // load igc
@@ -5491,7 +5484,6 @@ ApplicationWindow {
 
     MessageDialog {
         id: errorMessage;
-        icon: StandardIcon.Critical;
         modality: Qt.ApplicationModal
     }
 
@@ -5503,9 +5495,8 @@ ApplicationWindow {
 
     MessageDialog {
         id: regenResultsMessage;
-        icon: StandardIcon.Question;
         modality: Qt.ApplicationModal
-        standardButtons: StandardButton.Yes | StandardButton.No
+        buttons: MessageDialog.Yes | MessageDialog.No
 
         //% "Regenerate results message title"
         title: qsTrId("regen-res-message-dialog-title");
@@ -5513,20 +5504,27 @@ ApplicationWindow {
         //% "Competition property has been changed. Do you want to regenerate results?"
         text: qsTrId("regen-res-message-dialog-text");
 
-        onYes: {
+        onButtonClicked: (button, role) => {
+            if (button === MessageDialog.Yes) {
+                yesClicked();
+            } else if (button === MessageDialog.No) {
+                noClicked();
+            }
+        }
+
+        function yesClicked() {
             regenerateResultsFile();
         }
 
-        onNo: {
+        function noClicked() {
             close();
         }
     }
 
     MessageDialog {
         id: startUpMessage;
-        icon: StandardIcon.Question;
         modality: Qt.ApplicationModal
-        standardButtons: StandardButton.Yes | StandardButton.No
+        buttons: MessageDialog.Yes | MessageDialog.No
 
         //% "Recovery settings"
         title: qsTrId("start-up-message-dialog-title");
@@ -5534,8 +5532,16 @@ ApplicationWindow {
         //% "Do you want to load previous enviroment settings?"
         text: qsTrId("start-up-message-dialog-text");
 
+        onButtonClicked: (button, role) => {
+            if (button === MessageDialog.Yes) {
+                yesClicked();
+            } else if (button === MessageDialog.No) {
+                noClicked();
+            }
+        }
+
         // Try to load prev settings from DB
-        onYes: {
+        function yesClicked() {
 
             // load last competition settings
             // try to load prev settings from database
@@ -5624,7 +5630,7 @@ ApplicationWindow {
         }
 
         // Discard prev settings
-        onNo: {
+        function noClicked() {
 
             //competition settings - load defaults
             pathConfiguration.competitionName = pathConfiguration.competitionName_default;
@@ -5731,13 +5737,11 @@ ApplicationWindow {
 
     MessageDialog {
         id: contestnatsNotFoundMessage;
-        icon: StandardIcon.Critical;
+        buttons: MessageDialog.Yes | MessageDialog.Cancel
 
-        standardButtons: StandardButton.Yes | StandardButton.Cancel
+        onButtonClicked: (button, role) => {
 
-        onButtonClicked: {
-
-            if (clickedButton === StandardButton.Yes) {
+            if (button === MessageDialog.Yes) {
 
                 close();
                 pathConfiguration.close();

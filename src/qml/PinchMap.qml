@@ -1,7 +1,7 @@
-import QtQuick 2.9
+import QtQuick
 import "functions.js" as F
 import "geom.js" as G
-import cz.mlich 1.0
+import cz.mlich
 import "./components"
 
 Rectangle {
@@ -646,7 +646,7 @@ Rectangle {
                 Image {
                     id: img;
                     anchors.fill: parent;
-                    onProgressChanged: { progressBar.p = progress }
+                    onProgressChanged: { progressBar.p = img.progress }
                     source: mapTileVisible ? tileUrl(tileX, tileY) : "";
                     visible: mapTileVisible
                 }
@@ -1580,7 +1580,7 @@ Rectangle {
             property int __firstY: -1;
             property int maxClickDistance: 100;
 
-            onWheel:  {
+            onWheel: (wheel) => {
                 if (wheel.angleDelta.y > 0) {
                     setZoomLevelPoint(pinchmap.zoomLevel + 1, wheel.x, wheel.y);
                 } else {
@@ -1588,7 +1588,7 @@ Rectangle {
                 }
             }
 
-            onDoubleClicked: {
+            onDoubleClicked: (mouse) => {
                 if (mouse.button === Qt.RightButton) {
                     return;
                 }
@@ -1620,7 +1620,7 @@ Rectangle {
 
 
 
-            onPressed: {
+            onPressed: (mouse) => {
                 if (mouse.button === Qt.RightButton) {
                     showRuler = !showRuler;
                     return;
@@ -1666,7 +1666,7 @@ Rectangle {
 
             }
 
-            onReleased: {
+            onReleased: (mouse) => {
                 if (mouse.button === Qt.RightButton) {
                     return;
                 }
@@ -1721,7 +1721,7 @@ Rectangle {
 
             }
 
-            onPositionChanged: {
+            onPositionChanged: (mouse) => {
                 if (mouse.button === Qt.RightButton) {
                     return;
                 }

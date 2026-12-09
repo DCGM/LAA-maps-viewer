@@ -1,6 +1,5 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
+import QtQuick
+import QtQuick.Controls
 
 Dialog {
     id: dialog
@@ -8,12 +7,13 @@ Dialog {
     property alias question: questionText.text
     property alias text: textField.text
 
-    standardButtons: StandardButton.Ok
+    standardButtons: Dialog.Ok
     width: 500
-    height: 100
+    modal: true
+    anchors.centerIn: Overlay.overlay
 
     Column {
-        anchors.fill: parent
+        width: parent.width
         spacing: 10
 
         NativeText {
@@ -27,7 +27,7 @@ Dialog {
 
             width: parent.width
             onAccepted: {
-                dialog.click(StandardButton.Ok);
+                dialog.accept();
             }
         }
 

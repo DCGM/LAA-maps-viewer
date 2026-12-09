@@ -3,6 +3,10 @@
 
 
         <file>src/qml/TableHeaderVerticalSplitter.qml</file>
+        <file>src/qml/components/DataTable.qml</file>
+        <file>src/qml/components/TableColumn.qml</file>
+        <file>src/qml/components/Tab.qml</file>
+        <file>src/qml/components/TabView.qml</file>
         <file>src/qml/components/TextDialog.qml</file>
         <file>src/qml/components/MyTranslator.qml</file>
         <file>src/qml/components/MyEditableTextField.qml</file>

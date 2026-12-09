@@ -1,10 +1,9 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
 import "functions.js" as F
-import cz.mlich 1.0
-
+import cz.mlich
 Item {
 
     id: resultsUploader
@@ -27,8 +26,7 @@ Item {
     MessageDialog {
 
          id: errMessageDialog
-         icon: StandardIcon.Critical;
-         standardButtons: StandardButton.Cancel
+         buttons: MessageDialog.Cancel
 
          signal showDialog();
 
@@ -38,7 +36,7 @@ Item {
                 open();
          }
 
-         onButtonClicked: {
+         onButtonClicked: (button, role) => {
 
             filesToUpload = [];
             visible = false;
@@ -167,7 +165,7 @@ Item {
                                 errMessageDialog.title = qsTrId("results-upload-readonly-error-dialog-title")
                                 //% "Selected competition was already published and is currently in readonly mode. Please check the settings and try it again."
                                 errMessageDialog.text = qsTrId("results-upload-readonly-error-dialog-text")
-                                errMessageDialog.standardButtons = StandardButton.Close
+                                errMessageDialog.buttons = MessageDialog.Close
                                 //errMessageDialog.showDialog();
                                 errMessageDialog.open();
                             }
@@ -181,7 +179,7 @@ Item {
                                 errMessageDialog.title = qsTrId("results-upload-start-error-dialog-title")
                                 //% "Unable to start the upload of the files. Please check the api key, destination competition and try it again."
                                 errMessageDialog.text = qsTrId("results-upload-start-error-dialog-text")
-                                errMessageDialog.standardButtons = StandardButton.Close
+                                errMessageDialog.buttons = MessageDialog.Close
                                 //errMessageDialog.showDialog();
                                 errMessageDialog.open();
                             }
@@ -196,7 +194,7 @@ Item {
                             errMessageDialog.title = qsTrId("results-upload-start-error-dialog-title")
                             //% "Unable to start the upload of the files. Please check the api key, destination competition and try it again."
                             errMessageDialog.text = qsTrId("results-upload-start-error-dialog-text")
-                            errMessageDialog.standardButtons = StandardButton.Close
+                            errMessageDialog.buttons = MessageDialog.Close
                             //errMessageDialog.showDialog();
                             errMessageDialog.open();
                         }
@@ -215,7 +213,7 @@ Item {
                     errMessageDialog.title = qsTrId("results-upload-connection-error-dialog-title")
                     //% "Unable to connect to the server. Please check the network connection and try it again. %1"
                     errMessageDialog.text = qsTrId("results-upload-connection-error-dialog-text").arg(http.status + " " + http.statusText)
-                    errMessageDialog.standardButtons = StandardButton.Close
+                    errMessageDialog.buttons = MessageDialog.Close
                     //errMessageDialog.showDialog();
                     errMessageDialog.open();
                 }
@@ -273,7 +271,7 @@ Item {
                                 errMessageDialog.title = qsTrId("results-upload-finishing-error-dialog-title")
                                 //% "Unable to complete the results upload. Please check the api key, destination competition, uploaded files and try it again."
                                 errMessageDialog.text = qsTrId("results-upload-finishing-error-dialog-text-unable") + "\n" + response.message + "\n" + JSON.stringify(response.data)
-                                errMessageDialog.standardButtons = StandardButton.Close
+                                errMessageDialog.buttons = MessageDialog.Close
                                 errMessageDialog.showDialog();
                                 uploaderDialog.finishRunning  = false;
                             }
@@ -286,7 +284,7 @@ Item {
                         errMessageDialog.title = qsTrId("results-upload-finishing-error-dialog-title")
                         //% "Failed to parse response"
                         errMessageDialog.text = qsTrId("results-upload-finishing-error-dialog-text")
-                        errMessageDialog.standardButtons = StandardButton.Close
+                        errMessageDialog.buttons = MessageDialog.Close
                         errMessageDialog.showDialog();
                         uploaderDialog.finishRunning  = false;
 
@@ -304,7 +302,7 @@ Item {
                     errMessageDialog.title = qsTrId("results-upload-connection-error-dialog-title")
                     //% "Unable to connect to the server. Please check the network connection and try it again. %1"
                     errMessageDialog.text = qsTrId("results-upload-connection-error-dialog-text").arg(http.status + " " + http.statusText)
-                    errMessageDialog.standardButtons = StandardButton.Close
+                    errMessageDialog.buttons = MessageDialog.Close
                     errMessageDialog.showDialog();
                     uploaderDialog.finishRunning  = false;
                 }
@@ -344,7 +342,7 @@ Item {
                 //% "Connection error dialog title"
                 errMessageDialog.title = qsTrId("results-upload-connection-error-dialog-title")
                 errMessageDialog.text = message;
-                errMessageDialog.standardButtons = StandardButton.Close
+                errMessageDialog.buttons = MessageDialog.Close
                 errMessageDialog.showDialog();
                 uploaderDialog.finishRunning  = false;
 

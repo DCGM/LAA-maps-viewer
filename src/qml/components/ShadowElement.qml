@@ -1,13 +1,9 @@
-import QtGraphicalEffects 1.0
+import QtQuick.Effects
 
-DropShadow {
-    anchors.fill: zoomButtons
-    cached: true
-    horizontalOffset: 3
-    verticalOffset: 3
-    radius: 8
-    samples: 16
-    color: "#80000000"
-    smooth: true
-    source: zoomButtons
+MultiEffect {
+    shadowEnabled: true
+    shadowHorizontalOffset: 3
+    shadowVerticalOffset: 3
+    shadowBlur: 0.5      // 0.0–1.0
+    shadowColor: "#80000000"
 }

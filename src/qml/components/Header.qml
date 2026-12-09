@@ -1,5 +1,4 @@
-import QtQuick 2.9
-
+import QtQuick
 Rectangle {
     property color backgroundColor: "#cccccc"
     property color textColor: "#ffffff"

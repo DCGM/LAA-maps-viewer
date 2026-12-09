@@ -1,7 +1,7 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
 import "functions.js" as F
 import "./components"
 
@@ -58,6 +58,7 @@ GridLayout {
         ComboBox {
             id: categoryCombo
             model: competitionClassModel
+            textRole: "text"
             Layout.fillWidth:true;
             Layout.preferredWidth: parent.width/2
 
@@ -156,6 +157,7 @@ GridLayout {
             Layout.fillWidth:true;
             Layout.preferredWidth: parent.width/2
             model: scoreListClassifyListModel
+            textRole: "classify"
 
         }
     }

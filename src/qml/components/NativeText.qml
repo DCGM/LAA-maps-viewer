@@ -1,5 +1,4 @@
-import QtQuick 2.9
-
+import QtQuick
 Text {
     renderType: Text.NativeRendering
     wrapMode: Text.WordWrap

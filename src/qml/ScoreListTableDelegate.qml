@@ -1,5 +1,5 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
+import QtQuick
+import QtQuick.Controls
 import "functions.js" as F
 import "./components"
 
@@ -8,6 +8,7 @@ Item {
     property variant comboModel
     property variant typeModel
     property variant category_defaults;
+    property var styleData: ({})
     signal changeModel(int row, string role, variant value);
 
 
@@ -67,7 +68,7 @@ Item {
         anchors.margins: 4
         Connections {
             target: loaderEditor.item
-            onNewValue: {
+            function onNewValue(value) {
                 var num =0;
 
                 switch (styleData.role) {

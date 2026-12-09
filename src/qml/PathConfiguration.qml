@@ -1,7 +1,7 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
 import "functions.js" as F
 import "md5.js" as MD5
 import "./components"
@@ -505,7 +505,7 @@ ApplicationWindow {
                 }
 
                 ///// Track
-                ExclusiveGroup { id: trackGroup }
+                ButtonGroup { id: trackGroup }
 
                 NativeText {
                     //% "Track"
@@ -518,7 +518,7 @@ ApplicationWindow {
 
                     RadioButton {
                         id: track_default
-                        exclusiveGroup: trackGroup
+                        ButtonGroup.group: trackGroup
                         //% "Default"
                         text: qsTrId("path-configuration-track-default")
                         checked: true
@@ -537,7 +537,7 @@ ApplicationWindow {
                         RadioButton {
                             id: track_default
                             Layout.alignment: Qt.AlignVCenter;
-                            exclusiveGroup: trackGroup
+                            ButtonGroup.group: trackGroup
                             //% "Default"
                             text: qsTrId("path-configuration-track-default")
                             checked: true
@@ -575,7 +575,7 @@ ApplicationWindow {
                         id: track_user_defined
                         //% "User defined"
                         text: qsTrId("path-configuration-track-user-defined")
-                        exclusiveGroup: trackGroup
+                        ButtonGroup.group: trackGroup
                         Layout.alignment: Qt.AlignVCenter;
 
                         onCheckedChanged: {
@@ -612,7 +612,7 @@ ApplicationWindow {
 
 
                 ///// IGC folder
-                ExclusiveGroup { id: igcGroup }
+                ButtonGroup { id: igcGroup }
 
                 NativeText {
                     //% "IGC Folder"
@@ -625,7 +625,7 @@ ApplicationWindow {
 
                     RadioButton {
                         id: igc_default
-                        exclusiveGroup: igcGroup
+                        ButtonGroup.group: igcGroup
                         //% "Default"
                         text: qsTrId("path-configuration-igc-folder-default")
                         checked: true
@@ -640,7 +640,7 @@ ApplicationWindow {
                         id: igc_user_defined
                         //% "User defined"
                         text: qsTrId("path-configuration-igc-folder-user-defined")
-                        exclusiveGroup: igcGroup
+                        ButtonGroup.group: igcGroup
                         Layout.alignment: Qt.AlignVCenter;
 
                         onCheckedChanged: {
@@ -673,7 +673,7 @@ ApplicationWindow {
                     }
                 }
 
-                ExclusiveGroup { id: resultsFolderGroup }
+                ButtonGroup { id: resultsFolderGroup }
 
                 NativeText {
                     //% "Working directory"
@@ -692,7 +692,7 @@ ApplicationWindow {
 
                         RadioButton {
                             id: results_default
-                            exclusiveGroup: resultsFolderGroup
+                            ButtonGroup.group: resultsFolderGroup
                             Layout.alignment: Qt.AlignVCenter;
                             //% "Default"
                             text: qsTrId("path-configuration-flight-results-default")
@@ -731,7 +731,7 @@ ApplicationWindow {
                         id: resultsFolder_user_defined
                         //% "User defined"
                         text: qsTrId("path-configuration-flight-results-user-defined")
-                        exclusiveGroup: resultsFolderGroup
+                        ButtonGroup.group: resultsFolderGroup
                         Layout.alignment: Qt.AlignVCenter;
                         onCheckedChanged: {
                             if(checked && pathConfiguration.resultsFolder_user_defined === "") {
@@ -765,7 +765,7 @@ ApplicationWindow {
                 }
 
                 ///// Server
-                ExclusiveGroup { id: statusGroup }
+                ButtonGroup { id: statusGroup }
 
                 NativeText {
                     //% "Online offline regime"
@@ -778,7 +778,7 @@ ApplicationWindow {
 
                     RadioButton {
                         id: status_default
-                        exclusiveGroup: statusGroup
+                        ButtonGroup.group: statusGroup
                         //% "Offline"
                         text: qsTrId("path-configuration-competition-offline")
                         checked: true
@@ -793,7 +793,7 @@ ApplicationWindow {
                             id: status_online
                             //% "Online"
                             text: qsTrId("path-configuration-competition-online")
-                            exclusiveGroup: statusGroup
+                            ButtonGroup.group: statusGroup
                             Layout.alignment: Qt.AlignVCenter
 
                             onCheckedChanged: {
@@ -906,6 +906,7 @@ ApplicationWindow {
 
                     id: competitionType
                     model: competitionTypeListModel
+                    textRole: "text"
                     Layout.fillWidth:true;
                     Layout.preferredWidth: parent.width/2
                     enabled: !online;
@@ -1171,7 +1172,7 @@ ApplicationWindow {
                                 errMessageDialog.title = qsTrId("valid-apikey-connection-error-dialog-title")
                                 //% "Can not validate Api key on the server. Please check the network connection and try it again. %1"
                                 errMessageDialog.text = qsTrId("valid-apikey-connection-error-dialog-text").arg(http.status + " " + http.statusText)
-                                errMessageDialog.standardButtons = StandardButton.Close
+                                errMessageDialog.buttons = MessageDialog.Close
                                 errMessageDialog.showDialog();
                             }
                         }
@@ -1223,7 +1224,7 @@ ApplicationWindow {
                 //% "Ok"
                 text: qsTrId("path-configuration-ok-button")
                 focus: true;
-                isDefault: true;
+                highlighted: true;
                 onClicked: {
 
                     // get current values from competition property tab
@@ -1306,17 +1307,14 @@ ApplicationWindow {
         }
     }
 
-    FileDialog {
+    FolderDialog {
         id: igcFolderDialog
-        selectFolder: true;
-        selectMultiple: false
         //% "IGC Folder"
         title: qsTrId("path-configuration-dialog-title-igc-folder")
-        folder:  Qt.resolvedUrl("../../../../..");
 
         onAccepted: {
 
-            pathConfiguration.igcDirectory_user_defined = fileUrl;
+            pathConfiguration.igcDirectory_user_defined = selectedFolder;
         }
 
         onRejected: {
@@ -1330,16 +1328,13 @@ ApplicationWindow {
 
     FileDialog {
         id: trackFileDialog
-        selectFolder: false;
-        selectMultiple: false
         //% "Track"
         title: qsTrId("path-configuration-dialog-title-")
         nameFilters: [ "Tucek json (*.json)", "All files (*)" ]
-        folder:  Qt.resolvedUrl("../../../../..");
 
         onAccepted: {
 
-            pathConfiguration.trackFile_user_defined = fileUrl;
+            pathConfiguration.trackFile_user_defined = selectedFile;
         }
 
         onRejected: {
@@ -1351,18 +1346,14 @@ ApplicationWindow {
         }
     }
 
-    FileDialog {
+    FolderDialog {
         id: resultsDirectoryDialog
-        selectFolder: true;
-        selectMultiple: false;
         //% "Flight results"
         title: qsTrId("path-configuration-dialog-title-filight-results")
 
-        folder:  Qt.resolvedUrl("../../../..");
-
         onAccepted: {
 
-            pathConfiguration.resultsFolder_user_defined = fileUrl;
+            pathConfiguration.resultsFolder_user_defined = selectedFolder;
         }
 
         onRejected: {
@@ -1378,8 +1369,7 @@ ApplicationWindow {
     MessageDialog {
 
         id: errMessageDialog
-        icon: StandardIcon.Critical;
-        standardButtons: StandardButton.Cancel
+        buttons: MessageDialog.Cancel
 
         signal showDialog();
 
@@ -1390,7 +1380,7 @@ ApplicationWindow {
             }
         }
 
-        onButtonClicked: {
+        onButtonClicked: (button, role) => {
 
             visible = false;
         }
@@ -1457,7 +1447,7 @@ ApplicationWindow {
         //% "Competition date"
         title: qsTrId("calendar-title-competiton-data")
 
-        onAccepted: {
+        onAccepted: (date) => {
 
             pathConfiguration.setCompetitionTabDate(date);
         }

@@ -1,7 +1,7 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
 import "./components"
 
 ApplicationWindow {
@@ -31,7 +31,7 @@ ApplicationWindow {
         anchors.top: parent.top
         anchors.bottom: actionButtons.top
         anchors.margins: 20
-        horizontalScrollBarPolicy: column1.visibleCol ? Qt.ScrollBarAsNeeded : Qt.ScrollBarAlwaysOff
+        ScrollBar.horizontal.policy: column1.visibleCol ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
 
         Column {
 
@@ -136,7 +136,7 @@ ApplicationWindow {
                 //% "Ok"
                 text: qsTrId("refresh-dialog-ok-button")
                 focus: true;
-                isDefault: true;
+                highlighted: true;
                 onClicked: {
 
                     ok();

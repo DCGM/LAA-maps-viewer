@@ -1,5 +1,4 @@
-import QtQuick 2.9
-
+import QtQuick
 Rectangle {
     width: 1
     height: 1

@@ -1,5 +1,4 @@
-import QtQuick 2.9
-
+import QtQuick
 Item {
     // used for is C++ class for translation
     function myTranslate(key) {

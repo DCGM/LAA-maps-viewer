@@ -1,5 +1,4 @@
-import QtQuick 2.9
-
+import QtQuick
 Canvas {
 
     id: canvas;
@@ -115,7 +114,7 @@ Canvas {
     MouseArea {
         id: mouse
         anchors.fill: parent;
-        onClicked: {
+        onClicked: (mouse) => {
             if (canvas.gpsModel === undefined) {
                 return;
             }

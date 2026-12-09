@@ -1,7 +1,7 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
 import "functions.js" as F
 import "./components"
 
@@ -105,8 +105,7 @@ ApplicationWindow {
     MessageDialog {
 
          id: errMessageDialog
-         icon: StandardIcon.Critical;
-         standardButtons: StandardButton.Open | StandardButton.Cancel
+         buttons: MessageDialog.Open | MessageDialog.Cancel
 
          signal showDialog();
 
@@ -118,9 +117,9 @@ ApplicationWindow {
                 open();
          }
 
-         onButtonClicked: {
+         onButtonClicked: (button, role) => {
 
-             if (clickedButton == StandardButton.Open) {
+             if (button === MessageDialog.Open) {
 
                  // open url with errors
                  Qt.openUrlExternally(pathConfiguration.base_url + "/exportCrews.php" + "?id=" + String(selectedCompetitionId) + "&errors=normal");
@@ -133,7 +132,7 @@ ApplicationWindow {
          }
      }
 
-    TableView {
+    DataTable {
 
         id: competitionsTable
         anchors.top: parent.top
@@ -160,21 +159,21 @@ ApplicationWindow {
 
         }
 
-        TableViewColumn {
+        TableColumn {
             //% "Competition round"
             title: qsTrId("competitions-table-round")
             role: "round";
             width: 80
         }
 
-        TableViewColumn {
+        TableColumn {
             //% "Competition date"
             title: qsTrId("competitions-table-date")
             role: "date";
             width: 160
         }
 
-        TableViewColumn {
+        TableColumn {
             //% "Competition name"
             title: qsTrId("competitions-table-name")
             role: "name";
@@ -182,6 +181,8 @@ ApplicationWindow {
         }
 
         itemDelegate: Item {
+
+            property var styleData: ({})
 
             NativeText {
 
@@ -196,6 +197,8 @@ ApplicationWindow {
         }
 
         rowDelegate: Rectangle {
+
+            property var styleData: ({})
             height: 30;
             color: styleData.selected ? "#0077cc" : (styleData.alternate? "#eee" : "#fff")
 
@@ -290,7 +293,7 @@ ApplicationWindow {
             //% "Ok"
             text: qsTrId("competition-list-ok-button")
             focus: true;
-            isDefault: true;
+            highlighted: true;
             onClicked: {
 
                 if (competitionsTable.currentRow !== -1) {
@@ -395,7 +398,7 @@ ApplicationWindow {
                                     errMessageDialog.title = qsTrId("contestant-download-error-dialog-title")
                                     //% "Can not download registrations for selected competition. Some of the registrations includes invalid values. Please click on the Open button for more details."
                                     errMessageDialog.text = qsTrId("contestant-download-error-dialog-text")
-                                    errMessageDialog.standardButtons = StandardButton.Open | StandardButton.Cancel
+                                    errMessageDialog.buttons = MessageDialog.Open | MessageDialog.Cancel
                                 }
                                 else {
 
@@ -403,7 +406,7 @@ ApplicationWindow {
                                     errMessageDialog.title = qsTrId("contestant-download-access-error-dialog-title")
                                     //% "Can not download registrations for selected competition. Please check the settings (e.g. api_key) and try it again."
                                     errMessageDialog.text = qsTrId("contestant-download-access-error-dialog-text")
-                                    errMessageDialog.standardButtons = StandardButton.Close
+                                    errMessageDialog.buttons = MessageDialog.Close
                                 }
                                 errMessageDialog.showDialog();
 
@@ -461,7 +464,7 @@ ApplicationWindow {
 
                         errMessageDialog.title = "Error"
                         errMessageDialog.text = e.message
-                        errMessageDialog.standardButtons = StandardButton.Close
+                        errMessageDialog.buttons = MessageDialog.Close
                         errMessageDialog.showDialog();
                     }
                 }
@@ -475,7 +478,7 @@ ApplicationWindow {
                     errMessageDialog.title = qsTrId("contestant-download-connection-error-dialog-title")
                     //% "Can not download registrations for selected competition. Please check the network connection and try it again. %1"
                     errMessageDialog.text = qsTrId("contestant-download-connection-error-dialog-text").arg(http.status + " " + http.statusText)
-                    errMessageDialog.standardButtons = StandardButton.Close
+                    errMessageDialog.buttons = MessageDialog.Close
                     errMessageDialog.showDialog();
                 }
             }
@@ -576,7 +579,7 @@ ApplicationWindow {
                                 errMessageDialog.title = qsTrId("competitions-download-access-error-dialog-title")
                                 //% "Can not download competitions list from server. Please check the settings (e.g. api_key) and try it again."
                                 errMessageDialog.text = qsTrId("competitions-download-access-error-dialog-text")
-                                errMessageDialog.standardButtons = StandardButton.Close
+                                errMessageDialog.buttons = MessageDialog.Close
                                 errMessageDialog.showDialog();
                             }
                         }
@@ -599,7 +602,7 @@ ApplicationWindow {
                     errMessageDialog.title = qsTrId("competitions-download-connection-error-dialog-title")
                     //% "Can not download competitions list from server. Please check the network connection and try it again. %1"
                     errMessageDialog.text = qsTrId("competitions-download-connection-error-dialog-text").arg(http.status + " " + http.statusText)
-                    errMessageDialog.standardButtons = StandardButton.Close
+                    errMessageDialog.buttons = MessageDialog.Close
                     errMessageDialog.showDialog();
                 }
             }

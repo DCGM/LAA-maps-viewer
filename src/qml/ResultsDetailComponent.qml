@@ -1,10 +1,8 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import QtQuick.Layouts 1.3
-import QtQuick.Controls.Styles 1.4
-import QtCharts 2.2
-
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
+import QtCharts
 import "functions.js" as F
 import "geom.js" as G
 import "./components"
@@ -733,7 +731,7 @@ Rectangle {
                                 mheight: 23
                                 KeyNavigation.tab: photosOkSpinBox
 
-                                on__TextChanged: {
+                                onValueChanged: {
                                     curentContestant.markersOk = value;
                                     curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score)
                                     markersScoreTextField.text = curentContestant.markersScore;
@@ -757,7 +755,7 @@ Rectangle {
                                 mwidth: manualValuesTab.columnWidth/2
                                 mheight: 23
 
-                                on__TextChanged: {
+                                onValueChanged: {
                                     curentContestant.markersNok = value;
                                     curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score);
                                     markersScoreTextField.text = curentContestant.markersScore;
@@ -779,7 +777,7 @@ Rectangle {
                                 mwidth: manualValuesTab.columnWidth/2
                                 mheight: 23
 
-                                on__TextChanged: {
+                                onValueChanged: {
                                     curentContestant.markersFalse = value;
                                     curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score);
                                     markersScoreTextField.text = curentContestant.markersScore;
@@ -841,7 +839,7 @@ Rectangle {
                                 mwidth: manualValuesTab.columnWidth/2
                                 mheight: 23
 
-                                on__TextChanged: {
+                                onValueChanged: {
                                     curentContestant.photosOk = value;
                                     curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score);
                                     photosScoreTextField.text = curentContestant.photosScore;
@@ -863,7 +861,7 @@ Rectangle {
                                 mwidth: manualValuesTab.columnWidth/2
                                 mheight: 23
 
-                                on__TextChanged: {
+                                onValueChanged: {
                                     curentContestant.photosNok = value;
                                     curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score);
                                     photosScoreTextField.text = curentContestant.photosScore;
@@ -885,7 +883,7 @@ Rectangle {
                                 mwidth: manualValuesTab.columnWidth/2
                                 mheight: 23
 
-                                on__TextChanged: {
+                                onValueChanged: {
                                     curentContestant.photosFalse = value;
                                     curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score);
                                     photosScoreTextField.text = curentContestant.photosScore;
@@ -953,7 +951,7 @@ Rectangle {
                                         mwidth: manualValuesTab.columnWidth/2
                                         mheight: 23
 
-                                        on__TextChanged: {
+                                        onValueChanged: {
                                             curentContestant.circlingCount = value;
                                             curentContestant.circlingScore = getGyreScore(value, curentContestant.gyre_penalty, totalPointsScore);
                                             circlingScoreTextField.text = curentContestant.circlingScore;
@@ -975,7 +973,7 @@ Rectangle {
                                         mwidth: manualValuesTab.columnWidth/2
                                         mheight: 23
 
-                                        on__TextChanged: {
+                                        onValueChanged: {
                                             curentContestant.oppositeCount = value;
                                             curentContestant.oppositeScore = getOppositeDirScore(value, curentContestant.oposite_direction_penalty, totalPointsScore);
                                             oppositeScoreTextField.text = curentContestant.oppositeScore;
@@ -1153,10 +1151,6 @@ Rectangle {
                                 Layout.preferredWidth: parent.width//manualValuesTab.columnWidth * 2;
                                 Layout.fillHeight: true
 
-                                style: TextAreaStyle {
-                                    renderType: Text.NativeRendering
-                                }
-
                                 onEditingFinished: {
                                     curentContestant.pointNote = text;
                                 }
@@ -1175,7 +1169,7 @@ Rectangle {
             //% "Results window points tab"
             title: qsTrId("results-window-dialog-points-table")
 
-            TableView {
+            DataTable {
 
                 id: newScoreTablePoints
                 model: currentWptScoreList
@@ -1185,7 +1179,7 @@ Rectangle {
 
                 itemDelegate: ScoreListTableDelegate {
 
-                    onChangeModel: {
+                    onChangeModel: (row, role, value) => {
 
                         if (row >= currentWptScoreList.count || row < 0 || row === undefined) {
                             return;
@@ -1253,66 +1247,68 @@ Rectangle {
                 }
 
                 rowDelegate: Rectangle {
+
+                    property var styleData: ({})
                     height: 30;
                     color: styleData.selected ? "#0077cc" : (styleData.alternate? "#eee" : "#fff")
                 }
 
                 //% "Name"
-                TableViewColumn {title: qsTrId("score-table-name"); role: "title"; width: 150;}
+                TableColumn {title: qsTrId("score-table-name"); role: "title"; width: 150;}
 
                 //% "Type"
-                TableViewColumn {title: qsTrId("score-table-type"); role: "type";}
+                TableColumn {title: qsTrId("score-table-type"); role: "type";}
 
                 //% "Distance from VBT"
-                TableViewColumn {title: qsTrId("score-table-distance_from_vbt"); role: "distance_from_vbt"; width: 100;}
+                TableColumn {title: qsTrId("score-table-distance_from_vbt"); role: "distance_from_vbt"; width: 100;}
 
                 //% "TG calculated time"
-                TableViewColumn {title: qsTrId("score-table-tg_time_calculated"); role: "tg_time_calculated"; width: 100;}
+                TableColumn {title: qsTrId("score-table-tg_time_calculated"); role: "tg_time_calculated"; width: 100;}
 
                 //% "TG measured time"
-                //TableViewColumn {title: qsTrId("score-table-tg_time_measured"); role: "tg_time_measured"; width: 100;}
+                //TableColumn {title: qsTrId("score-table-tg_time_measured"); role: "tg_time_measured"; width: 100;}
 
                 //% "TG manual time"
-                TableViewColumn {title: qsTrId("score-table-tg_time_manual"); role: "tg_time_manual"; width: 100;}
+                TableColumn {title: qsTrId("score-table-tg_time_manual"); role: "tg_time_manual"; width: 100;}
 
                 //% "TG time difference"
-                TableViewColumn {title: qsTrId("score-table-tg_time_difference"); role: "tg_time_difference"; width: 100;}
+                TableColumn {title: qsTrId("score-table-tg_time_difference"); role: "tg_time_difference"; width: 100;}
 
                 //% "TG score"
-                TableViewColumn {title: qsTrId("score-table-tg_score"); role: "tg_score"; width: 100;}
+                TableColumn {title: qsTrId("score-table-tg_score"); role: "tg_score"; width: 100;}
 
                 //% "TP hit auto"
-                //TableViewColumn {title: qsTrId("score-table-tp_hit_measured"); role: "tp_hit_measured"; width: 100;}
+                //TableColumn {title: qsTrId("score-table-tp_hit_measured"); role: "tp_hit_measured"; width: 100;}
 
                 //% "TP hit manual"
-                TableViewColumn {title: qsTrId("score-table-tp_hit_manual"); role: "tp_hit_manual"; width: 100;}
+                TableColumn {title: qsTrId("score-table-tp_hit_manual"); role: "tp_hit_manual"; width: 100;}
 
                 //% "TP score"
-                TableViewColumn {title: qsTrId("score-table-tp_score"); role: "tp_score"; width: 100;}
+                TableColumn {title: qsTrId("score-table-tp_score"); role: "tp_score"; width: 100;}
 
                 //% "SG hit auto"
-                //TableViewColumn {title: qsTrId("score-table-sg_hit_measured"); role: "sg_hit_measured"; width: 100;}
+                //TableColumn {title: qsTrId("score-table-sg_hit_measured"); role: "sg_hit_measured"; width: 100;}
 
                 //% "SG hit manual"
-                TableViewColumn {title: qsTrId("score-table-sg_hit_manual"); role: "sg_hit_manual"; width: 100;}
+                TableColumn {title: qsTrId("score-table-sg_hit_manual"); role: "sg_hit_manual"; width: 100;}
 
                 //% "SG score"
-                TableViewColumn {title: qsTrId("score-table-sg_score"); role: "sg_score"; width: 100;}
+                TableColumn {title: qsTrId("score-table-sg_score"); role: "sg_score"; width: 100;}
 
                 //% "Point altitude min"
-                TableViewColumn {title: qsTrId("score-table-alt_min"); role: "alt_min"; width: 100;}
+                TableColumn {title: qsTrId("score-table-alt_min"); role: "alt_min"; width: 100;}
 
                 //% "Point altitude max"
-                TableViewColumn {title: qsTrId("score-table-alt_max"); role: "alt_max"; width: 100;}
+                TableColumn {title: qsTrId("score-table-alt_max"); role: "alt_max"; width: 100;}
 
                 //% "Point altitude measured"
-                //TableViewColumn {title: qsTrId("score-table-alt_measured"); role: "alt_measured"; width: 100;}
+                //TableColumn {title: qsTrId("score-table-alt_measured"); role: "alt_measured"; width: 100;}
 
                 //% "Point altitude manual"
-                TableViewColumn {title: qsTrId("score-table-alt_manual"); role: "alt_manual"; width: 100;}
+                TableColumn {title: qsTrId("score-table-alt_manual"); role: "alt_manual"; width: 100;}
 
                 //% "Point altitude score"
-                TableViewColumn {title: qsTrId("score-table-alt_score"); role: "alt_score"; width: 100;}
+                TableColumn {title: qsTrId("score-table-alt_score"); role: "alt_score"; width: 100;}
 
                 Component.onCompleted: {
                     selection.selectionChanged.connect(rowSelected);
@@ -1338,13 +1334,15 @@ Rectangle {
             //% "Results window speed sections tab"
             title: qsTrId("results-window-dialog-speed-sections-table")
 
-            TableView {
+            DataTable {
 
                 id: newScoreTableSpeedSecions
                 model: currentSpeedSectionsScoreList
                 anchors.fill: parent
 
                 rowDelegate: Rectangle {
+
+                    property var styleData: ({})
                     height: 30;
                     color: styleData.selected ? "#0077cc" : (styleData.alternate? "#eee" : "#fff")
 
@@ -1352,7 +1350,7 @@ Rectangle {
 
                 itemDelegate: ScoreListTableDelegate {
 
-                    onChangeModel: {
+                    onChangeModel: (row, role, value) => {
 
                         if (row >= currentSpeedSectionsScoreList.count || row < 0 || row === undefined) {
                             return;
@@ -1393,37 +1391,37 @@ Rectangle {
                 }
 
                 //% "Speed sections start point name"
-                TableViewColumn {title: qsTrId("speed-sections-score-table-start-name"); role: "startPointName"; width: 150;}
+                TableColumn {title: qsTrId("speed-sections-score-table-start-name"); role: "startPointName"; width: 150;}
 
                 //% "Speed sections start point time"
-                TableViewColumn {title: qsTrId("speed-sections-score-table-time-start"); role: "time_start"; width: 80; }
+                TableColumn {title: qsTrId("speed-sections-score-table-time-start"); role: "time_start"; width: 80; }
 
                 //% "Speed sections end point name"
-                TableViewColumn {title: qsTrId("speed-sections-score-table-end-name"); role: "endPointName"; width: 150;}
+                TableColumn {title: qsTrId("speed-sections-score-table-end-name"); role: "endPointName"; width: 150;}
 
                 //% "Speed sections end point time"
-                TableViewColumn {title: qsTrId("speed-sections-score-table-time-end"); role: "time_end"; width: 80; }
+                TableColumn {title: qsTrId("speed-sections-score-table-time-end"); role: "time_end"; width: 80; }
 
                 //% "Speed sections distance"
-                TableViewColumn {title: qsTrId("speed-sections-score-table-distance"); role: "distance"; width: 80; }
+                TableColumn {title: qsTrId("speed-sections-score-table-distance"); role: "distance"; width: 80; }
 
                 //% "Speed sections time difference"
-                TableViewColumn {title: qsTrId("speed-sections-score-table-time-diff"); role: "time_diff"; width: 80; }
+                TableColumn {title: qsTrId("speed-sections-score-table-time-diff"); role: "time_diff"; width: 80; }
 
                 //% "Speed sections measured speed"
-                TableViewColumn {title: qsTrId("speed-sections-score-table-measured"); role: "manualSpeed"; width: 80;}
+                TableColumn {title: qsTrId("speed-sections-score-table-measured"); role: "manualSpeed"; width: 80;}
 
                 //% "Speed sections speed difference"
-                TableViewColumn {title: qsTrId("speed-sections-score-table-difference"); role: "speedDifference"; width: 80;}
+                TableColumn {title: qsTrId("speed-sections-score-table-difference"); role: "speedDifference"; width: 80;}
 
                 //% "Speed sections score points"
-                TableViewColumn {title: qsTrId("speed-sections-score-table-score"); role: "speedSecScore"; width: 80;}
+                TableColumn {title: qsTrId("speed-sections-score-table-score"); role: "speedSecScore"; width: 80;}
 
-//                TableViewColumn {title: "calculatedSpeed"; role: "calculatedSpeed"; width: 50; }
-//                TableViewColumn {title: "maxScore"; role: "maxScore"; width: 50; }
-//                TableViewColumn {title: "speedPenaly"; role: "speedPenaly"; width: 50; }
-//                TableViewColumn {title: "speedTolerance"; role: "speedTolerance"; width: 50; }
-//                TableViewColumn {title: "declared_speed"; role: "declared_speed"; width: 50; }
+//                TableColumn {title: "calculatedSpeed"; role: "calculatedSpeed"; width: 50; }
+//                TableColumn {title: "maxScore"; role: "maxScore"; width: 50; }
+//                TableColumn {title: "speedPenaly"; role: "speedPenaly"; width: 50; }
+//                TableColumn {title: "speedTolerance"; role: "speedTolerance"; width: 50; }
+//                TableColumn {title: "declared_speed"; role: "declared_speed"; width: 50; }
 
 //                Component.onCompleted: {
 //                    for (var i = 0; i < currentSpeedSectionsScoreList.count; i++) {
@@ -1443,7 +1441,7 @@ Rectangle {
             //% "Results window altitude sections tab"
             title: qsTrId("results-window-dialog-altitude-sections-table")
 
-            TableView {
+            DataTable {
 
                 id: newScoreTableAltitudeSecions
                 model: currentAltitudeSectionsScoreList
@@ -1451,6 +1449,9 @@ Rectangle {
 
 
                 rowDelegate: Rectangle {
+
+
+                    property var styleData: ({})
                     height: 30;
                     color: styleData.selected ? "#0077cc" : (styleData.alternate? "#eee" : "#fff")
 
@@ -1458,7 +1459,7 @@ Rectangle {
 
                 itemDelegate: ScoreListTableDelegate {
 
-                    onChangeModel: {
+                    onChangeModel: (row, role, value) => {
 
                         if (row >= currentAltitudeSectionsScoreList.count || row < 0 || row === undefined) {
                             return;
@@ -1485,25 +1486,25 @@ Rectangle {
                 }
 
                 //% "Alt sections start point name"
-                TableViewColumn {title: qsTrId("alt-sections-score-table-start-name"); role: "startPointName"; width: 150;}
+                TableColumn {title: qsTrId("alt-sections-score-table-start-name"); role: "startPointName"; width: 150;}
 
                 //% "Alt sections end point name"
-                TableViewColumn {title: qsTrId("alt-sections-score-table-end-name"); role: "endPointName"; width: 150;}
+                TableColumn {title: qsTrId("alt-sections-score-table-end-name"); role: "endPointName"; width: 150;}
 
                 //% "Alt sections min entries count"
-                TableViewColumn {title: qsTrId("alt-sections-score-table-min-entries-count"); role: "manualAltMinEntriesCount"; width: 150;}
+                TableColumn {title: qsTrId("alt-sections-score-table-min-entries-count"); role: "manualAltMinEntriesCount"; width: 150;}
 
                 //% "Alt sections min entries time"
-                TableViewColumn {title: qsTrId("alt-sections-score-table-min-entries-time"); role: "manualAltMinEntriesTime"; width: 150;}
+                TableColumn {title: qsTrId("alt-sections-score-table-min-entries-time"); role: "manualAltMinEntriesTime"; width: 150;}
 
                 //% "Alt sections max entries count"
-                TableViewColumn {title: qsTrId("alt-sections-score-table-max-entries-count"); role: "manualAltMaxEntriesCount"; width: 150;}
+                TableColumn {title: qsTrId("alt-sections-score-table-max-entries-count"); role: "manualAltMaxEntriesCount"; width: 150;}
 
                 //% "Alt sections max entries time"
-                TableViewColumn {title: qsTrId("alt-sections-score-table-max-entries-time"); role: "manualAltMaxEntriesTime"; width: 150;}
+                TableColumn {title: qsTrId("alt-sections-score-table-max-entries-time"); role: "manualAltMaxEntriesTime"; width: 150;}
 
                 //% "Alt sections score points"
-                TableViewColumn {title: qsTrId("alt-sections-score-table-score"); role: "altSecScore"; width: 150;}
+                TableColumn {title: qsTrId("alt-sections-score-table-score"); role: "altSecScore"; width: 150;}
             }
         }
 
@@ -1514,13 +1515,15 @@ Rectangle {
             //% "Results window space sections tab"
             title: qsTrId("results-window-dialog-space-sections-table")
 
-            TableView {
+            DataTable {
 
                 id: newScoreTableSpaceSecions
                 model: currentSpaceSectionsScoreList
                 anchors.fill: parent
 
                 rowDelegate: Rectangle {
+
+                    property var styleData: ({})
                     height: 30;
                     color: styleData.selected ? "#0077cc" : (styleData.alternate? "#eee" : "#fff")
 
@@ -1528,7 +1531,7 @@ Rectangle {
 
                 itemDelegate: ScoreListTableDelegate {
 
-                    onChangeModel: {
+                    onChangeModel: (row, role, value) => {
 
                         if (row >= currentSpaceSectionsScoreList.count || row < 0 || row === undefined) {
                             return;
@@ -1555,19 +1558,19 @@ Rectangle {
                 }
 
                 //% "Space sections start point name"
-                TableViewColumn {title: qsTrId("space-sections-score-table-start-name"); role: "startPointName"; width: 150;}
+                TableColumn {title: qsTrId("space-sections-score-table-start-name"); role: "startPointName"; width: 150;}
 
                 //% "Space sections end point name"
-                TableViewColumn {title: qsTrId("space-sections-score-table-end-name"); role: "endPointName"; width: 150;}
+                TableColumn {title: qsTrId("space-sections-score-table-end-name"); role: "endPointName"; width: 150;}
 
                 //% "Space sections entries out count"
-                TableViewColumn {title: qsTrId("space-sections-score-table-entries-count"); role: "manualEntries_out"; width: 150;}
+                TableColumn {title: qsTrId("space-sections-score-table-entries-count"); role: "manualEntries_out"; width: 150;}
 
                 //% "Space sections entries out time"
-                TableViewColumn {title: qsTrId("space-sections-score-table-entries-time"); role: "manualTime_spent_out"; width: 150;}
+                TableColumn {title: qsTrId("space-sections-score-table-entries-time"); role: "manualTime_spent_out"; width: 150;}
 
                 //% "Space sections score points"
-                TableViewColumn {title: qsTrId("space-sections-score-table-score"); role: "spaceSecScore"; width: 150;}
+                TableColumn {title: qsTrId("space-sections-score-table-score"); role: "spaceSecScore"; width: 150;}
             }
         }
 
@@ -1577,11 +1580,13 @@ Rectangle {
             title: qsTrId("results-window-dialog-poly-results")
             enabled: (currentPolyResultsScoreList.count > 0);
 
-            TableView {
+            DataTable {
                 anchors.fill: parent
                 model: currentPolyResultsScoreList;
 
                 rowDelegate: Rectangle {
+
+                    property var styleData: ({})
                     height: 30;
                     color: styleData.selected ? "#0077cc" : (styleData.alternate? "#eee" : "#fff")
 
@@ -1592,29 +1597,29 @@ Rectangle {
                 }
 
                 //% "Name"
-                TableViewColumn {title: qsTrId("results-window-dialog-poly-name"); role: "name"; width: 150;}
+                TableColumn {title: qsTrId("results-window-dialog-poly-name"); role: "name"; width: 150;}
                 //% "Inside start"
-                TableViewColumn {title: qsTrId("results-window-dialog-poly-time"); role: "inside_time_start"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-poly-time"); role: "inside_time_start"; width: 90;}
                 //% "Inside end"
-                TableViewColumn {title: qsTrId("results-window-dialog-poly-time-end"); role: "inside_time_end"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-poly-time-end"); role: "inside_time_end"; width: 90;}
                 //% "Inside fixes"
-                TableViewColumn {title: qsTrId("results-window-dialog-poly-inside-count"); role: "inside_count"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-poly-inside-count"); role: "inside_count"; width: 90;}
                 //% "Inside time"
-                TableViewColumn {title: qsTrId("results-window-dialog-poly-inside-seconds"); role: "inside_seconds"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-poly-inside-seconds"); role: "inside_seconds"; width: 90;}
 
                 //% "Outside start"
-                TableViewColumn {title: qsTrId("results-window-dialog-poly-time-outside"); role: "outside_time_start"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-poly-time-outside"); role: "outside_time_start"; width: 90;}
                 //% "Outside end"
-                TableViewColumn {title: qsTrId("results-window-dialog-poly-time-outside-end"); role: "outside_time_end"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-poly-time-outside-end"); role: "outside_time_end"; width: 90;}
                 //% "Outside fixes"
-                TableViewColumn {title: qsTrId("results-window-dialog-poly-outside-count"); role: "outside_count"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-poly-outside-count"); role: "outside_count"; width: 90;}
                 //% "Outside time"
-                TableViewColumn {title: qsTrId("results-window-dialog-poly-outside-seconds"); role: "outside_seconds"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-poly-outside-seconds"); role: "outside_seconds"; width: 90;}
 
-//                TableViewColumn {title: "results-window-dialog-poly-outside-alt-max"; role: "inside_alt_max"; width: 90;}
-//                TableViewColumn {title: "results-window-dialog-poly-outside-alt-min"; role: "inside_alt_min"; width: 90;}
-//                TableViewColumn {title: "results-window-dialog-poly-outside-alt-max"; role: "outside_alt_max"; width: 90;}
-//                TableViewColumn {title: "results-window-dialog-poly-outside-alt-min"; role: "outside_alt_min"; width: 90;}
+//                TableColumn {title: "results-window-dialog-poly-outside-alt-max"; role: "inside_alt_max"; width: 90;}
+//                TableColumn {title: "results-window-dialog-poly-outside-alt-min"; role: "inside_alt_min"; width: 90;}
+//                TableColumn {title: "results-window-dialog-poly-outside-alt-max"; role: "outside_alt_max"; width: 90;}
+//                TableColumn {title: "results-window-dialog-poly-outside-alt-min"; role: "outside_alt_min"; width: 90;}
             }
         }
 
@@ -1624,7 +1629,7 @@ Rectangle {
             title: qsTrId("results-window-dialog-circling-results").arg(currentCirclingScoreList.count)
             enabled: (currentCirclingScoreList.count > 0);
 
-            TableView {
+            DataTable {
                 id: circlingResultsValuesTable
                 anchors.fill: parent
                 model: currentCirclingScoreList;
@@ -1634,19 +1639,21 @@ Rectangle {
                 }
 
                 rowDelegate: Rectangle {
+
+                    property var styleData: ({})
                     height: 30;
                     color: styleData.selected ? "#0077cc" : (styleData.alternate? "#eee" : "#fff")
 
                 }
 
                 //% "First Time"
-                TableViewColumn {title: qsTrId("results-window-dialog-circling-first-time"); role: "time1"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-circling-first-time"); role: "time1"; width: 90;}
                 //% "Second Time"
-                TableViewColumn {title: qsTrId("results-window-dialog-circling-second-time"); role: "time2"; width: 90;}
+                TableColumn {title: qsTrId("results-window-dialog-circling-second-time"); role: "time2"; width: 90;}
                 //% "Latitude"
-                TableViewColumn {title: qsTrId("results-window-dialog-circling-lat"); role: "lat"; width: 150;}
+                TableColumn {title: qsTrId("results-window-dialog-circling-lat"); role: "lat"; width: 150;}
                 //% "Longitude"
-                TableViewColumn {title: qsTrId("results-window-dialog-circling-lon"); role: "lon"; width: 150;}
+                TableColumn {title: qsTrId("results-window-dialog-circling-lon"); role: "lon"; width: 150;}
 
                 Component.onCompleted: {
                     selection.selectionChanged.connect(rowSelected);
@@ -1704,7 +1711,7 @@ Rectangle {
                     height: triangleSizeText.paintedHeight
                 }
 
-                TableView {
+                DataTable {
                     id: selectedPositionsTable;
                     anchors.bottom: triangleSizeText.top;
                     anchors.top: parent.top;
@@ -1717,37 +1724,39 @@ Rectangle {
                     }
 
                     rowDelegate: Rectangle {
+
+                        property var styleData: ({})
                         height: 30;
                         color: styleData.selected ? "#0077cc" : (styleData.alternate? "#eee" : "#fff")
 
                     }
 
                     //% "Time"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-time"); role: "time"; width: 90;}
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-time"); role: "time"; width: 90;}
                     //% "Latitude"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-lat"); role: "lat"; width: 150;}
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-lat"); role: "lat"; width: 150;}
                     //% "Longitude"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-lon"); role: "lon"; width: 150;}
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-lon"); role: "lon"; width: 150;}
                     //% "Altitude"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-alt"); role: "alt"; width: 90;}
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-alt"); role: "alt"; width: 90;}
                     //% "Direction"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-azimuth"); role: "azimuth"; width: 90;}
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-azimuth"); role: "azimuth"; width: 90;}
 
                     //% "Distance to previous"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-distance-previous"); role: "distanceprev"; width: 90;}
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-distance-previous"); role: "distanceprev"; width: 90;}
                     //% "Time to previous"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-time-previous"); role: "timetoprev_str"; width: 90;}
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-time-previous"); role: "timetoprev_str"; width: 90;}
 
                     //% "Circling point"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-pointName"); role: "pointName"; width: 90;  }
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-pointName"); role: "pointName"; width: 90;  }
                     //% "d_min"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-minDistance"); role: "minDistance"; width: 60; }
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-minDistance"); role: "minDistance"; width: 60; }
                     //% "t_min"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-minTime"); role: "minTime"; width: 90; }
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-minTime"); role: "minTime"; width: 90; }
                     //% "d_max"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-maxDistance"); role: "maxDistance"; width: 60; }
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-maxDistance"); role: "maxDistance"; width: 60; }
                     //% "t_max"
-                    TableViewColumn {title: qsTrId("results-window-dialog-selected-position-maxTime"); role: "maxTime"; width: 90; }
+                    TableColumn {title: qsTrId("results-window-dialog-selected-position-maxTime"); role: "maxTime"; width: 90; }
 
 
                     Component.onCompleted: {
@@ -2018,7 +2027,7 @@ Rectangle {
             //% "Confirm"
             text: qsTrId("path-configuration-confirm-button")
             focus: true;
-            isDefault: true;
+            highlighted: true;
             onClicked: {
                 updateResultsData();
 

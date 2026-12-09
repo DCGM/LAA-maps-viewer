@@ -16,7 +16,8 @@ QStringList Worker::parseCSV(QString str)
 
     for (row = col = c = 0; c < str.length(); c++) {
 
-        cc = str[c], nc = str[c + 1]; // current character, next character
+        cc = str[c]; // current character
+        nc = (c + 1 < str.length()) ? str[c + 1] : QChar(); // next character, none after the last one
 
         if (arr.size() < row + 1)
             arr.push_back(QStringList()); // arr[row] = arr[row] || []; // create a new row if necessary

@@ -1,6 +1,5 @@
-import QtCharts 2.2
-import QtQuick 2.9
-
+import QtCharts
+import QtQuick
 PieSlice {
     property int mVal: 0
     property string mLabelShortcut: ""

@@ -1,9 +1,10 @@
-import QtQuick 2.9
+import QtQuick
 import "functions.js" as F
 import "geom.js" as G
 import "./components"
 
 Item {
+    property var styleData: ({})
 
     NativeText {
         width: parent.width

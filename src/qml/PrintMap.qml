@@ -1,7 +1,7 @@
-import QtQuick 2.9
+import QtQuick
 import "functions.js" as F
 import "geom.js" as G
-import cz.mlich 1.0
+import cz.mlich
 import "./components"
 
 Rectangle {
@@ -549,7 +549,7 @@ Rectangle {
             property int __firstX: -1;
             property int __firstY: -1;
 
-            onWheel:  {
+            onWheel: (wheel) => {
                 if (wheel.angleDelta.y > 0) {
                     setZoomLevelPoint(pinchmap.zoomLevel + 1, wheel.x, wheel.y);
                 } else {
@@ -558,7 +558,7 @@ Rectangle {
             }
 
 
-            onPressed: {
+            onPressed: (mouse) => {
 
                 pannedManually()
 
@@ -581,7 +581,7 @@ Rectangle {
 
             }
 
-            onPositionChanged: {
+            onPositionChanged: (mouse) => {
                 if (__isPanning) {
                     var dx = mouse.x - __lastX;
                     var dy = mouse.y - __lastY;

@@ -1,11 +1,12 @@
-import QtQuick 2.9
+import QtQuick
 import "functions.js" as F
-import QtQuick.Controls 1.4
+import QtQuick.Controls
 import "./components"
 
 Item {
     id: delegate
     property variant comboModel
+    property var styleData: ({})
 
     anchors.fill: parent;
 
@@ -51,7 +52,7 @@ Item {
                 }
             }
 
-            onClicked: {
+            onClicked: (mouse) => {
                 if(mouse.button === Qt.LeftButton) {
                     if(timer.running) {
                         dblClick();
@@ -94,15 +95,15 @@ Item {
         Connections {
             target: loaderCombobox.item
 
-            onCategorySelected: {
+            function onCategorySelected(newVal) {
                 changeModel(styleData.row, styleData.role, newVal)
             }
 
-            onClassifyChanged: {
+            function onClassifyChanged(index) {
                 changeModel(styleData.row, styleData.role, index)
             }
 
-            onComboBoxSelected: {
+            function onComboBoxSelected() {
                 selectRow(styleData.row);
             }
         }
@@ -113,7 +114,7 @@ Item {
         Component {
             id: contestantClassifyComboComponent
             ComboBox {
-                width: delegate.width - 10;
+                width: loaderCombobox.parent.width - 10;
 
                 signal categorySelected(string newVal);
                 signal classifyChanged(int index);
@@ -133,7 +134,7 @@ Item {
         Component {
             id: contestantCattegoryComboComponent
             ComboBox {
-                width: delegate.width - 10;
+                width: loaderCombobox.parent.width - 10;
 
                 signal categorySelected(string newVal);
                 signal classifyChanged(int index);
@@ -141,6 +142,7 @@ Item {
 
                 enabled: currentText !== "-"
                 model: competitionClassModel
+                textRole: "text"
                 currentIndex: getClassIndex(styleData.value);
 
                 property int prevIndex: -1
@@ -204,7 +206,7 @@ Item {
         anchors.margins: 4
         Connections {
             target: loaderTextEdit.item
-            onNewValue: {
+            function onNewValue(value) {
 
                 switch (styleData.role) {
 

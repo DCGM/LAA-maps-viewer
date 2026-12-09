@@ -1,7 +1,7 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
 import "functions.js" as F
 import "./components"
 
@@ -57,7 +57,7 @@ Component {
                     anchors.leftMargin: 5
                     anchors.verticalCenter: parent.verticalCenter
 
-                    onCheckedStateChanged: {
+                    onCheckStateChanged: {
                         rowDelegate.ListView.view.model.setProperty(index, "selected", checked ? 1 : 0);
                     }
                 }
@@ -131,7 +131,7 @@ Component {
                         id: checkBoxCompo
                         anchors.verticalCenter: parent.verticalCenter
 
-                        onCheckedStateChanged: {
+                        onCheckStateChanged: {
                             rowDelegate.ListView.view.model.setProperty(index, "selected", checked ? 1 : 0);
                         }
                     }

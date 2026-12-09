@@ -1,8 +1,9 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
 import "functions.js" as F
+import "./components"
 
 ApplicationWindow {
     id: igcChooseDialog;
@@ -119,7 +120,7 @@ ApplicationWindow {
     }
 
 
-    TableView {
+    DataTable {
         id: selectionTableView;
         anchors.top: parent.top
         anchors.left: parent.left;
@@ -130,97 +131,96 @@ ApplicationWindow {
         signal selectRow(int row);
 
         model: fileContestantPairModel;
-        selectionMode: SelectionMode.SingleSelection;
-        TableViewColumn {
+        TableColumn {
             //% "Filename"
             title: qsTrId("IGC-Choose-dialog-filename")
             role: "filename"
             width: 250
         }
-        TableViewColumn {
+        TableColumn {
             //% "Contestant"
             title: qsTrId("IGC-Choose-dialog-contestant")
             role: "contestant"
             width: 300
         }
-        TableViewColumn {
+        TableColumn {
             //% "Crew count"
             title: qsTrId("IGC-Choose-dialog-match-count")
             role: "matchCount"
             width: 40
         }
-        TableViewColumn {
+        TableColumn {
             //% "First fix"
             title: qsTrId("IGC-Choose-dialog-fix-first")
             role: "fixFirst"
             width: 80
         }
-        TableViewColumn {
+        TableColumn {
             //% "Last fix"
             title: qsTrId("IGC-Choose-dialog-fix-last")
             role: "fixLast"
             width: 80
         }
-        TableViewColumn {
+        TableColumn {
             //% "Count of fixes"
             title: qsTrId("IGC-Choose-dialog-fix-count")
             role: "fixCount"
             width: 80
         }
 
-        TableViewColumn {
+        TableColumn {
             //% "Date"
             title: qsTrId("IGC-Choose-dialog-date")
             role: "date"
             width: 80
         }
 
-        TableViewColumn {
+        TableColumn {
             //% "Pilot"
             title: qsTrId("IGC-Choose-dialog-pilot")
             role: "pilot"
             width: 80
         }
-        TableViewColumn {
+        TableColumn {
             //% "Altimeter Setting"
             title: qsTrId("IGC-Choose-dialog-altimeterSetting")
             role: "altimeterSetting"
             width: 80
         }
 
-        TableViewColumn {
+        TableColumn {
             //% "competitionClass"
             title: qsTrId("IGC-Choose-dialog-competitionClass")
             role: "competitionClass"
             width: 80
         }
 
-        TableViewColumn {
+        TableColumn {
             //% "competitionId"
             title: qsTrId("IGC-Choose-dialog-competitionId")
             role: "competitionId"
             width: 80
         }
-        TableViewColumn {
+        TableColumn {
             //% "manufacturer"
             title: qsTrId("IGC-Choose-dialog-manufacturer")
             role: "manufacturer"
             width: 80
         }
 
-        TableViewColumn {
+        TableColumn {
             //% "frType"
             title: qsTrId("IGC-Choose-dialog-frType")
             role: "frType"
             width: 80
         }
-        TableViewColumn {
+        TableColumn {
             //% "gliderId"
             title: qsTrId("IGC-Choose-dialog-gliderId")
             role: "gliderId"
             width: 80
         }
-        TableViewColumn {
+        TableColumn {
             //% "gps"
             title: qsTrId("IGC-Choose-dialog-gps")
             role: "gps"
@@ -260,7 +260,7 @@ ApplicationWindow {
             //% "Ok"
             text: qsTrId("IGC-Choose-Dialog-ok")
             focus: true;
-            isDefault: true;
+            highlighted: true;
             onClicked: {
                 if (datamodel === undefined) {
                     return;

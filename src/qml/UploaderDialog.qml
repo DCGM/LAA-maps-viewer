@@ -1,7 +1,7 @@
-import QtQuick 2.9
-import QtQuick.Controls 1.4
-import QtQuick.Dialogs 1.2
-import QtQuick.Layouts 1.3
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Dialogs
+import QtQuick.Layouts
 import "./components"
 
 ApplicationWindow {
@@ -100,8 +100,8 @@ ApplicationWindow {
             ProgressBar {
 
                 id: progressBar
-                minimumValue: 0
-                maximumValue: 100
+                from: 0
+                to: 100
                 value: 0
                 Layout.fillWidth: true;
             }

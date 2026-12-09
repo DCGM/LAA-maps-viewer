@@ -1,7 +1,6 @@
 // import "uiconstants.js" as UI
 
-import QtQuick 2.9
-
+import QtQuick
 Image {
     id: item
 
