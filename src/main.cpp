@@ -19,6 +19,7 @@
 #include "networkaccessmanagerfactory.h"
 #include "pdfwriter.h"
 #include "resultscreater.h"
+#include "screenshotsteps.h"
 #include "sortfilterproxymodel.h"
 #include "uploader.h"
 #include "worker.h"
@@ -157,5 +158,17 @@ int main(int argc, char* argv[])
     QQuickWindow* window = qobject_cast<QQuickWindow*>(topLevel);
     window->setIcon(QIcon(":/images/viewer64.png"));
     window->show();
+
+    // For tests: run the screenshot steps from VIEWER_SCREENSHOT_STEPS, then quit.
+    const QString stepsFile = QString::fromLocal8Bit(qgetenv("VIEWER_SCREENSHOT_STEPS"));
+    if (!stepsFile.isEmpty()) {
+        const QString outputDir = QString::fromLocal8Bit(qgetenv("VIEWER_SCREENSHOT_DIR"));
+        ScreenshotSteps* steps = new ScreenshotSteps(window, topLevel, outputDir);
+        if (!steps->load(stepsFile)) {
+            return 1;
+        }
+        steps->start();
+    }
+
     return app.exec();
 }
