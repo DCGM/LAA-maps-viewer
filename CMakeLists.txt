@@ -77,6 +77,16 @@ target_compile_definitions(viewer
 target_link_libraries(viewer
   PRIVATE Qt5::Core Qt5::Gui Qt5::Quick Qt5::Widgets Qt5::Charts Qt5::Xml)
 
+enable_testing()
+find_package(Qt5 COMPONENTS Test REQUIRED)
+add_executable(tst_igc
+  tests/tst_igc.cpp
+  src/igc.cpp
+)
+target_include_directories(tst_igc PRIVATE src)
+target_link_libraries(tst_igc PRIVATE Qt5::Core Qt5::Test)
+add_test(NAME tst_igc COMMAND tst_igc)
+
 
 option(DEPLOY_QT_LIBRARIES "Deploy Qt libraries to executable path" OFF)
 if(DEPLOY_QT_LIBRARIES)
