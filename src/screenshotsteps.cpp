@@ -123,15 +123,9 @@ void ScreenshotSteps::runNextStep()
         if (sequence.isEmpty()) {
             fail("key: unknown key: " + argument);
         } else {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-            const int key = sequence[0].key();
-            const Qt::KeyboardModifiers modifiers = sequence[0].keyboardModifiers();
-#else
-            const int key = sequence[0] & ~Qt::KeyboardModifierMask;
-            const Qt::KeyboardModifiers modifiers = Qt::KeyboardModifiers(sequence[0] & Qt::KeyboardModifierMask);
-#endif
-            QKeyEvent press(QEvent::KeyPress, key, modifiers);
-            QKeyEvent release(QEvent::KeyRelease, key, modifiers);
+            const QKeyCombination key = sequence[0];
+            QKeyEvent press(QEvent::KeyPress, key.key(), key.keyboardModifiers());
+            QKeyEvent release(QEvent::KeyRelease, key.key(), key.keyboardModifiers());
             QCoreApplication::sendEvent(m_window, &press);
             QCoreApplication::sendEvent(m_window, &release);
         }
@@ -144,7 +138,7 @@ void ScreenshotSteps::runNextStep()
 
 void ScreenshotSteps::sendMouse(QQuickWindow* window, const QString& kind, const QPointF& position)
 {
-    const QPointF global = window->mapToGlobal(position.toPoint());
+    const QPointF global = window->mapToGlobal(position);
     const Qt::MouseButton button = (kind == QLatin1String("rclick")) ? Qt::RightButton : Qt::LeftButton;
 
     if (kind == QLatin1String("wheelup") || kind == QLatin1String("wheeldown")) {
