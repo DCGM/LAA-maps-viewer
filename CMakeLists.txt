@@ -122,3 +122,17 @@ elseif(UNIX)
 else()
     message(SEND_ERROR "You are on an unsupported platform! (Not Win32, Mac OS X or Unix)")
 endif(WIN32)
+
+# Scoring unit tests (src/qml/scoring.js), they need node.js
+enable_testing()
+find_program(NODE_EXECUTABLE node)
+if(NODE_EXECUTABLE)
+    add_test(NAME scoring_copies COMMAND ${NODE_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/check-copies.js)
+    foreach(DATA_SET 2016 2026)
+        set(DATA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/${DATA_SET})
+        add_test(NAME scoring_${DATA_SET} COMMAND ${NODE_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/run.js
+                 ${DATA_DIR}/track.json ${DATA_DIR} ${DATA_DIR}/results.csv)
+    endforeach()
+else()
+    message(STATUS "node not found: scoring tests are not added")
+endif()
