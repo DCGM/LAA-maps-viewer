@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.16)
 
 project(viewer LANGUAGES CXX)
 
@@ -8,7 +8,7 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_VERBOSE_MAKEFILE ON)
 set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
@@ -28,8 +28,7 @@ execute_process(COMMAND
 
 add_definitions( -DGIT_VERSION="${GIT_VERSION}" )
 
-find_package(Qt5 COMPONENTS Core Quick Xml Widgets Charts LinguistTools REQUIRED)
-find_package(Qt5QuickCompiler)
+find_package(Qt6 COMPONENTS Core Quick Xml Widgets Charts LinguistTools REQUIRED)
 SET(RESOURCES viewer.qrc)
 
 file(GLOB TS_FILES i18n/*.ts)
@@ -44,7 +43,6 @@ add_executable(viewer WIN32
   src/networkaccessmanagerfactory.cpp
   src/pdfwriter.cpp
   src/resultscreater.cpp
-  src/sortfilterproxymodel.cpp
   src/uploader.cpp
   src/worker.cpp
   src/screenshotsteps.cpp
@@ -53,12 +51,12 @@ add_executable(viewer WIN32
   ${TS_FILES}
 )
 
-QT5_ADD_TRANSLATION(QM_FILES ${TS_FILES}
+qt6_add_translation(QM_FILES ${TS_FILES}
     OPTIONS "-idbased")
 add_custom_target(translations DEPENDS ${QM_FILES})
 add_dependencies(viewer translations)
 
-QT5_CREATE_TRANSLATION(QT_FILES "${CMAKE_SOURCE_DIR}"
+qt6_create_translation(QT_FILES "${CMAKE_SOURCE_DIR}"
     OPTIONS "-no-obsolete")
 
 install(FILES ${QM_FILES}
@@ -76,16 +74,16 @@ install(TARGETS viewer RUNTIME
 target_compile_definitions(viewer
   PRIVATE $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:QT_QML_DEBUG>)
 target_link_libraries(viewer
-  PRIVATE Qt5::Core Qt5::Gui Qt5::Quick Qt5::Widgets Qt5::Charts Qt5::Xml)
+  PRIVATE Qt6::Core Qt6::Gui Qt6::Quick Qt6::Widgets Qt6::Charts Qt6::Xml)
 
 enable_testing()
-find_package(Qt5 COMPONENTS Test REQUIRED)
+find_package(Qt6 COMPONENTS Test REQUIRED)
 add_executable(tst_igc
   tests/tst_igc.cpp
   src/igc.cpp
 )
 target_include_directories(tst_igc PRIVATE src)
-target_link_libraries(tst_igc PRIVATE Qt5::Core Qt5::Test)
+target_link_libraries(tst_igc PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME tst_igc COMMAND tst_igc)
 
 

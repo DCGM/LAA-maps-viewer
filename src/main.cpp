@@ -20,7 +20,6 @@
 #include "pdfwriter.h"
 #include "resultscreater.h"
 #include "screenshotsteps.h"
-#include "sortfilterproxymodel.h"
 #include "uploader.h"
 #include "worker.h"
 
@@ -33,7 +32,7 @@ void myMessageHandler(QtMsgType type, const QMessageLogContext& context, const Q
 
     QDateTime now = QDateTime::currentDateTime();
     int offset = now.offsetFromUtc();
-    now.setOffsetFromUtc(offset);
+    now = now.toOffsetFromUtc(offset);
 
 #if defined(Q_OS_LINUX)
     if (!QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).exists()) {
@@ -49,41 +48,39 @@ void myMessageHandler(QtMsgType type, const QMessageLogContext& context, const Q
     QTextStream std_err(stderr, QIODevice::WriteOnly);
 
     if (!outFile.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
-        std_err << "Cannot open log file" << endl;
+        std_err << "Cannot open log file" << Qt::endl;
     }
     QTextStream ts(&outFile);
 
     switch (type) {
     case QtDebugMsg:
         txt = QString("%1 [D] %2:%3 @ %4(): %5").arg(now.toString(Qt::ISODate)).arg(context.file).arg(context.line).arg(context.function).arg(msg);
-        std_out << txt << endl;
+        std_out << txt << Qt::endl;
         break;
     case QtWarningMsg:
         txt = QString("%1 [W]: %2:%3 @ %4(): %5").arg(now.toString(Qt::ISODate)).arg(context.file).arg(context.line).arg(context.function).arg(msg);
-        std_out << txt << endl;
+        std_out << txt << Qt::endl;
         break;
     case QtCriticalMsg:
         txt = QString("%1 [C]: %2:%3 @ %4(): %5").arg(now.toString(Qt::ISODate)).arg(context.file).arg(context.line).arg(context.function).arg(msg);
-        std_err << txt << endl;
+        std_err << txt << Qt::endl;
         break;
     case QtFatalMsg:
         txt = QString("%1 [F]: %2:%3 @ %4(): %5").arg(now.toString(Qt::ISODate)).arg(context.file).arg(context.line).arg(context.function).arg(msg);
-        std_err << txt << endl;
+        std_err << txt << Qt::endl;
         abort();
     default:
         txt = QString("%1 [O]: %2:%3 @ %4(): %5").arg(now.toString(Qt::ISODate)).arg(context.file).arg(context.line).arg(context.function).arg(msg);
-        std_err << txt << endl;
+        std_err << txt << Qt::endl;
         break;
     }
-    ts << txt << endl;
+    ts << txt << Qt::endl;
 
     outFile.close();
 }
 
 int main(int argc, char* argv[])
 {
-    QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
-
     QApplication app(argc, argv);
 
     app.setOrganizationName("Brno University of Technology");
@@ -120,16 +117,16 @@ int main(int argc, char* argv[])
         app.installTranslator(&translator);
         engine.rootContext()->setContextProperty("locale", QLocale::system().bcp47Name());
         qDebug() << QLocale::system().name() << QLocale::system().bcp47Name();
-    } else if (translator.load(QLocale(), QLatin1String("viewer"), QLatin1String("_"), QString(QLibraryInfo::TranslationsPath))) {
+    } else if (translator.load(QLocale(), QLatin1String("viewer"), QLatin1String("_"), QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
         app.installTranslator(&translator);
         engine.rootContext()->setContextProperty("locale", QLocale::system().bcp47Name());
-        qDebug() << QLocale::system().name() << QLocale::system().bcp47Name() << QLibraryInfo::location(QLibraryInfo::TranslationsPath);
+        qDebug() << QLocale::system().name() << QLocale::system().bcp47Name() << QLibraryInfo::path(QLibraryInfo::TranslationsPath);
     } else {
         qDebug() << "translation.load() failed - falling back to English";
 
         if (translator.load(QLatin1String("viewer_en_US"), "./")) {
             app.installTranslator(&translator);
-        } else if (translator.load(QLatin1String("viewer_en_US"), QLibraryInfo::location(QLibraryInfo::TranslationsPath))) {
+        } else if (translator.load(QLatin1String("viewer_en_US"), QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
             app.installTranslator(&translator);
         }
 
