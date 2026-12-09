@@ -86,6 +86,18 @@ target_include_directories(tst_igc PRIVATE src)
 target_link_libraries(tst_igc PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME tst_igc COMMAND tst_igc)
 
+configure_file(tests/ui/evaluate.steps.in evaluate.steps @ONLY)
+add_test(NAME ui_evaluate_clean COMMAND ${CMAKE_COMMAND} -E remove_directory ${CMAKE_CURRENT_BINARY_DIR}/ui-evaluate)
+add_test(NAME ui_evaluate_copy COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026
+         ${CMAKE_CURRENT_BINARY_DIR}/ui-evaluate)
+add_test(NAME ui_evaluate COMMAND viewer)
+set_tests_properties(ui_evaluate_clean PROPERTIES FIXTURES_SETUP ui_evaluate_data)
+set_tests_properties(ui_evaluate_copy PROPERTIES FIXTURES_SETUP ui_evaluate_data DEPENDS ui_evaluate_clean)
+set_tests_properties(ui_evaluate PROPERTIES
+    FIXTURES_REQUIRED ui_evaluate_data
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QSG_RENDER_LOOP=basic;LC_ALL=C.UTF-8;HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate;XDG_DATA_HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate/.local/share;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate/.config;VIEWER_SCREENSHOT_STEPS=${CMAKE_CURRENT_BINARY_DIR}/evaluate.steps"
+    FAIL_REGULAR_EXPRESSION "is not installed;is not a type;unavailable;ReferenceError;TypeError;SyntaxError;Screenshot steps:")
+
 
 option(DEPLOY_QT_LIBRARIES "Deploy Qt libraries to executable path" OFF)
 if(DEPLOY_QT_LIBRARIES)
