@@ -355,10 +355,6 @@
         <source>Points</source>
         <translation>Body</translation>
     </message>
-    <message id="penalty-chart-title">
-        <source>Penalty</source>
-        <translation>Penalizace</translation>
-    </message>
     <message id="score-table-alt_manual">
         <source>Point altitude measuredPoint altitude manual</source>
         <translation>Výška změřeno</translation>

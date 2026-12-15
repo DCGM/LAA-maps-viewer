@@ -11,7 +11,6 @@ Source0:        https://github.com/DCGM/LAA-maps-viewer/archive/master.tar.gz#/%
 BuildRequires:  desktop-file-utils
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
-BuildRequires:  qt6-qtcharts-devel
 BuildRequires:  qt6-linguist
 BuildRequires:  git
 BuildRequires:  cmake

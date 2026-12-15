@@ -357,10 +357,6 @@
         <source>Points</source>
         <translation>Points</translation>
     </message>
-    <message id="penalty-chart-title">
-        <source>Penalty</source>
-        <translation>Penalty</translation>
-    </message>
     <message id="score-table-alt_manual">
         <source>Point altitude measuredPoint altitude manual</source>
         <translation>Altitude measured</translation>

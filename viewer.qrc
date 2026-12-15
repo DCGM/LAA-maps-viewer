@@ -11,7 +11,6 @@
         <file>src/qml/components/MyTranslator.qml</file>
         <file>src/qml/components/MyEditableTextField.qml</file>
         <file>src/qml/components/MyImage.qml</file>
-        <file>src/qml/components/MPieSlice.qml</file>
         <file>src/qml/components/AltChart.qml</file>
         <file>src/qml/components/ShadowElement.qml</file>
         <file>src/qml/components/MyReadOnlyTextField.qml</file>

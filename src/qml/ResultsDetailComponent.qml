@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import QtCharts
 import "functions.js" as F
 import "geom.js" as G
 import "./components"
@@ -1787,125 +1786,58 @@ Rectangle {
             //% "Summary"
             title: qsTrId("summary-tab-title")
 
-            onVisibleChanged:  {
-                model = curentContestant;
+            property ListModel summaryList: ListModel {}
 
-                penaltySum = 0;
-                penaltySum += summaryTab.model.startTimeScore !== -1 ? summaryTab.model.startTimeScore : 0;
-                //penaltySum += summaryTab.model.circlingScore !== -1 ? summaryTab.model.circlingScore : 0;
-                penaltySum += summaryTab.model.oppositeScore !== -1 ? summaryTab.model.oppositeScore : 0;
-                penaltySum += summaryTab.model.otherPenalty !== -1 ? summaryTab.model.otherPenalty : 0;
-                penaltySum += summaryTab.model.spaceSecScoreSum !== -1 ? summaryTab.model.spaceSecScoreSum : 0;
-                penaltySum += summaryTab.model.altSecScoreSum !== -1 ? summaryTab.model.altSecScoreSum : 0;
+            function appendRow(key, detail, points) {
+                if (points !== 0 && points !== -1) {
+                    summaryList.append({"name": qmlTranslator.myTranslate("html-results-ctnt-" + key + "-shortcut-legend"),
+                                        "detail": detail, "points": points});
+                }
             }
 
-            Component.onCompleted: {
-                model = curentContestant;
+            function fillSummary() {
+                var c = curentContestant;
+                var countDetail = (count, score) => count + " x " + score + qmlTranslator.myTranslate("html-points-shortcut");
+
+                summaryList.clear();
+                appendRow("markersOk", countDetail(c.markersOk, c.marker_max_score), getMarkersScore(c.markersOk, 0, 0, c.marker_max_score));
+                appendRow("photosOk", countDetail(c.photosOk, c.photos_max_score), getPhotosScore(c.photosOk, 0, 0, c.photos_max_score));
+                appendRow("landing", "", c.landingScore);
+                appendRow("otherPoints", "", c.otherPoints);
+                appendRow("tg", "", c.tgScoreSum);
+                appendRow("tp", "", c.tpScoreSum);
+                appendRow("sg", "", c.sgScoreSum);
+                appendRow("altLimits", "", c.altLimitsScoreSum);
+                appendRow("speedSec", "", c.speedSecScoreSum);
+
+                appendRow("takeOfF", c.startTimeDifference + " " + c.time_window_penalty + "%", c.startTimeScore);
+                appendRow("opposite", (c.oppositeCount * c.oposite_direction_penalty) + "%", c.oppositeScore);
+                appendRow("markersNok", countDetail(c.markersNok, c.marker_max_score), getMarkersScore(0, c.markersNok, 0, c.marker_max_score));
+                appendRow("markersFalse", countDetail(c.markersFalse, c.marker_max_score), getMarkersScore(0, 0, c.markersFalse, c.marker_max_score));
+                appendRow("photosNok", countDetail(c.photosNok, c.photos_max_score), getPhotosScore(0, c.photosNok, 0, c.photos_max_score));
+                appendRow("photosFalse", countDetail(c.photosFalse, c.photos_max_score), getPhotosScore(0, 0, c.photosFalse, c.photos_max_score));
+                appendRow("otherPenalty", "", c.otherPenalty);
+                appendRow("spaceSec", "", c.spaceSecScoreSum);
+                appendRow("altSec", "", c.altSecScoreSum);
             }
 
-            property var model;
-            property int penaltySum: 0;
-            property int chartFontSize: 9
-            property int chartLabelFontSize: 13
-            property real pieSeriesSize: 0.5
+            onVisibleChanged: {
+                if (visible) {
+                    fillSummary();
+                }
+            }
 
-            RowLayout {
-
-                id: chartsRow
+            DataTable {
                 anchors.fill: parent
+                model: summaryTab.summaryList
 
-                ChartView {
-
-                    theme: ChartView.ChartThemeBlueNcs
-                    antialiasing: true
-                    Layout.fillHeight: true
-                    Layout.fillWidth: true;
-                    animationOptions: ChartView.SeriesAnimations
-                    legend.visible: false;
-
+                TableColumn { role: "name"; width: 250 }
+                TableColumn { role: "detail"; width: 200 }
+                TableColumn {
                     //% "Points"
                     title: qsTrId("points-chart-title")
-                    //titleFont.bold: true
-                    titleFont.pointSize: summaryTab.chartLabelFontSize
-
-                    PieSeries {
-                        id: pieSeriesPositive
-                        size: summaryTab.pieSeriesSize
-
-                        property double armLengthFactor: 0.4
-
-
-                        MPieSlice { mVal: getMarkersScore(summaryTab.model.markersOk, 0, 0, summaryTab.model.marker_max_score); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-markersOk-shortcut"); mLabelDetail: String(summaryTab.model.markersOk) + " x " + String(summaryTab.model.marker_max_score) + qmlTranslator.myTranslate("html-points-shortcut"); }
-                        MPieSlice { mVal: getPhotosScore(summaryTab.model.photosOk, 0, 0, summaryTab.model.photos_max_score); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-photosOk-shortcut"); mLabelDetail: String(summaryTab.model.photosOk) + " x " + String(summaryTab.model.photos_max_score) + qmlTranslator.myTranslate("html-points-shortcut"); }
-                        MPieSlice { mVal: (summaryTab.model.landingScore); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-landing-shortcut"); mLabelDetail: String(summaryTab.model.landingScore) + " " + qmlTranslator.myTranslate("html-results-landing-accurancy");}
-                        MPieSlice { mAbs: true; mVal: summaryTab.model.otherPoints; mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-otherPoints-shortcut"); }
-                        MPieSlice { mAbs: true; mVal: summaryTab.model.tgScoreSum +
-                                                   summaryTab.model.tpScoreSum +
-                                                   summaryTab.model.sgScoreSum +
-                                                   summaryTab.model.altLimitsScoreSum;
-                                    mLabelShortcut: qmlTranslator.myTranslate("html-results-track-points");
-                                    mLabelDetail: (qmlTranslator.myTranslate("html-results-ctnt-tg-shortcut") + ": " + String(summaryTab.model.tgScoreSum) + qmlTranslator.myTranslate("html-points-shortcut") + ", " +
-                                                   qmlTranslator.myTranslate("html-results-ctnt-tp-shortcut") + ": " + String(summaryTab.model.tpScoreSum) + qmlTranslator.myTranslate("html-points-shortcut") + ", " +
-                                                   qmlTranslator.myTranslate("html-results-ctnt-sg-shortcut") + ": " + String(summaryTab.model.sgScoreSum) + qmlTranslator.myTranslate("html-points-shortcut") + ", " +
-                                                   qmlTranslator.myTranslate("html-results-ctnt-altLimits-shortcut") + ": " + String(summaryTab.model.altLimitsScoreSum) + qmlTranslator.myTranslate("html-points-shortcut") + ", " );
-                        }
-                        MPieSlice { mAbs: true; mVal: summaryTab.model.speedSecScoreSum; mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-speedSec-shortcut");}
-                    }
-
-                    Component.onCompleted: {
-                        // Set the common slice properties dynamically for convenience
-                        for (var i = 0; i < pieSeriesPositive.count; i++) {
-                            pieSeriesPositive.at(i).labelPosition = PieSlice.LabelOutside;
-                            pieSeriesPositive.at(i).labelVisible = true;
-                            pieSeriesPositive.at(i).labelFont = Qt.font({pointSize: summaryTab.chartFontSize})
-                        }
-                    }
-                }
-                ChartView {
-
-                    id: chartViewNegative
-                    theme: ChartView.ChartThemeBlueNcs
-                    antialiasing: true
-                    Layout.fillHeight: true
-                    Layout.preferredWidth: summaryTab.penaltySum !== 0 ? parent.width/2 : 0;
-                    animationOptions: ChartView.SeriesAnimations
-                    legend.visible: false;
-
-                    //% "Penalty"
-                    title: qsTrId("penalty-chart-title")
-                    titleFont.pointSize: summaryTab.chartLabelFontSize
-
-                    PieSeries {
-                        id: pieSeriesNegative
-                        size: summaryTab.pieSeriesSize
-
-                        property double armLengthFactor: 0.2
-
-                        MPieSlice { mVal: (summaryTab.model.startTimeScore); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-takeOfF-shortcut"); mLabelDetail: String(summaryTab.model.startTimeDifference) + " " + String(summaryTab.model.time_window_penalty) + "%"; }
-                        //MPieSlice { mVal: (summaryTab.model.circlingScore); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-circling-shortcut"); mLabelDetail: String(summaryTab.model.circlingCount * summaryTab.model.gyre_penalty) + "%" ; }
-                        MPieSlice { mVal: (summaryTab.model.oppositeScore); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-opposite-shortcut"); mLabelDetail: String(summaryTab.model.oppositeCount * summaryTab.model.oposite_direction_penalty) + "%"; }
-
-                        MPieSlice { mVal: (getMarkersScore(0, summaryTab.model.markersNok, 0, summaryTab.model.marker_max_score)); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-markersNok-shortcut"); mLabelDetail: String(summaryTab.model.markersNok) + " x " + String(summaryTab.model.marker_max_score) + qmlTranslator.myTranslate("html-points-shortcut");}
-                        MPieSlice { mVal: (getMarkersScore(0, 0, summaryTab.model.markersFalse, summaryTab.model.marker_max_score)); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-markersFalse-shortcut"); mLabelDetail: String(summaryTab.model.markersFalse) + " x " + String(summaryTab.model.marker_max_score) + qmlTranslator.myTranslate("html-points-shortcut");}
-
-                        MPieSlice { mVal: (getPhotosScore(0, summaryTab.model.photosNok, 0, summaryTab.model.photos_max_score)); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-photosNok-shortcut"); mLabelDetail: String(summaryTab.model.photosNok) + " x " + String(summaryTab.model.photos_max_score) + qmlTranslator.myTranslate("html-points-shortcut");}
-                        MPieSlice { mVal: (getPhotosScore(0, 0, summaryTab.model.photosFalse, summaryTab.model.photos_max_score)); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-photosFalse-shortcut"); mLabelDetail: String(summaryTab.model.photosFalse) + " x " + String(summaryTab.model.photos_max_score) + qmlTranslator.myTranslate("html-points-shortcut");}
-
-                        MPieSlice { mVal: (summaryTab.model.otherPenalty); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-otherPenalty-shortcut");}
-
-                        MPieSlice { mVal: (summaryTab.model.spaceSecScoreSum); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-spaceSec-shortcut");}
-                        MPieSlice { mVal: (summaryTab.model.altSecScoreSum); mLabelShortcut: qmlTranslator.myTranslate("html-results-ctnt-altSec-shortcut");}
-                    }
-
-                    Component.onCompleted: {
-
-                        // Set the common slice properties dynamically for convenience
-                        for (var i = 0; i < pieSeriesNegative.count; i++) {
-                            pieSeriesNegative.at(i).labelPosition = PieSlice.LabelOutside;
-                            pieSeriesNegative.at(i).labelVisible  = true;
-                            pieSeriesNegative.at(i).labelFont = Qt.font({pointSize: summaryTab.chartFontSize})
-                        }
-                    }
+                    role: "points"
+                    width: 100
                 }
             }
         }
