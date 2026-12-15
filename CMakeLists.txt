@@ -28,7 +28,7 @@ execute_process(COMMAND
 
 add_definitions( -DGIT_VERSION="${GIT_VERSION}" )
 
-find_package(Qt6 COMPONENTS Core Quick Xml Widgets Charts LinguistTools REQUIRED)
+find_package(Qt6 COMPONENTS Core Quick Xml Widgets LinguistTools REQUIRED)
 SET(RESOURCES viewer.qrc)
 
 file(GLOB TS_FILES i18n/*.ts)
@@ -74,7 +74,7 @@ install(TARGETS viewer RUNTIME
 target_compile_definitions(viewer
   PRIVATE $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:QT_QML_DEBUG>)
 target_link_libraries(viewer
-  PRIVATE Qt6::Core Qt6::Gui Qt6::Quick Qt6::Widgets Qt6::Charts Qt6::Xml)
+  PRIVATE Qt6::Core Qt6::Gui Qt6::Quick Qt6::Widgets Qt6::Xml)
 
 enable_testing()
 find_package(Qt6 COMPONENTS Test REQUIRED)
