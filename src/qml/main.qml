@@ -5117,8 +5117,12 @@ ApplicationWindow {
     function evaluate_all_data() {
         contestantsTable.currentRow = -1;
         contestantsTable.selection.clear();
-        for (var i = 0; i < contestantsTable.count; i++) {
-            contestantsTable.setProperty(i, "score", "");
+        for (var i = 0; i < contestantsListModel.count; i++) {
+            // keep the stored score of a crew whose IGC file is missing
+            var filePath = pathConfiguration.igcDirectory + "/" + contestantsListModel.get(i).filename;
+            if (file_reader.file_exists(Qt.resolvedUrl(filePath))) {
+                contestantsListModel.setProperty(i, "score", "");
+            }
         }
         evaluateTimer.running = true;
     }

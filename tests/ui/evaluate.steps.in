@@ -19,3 +19,19 @@ wait 15000
 js if (evaluateTimer.running) throw new Error("evaluation has not finished")
 js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
 js if (contestantsListModel.get(0).scorePoints1000 !== 1000) throw new Error("points to 1000: " + contestantsListModel.get(0).scorePoints1000)
+
+# The crew has a score and a result image now: Evaluate all scores it again.
+js contestantsListModel.setProperty(0, "tgScoreSum", 1)
+js evaluate_all_data()
+wait 15000
+js if (evaluateTimer.running) throw new Error("second evaluation has not finished")
+js if (contestantsListModel.get(0).tgScoreSum !== 572) throw new Error("not scored again: " + contestantsListModel.get(0).tgScoreSum)
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
+
+# Without the IGC file the stored score is kept.
+js contestantsListModel.setProperty(0, "filename", "missing.igc")
+js contestantsListModel.setProperty(0, "tgScoreSum", 1)
+js evaluate_all_data()
+wait 15000
+js if (evaluateTimer.running) throw new Error("third evaluation has not finished")
+js if (contestantsListModel.get(0).tgScoreSum !== 1) throw new Error("scored without the IGC file: " + contestantsListModel.get(0).tgScoreSum)
