@@ -1788,7 +1788,7 @@
     </message>
     <message id="results-window-dialog-poly-time">
         <source>Inside start</source>
-        <translation>Začátek unitř</translation>
+        <translation>Začátek uvnitř</translation>
     </message>
     <message id="results-window-dialog-poly-time-end">
         <source>Inside end</source>
