@@ -1554,6 +1554,8 @@ ApplicationWindow {
                         //computeScore(tpi, polys)
                         computingTimer.tpi = tpi;
                         computingTimer.polys = polys;
+                        computingTimer.filterCupCategory = map.filterCupCategory;
+                        computingTimer.filterCupData = map.filterCupData;
 
                         computingTimer.running = true;
                     }
@@ -5234,8 +5236,15 @@ ApplicationWindow {
 
         property variant tpi;
         property variant polys;
+        property int filterCupCategory;
+        property int filterCupData;
 
         onTriggered: {
+            // a crew of another category was selected since the gates were painted, wait for its own gates
+            if (filterCupCategory !== map.filterCupCategory || filterCupData !== map.filterCupData) {
+                map.requestUpdate();
+                return;
+            }
             computeScore(tpi, polys);
             writeAllRequest();
             running = false;

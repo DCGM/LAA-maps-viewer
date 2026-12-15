@@ -28,6 +28,17 @@ js if (evaluateTimer.running) throw new Error("second evaluation has not finishe
 js if (contestantsListModel.get(0).tgScoreSum !== 572) throw new Error("not scored again: " + contestantsListModel.get(0).tgScoreSum)
 js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
 
+# Another category without gates is painted, then the crew is selected before the score is computed from that paint:
+# the crew must not be scored with the gates of the other category.
+js contestantsTable.selection.clear()
+js map.filterCupCategory = tracks.tracks.length; map.filterCupData = 3; map.requestUpdate()
+wait 1000
+js contestantsListModel.setProperty(0, "score", "")
+js contestantsTable.selection.select(0); computingTimer.triggered()
+js if (contestantsListModel.get(0).score !== "") throw new Error("scored with the gates of another category: " + contestantsListModel.get(0).scorePoints)
+wait 5000
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
+
 # Without the IGC file the stored score is kept.
 js contestantsListModel.setProperty(0, "filename", "missing.igc")
 js contestantsListModel.setProperty(0, "tgScoreSum", 1)
