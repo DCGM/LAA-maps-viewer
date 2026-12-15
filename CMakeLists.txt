@@ -139,6 +139,8 @@ enable_testing()
 find_program(NODE_EXECUTABLE node)
 if(NODE_EXECUTABLE)
     add_test(NAME scoring_copies COMMAND ${NODE_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/check-copies.js)
+    add_test(NAME scoring_corridor COMMAND ${NODE_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/corridor.js
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2016/track.json)
     foreach(DATA_SET 2016 2026)
         set(DATA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/${DATA_SET})
         add_test(NAME scoring_${DATA_SET} COMMAND ${NODE_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/run.js

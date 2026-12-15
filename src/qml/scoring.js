@@ -103,7 +103,6 @@ function buildTpInfos(trackModel, categoryIndex) {
         polygonCachePoints.push({ "lat": prevItem.lat, "lon": prevItem.lon });
         if (c.type === "polyline") {
             var legPoly = getPolyByCid(c.ptr, poly);
-            // a polyline leg without a polygon (ptr -1) adds no points: its space section is always out
             if (legPoly !== undefined) {
                 var p = prevItem;
                 for (var k = 0; k < legPoly.points.length; k++) {
@@ -111,8 +110,8 @@ function buildTpInfos(trackModel, categoryIndex) {
                     polygonCachePoints.push({ "lat": p.lat, "lon": p.lon });
                 }
                 angle = (G.getBearingTo(p.lat, p.lon, item.lat, item.lon) + 90) % 360;
-                polygonCachePoints.push({ "lat": item.lat, "lon": item.lon });
             }
+            polygonCachePoints.push({ "lat": item.lat, "lon": item.lon });
         } else if (c.type === "arc1" || c.type === "arc2") {
             var center = getPtByPid(c.ptr, points);
             if (center !== undefined) {
@@ -126,9 +125,9 @@ function buildTpInfos(trackModel, categoryIndex) {
                         polygonCachePoints.push({ "lat": prevArc[0], "lon": prevArc[1] });
                     }
                     angle = (G.getBearingTo(prevArc[0], prevArc[1], item.lat, item.lon) + 90) % 360;
-                    polygonCachePoints.push({ "lat": item.lat, "lon": item.lon });
                 }
             }
+            polygonCachePoints.push({ "lat": item.lat, "lon": item.lon });
         } else if (c.type === "none" || c.type === "line") {
             polygonCachePoints.push({ "lat": item.lat, "lon": item.lon });
         }

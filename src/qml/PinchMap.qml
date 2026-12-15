@@ -946,6 +946,7 @@ Rectangle {
                             var selPoly = getPolyByCid(c.ptr, poly);
                             if (selPoly === undefined) {
                                 ctx.moveTo(screenPoint[0], screenPoint[1])
+                                polygonCachePoints.push({"lat": item.lat, "lon": item.lon})
                             } else {
                                 var selPolyPoints = selPoly.points
                                 var prevPolyItem = {
@@ -1018,7 +1019,6 @@ Rectangle {
                                     distance = distance + igc.getDistanceTo(item.lat, item.lon, prevArcItem[0], prevArcItem[1]);
 
                                     ctx.lineTo(screenPoint[0], screenPoint[1])
-                                    polygonCachePoints.push({"lat": item.lat, "lon": item.lon})
 
 
 
@@ -1040,6 +1040,7 @@ Rectangle {
                                 ctx.moveTo(screenPoint[0], screenPoint[1])
 
                             }
+                            polygonCachePoints.push({"lat": item.lat, "lon": item.lon})
 
                             break;
                         case "arc3":
