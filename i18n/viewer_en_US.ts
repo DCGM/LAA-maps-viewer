@@ -68,7 +68,7 @@
     </message>
     <message id="main-map-menu-airspace-off">
         <source>Airspace Off</source>
-        <translation>Airspace Off</translation>
+        <translation>Airspace off</translation>
     </message>
     <message id="main-map-menu-airspace-prosoar">
         <source>Airspace (skylines.aero)</source>
@@ -116,7 +116,7 @@
     <message id="main-view-menu-category-counters-sb">
         <source>Contestant &amp;counters</source>
         <oldsource>Category counters</oldsource>
-        <translation>Contestants &amp;counters</translation>
+        <translation>Contestant &amp;counters</translation>
     </message>
     <message id="main-view-menu-comp-property-sb">
         <source>Competition &amp;details</source>
@@ -160,20 +160,20 @@
     </message>
     <message id="regen-res-message-dialog-title">
         <source>Regenerate results message title</source>
-        <translation>Settings differential</translation>
+        <translation>Settings changed</translation>
     </message>
     <message id="regen-res-message-dialog-text">
         <source>Competition property has been changed. Do you want to regenerate results?</source>
-        <translation>Competition property has been changed. Do you want to regenerate results?</translation>
+        <translation>The competition settings have changed. Do you want to generate the results again?</translation>
     </message>
     <message id="start-up-message-dialog-title">
         <source>Recovery settings</source>
         <oldsource>Viewer</oldsource>
-        <translation>Recovery settings</translation>
+        <translation>Restore settings</translation>
     </message>
     <message id="start-up-message-dialog-text">
         <source>Do you want to load previous enviroment settings?</source>
-        <translation>Do you want to load previous enviroment settings?</translation>
+        <translation>Do you want to restore the previous settings?</translation>
     </message>
     <message id="filelist-table-contestants">
         <source>Contestant</source>
@@ -185,7 +185,7 @@
     </message>
     <message id="results-window-dialog-manual-values-takeof-window">
         <source>Results window manual values take of window</source>
-        <translation>Take off window</translation>
+        <translation>Takeoff window</translation>
     </message>
     <message id="score-table-takeof-window-measured">
         <source>takeof window measured</source>
@@ -217,11 +217,11 @@
     </message>
     <message id="score-table-markers-ok">
         <source>markers ok count</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message id="score-table-markers-nok">
         <source>markers nok count</source>
-        <translation>Nok</translation>
+        <translation>Wrong</translation>
     </message>
     <message id="score-table-markers-false">
         <source>markers false count</source>
@@ -237,11 +237,11 @@
     </message>
     <message id="score-table-photos-ok">
         <source>photos ok count</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message id="score-table-photos-nok">
         <source>photos nok count</source>
-        <translation>Nok</translation>
+        <translation>Wrong</translation>
     </message>
     <message id="score-table-photos-false">
         <source>photos false count</source>
@@ -253,7 +253,7 @@
     </message>
     <message id="results-window-dialog-manual-values-circling-opposite-dirrection">
         <source>Results window manual values circling and opposite dirrection</source>
-        <translation>Circling on the track, countercurrent flight</translation>
+        <translation>Circling on the track, opposite direction flight</translation>
     </message>
     <message id="score-table-opposite-count">
         <source>circling on track countcircling on track scoreopposite dirrection on track count</source>
@@ -403,19 +403,19 @@
     </message>
     <message id="alt-sections-score-table-min-entries-count">
         <source>Alt sections min entries count</source>
-        <translation>Min alt entries count</translation>
+        <translation>Min altitude violations</translation>
     </message>
     <message id="alt-sections-score-table-min-entries-time">
         <source>Alt sections min entries time</source>
-        <translation>Min alt entries time</translation>
+        <translation>Min altitude violation time</translation>
     </message>
     <message id="alt-sections-score-table-max-entries-count">
         <source>Alt sections max entries count</source>
-        <translation>Max alt entries count</translation>
+        <translation>Max altitude violations</translation>
     </message>
     <message id="alt-sections-score-table-max-entries-time">
         <source>Alt sections max entries time</source>
-        <translation>Max alt entries time</translation>
+        <translation>Max altitude violation time</translation>
     </message>
     <message id="alt-sections-score-table-score">
         <source>Alt sections score points</source>
@@ -435,11 +435,11 @@
     </message>
     <message id="space-sections-score-table-entries-count">
         <source>Space sections entries out count</source>
-        <translation>Entries count</translation>
+        <translation>Violations</translation>
     </message>
     <message id="space-sections-score-table-entries-time">
         <source>Space sections entries out time</source>
-        <translation>Entries time</translation>
+        <translation>Violation time</translation>
     </message>
     <message id="space-sections-score-table-score">
         <source>Space sections score points</source>
@@ -513,7 +513,7 @@
     </message>
     <message id="filelist-table-classify">
         <source>Classify</source>
-        <translation>Classify</translation>
+        <translation>Classified</translation>
     </message>
     <message id="computing-status-title">
         <source>Computing...</source>
@@ -525,7 +525,7 @@
     </message>
     <message id="recovering-settings-status-title">
         <source>Recovering application settings...</source>
-        <translation>Recovering application settings...</translation>
+        <translation>Restoring settings...</translation>
     </message>
     <message id="loading-status-title">
         <source>Loading...</source>
@@ -561,7 +561,7 @@
     </message>
     <message id="main-file-menu-refresh-application">
         <source>&amp;Refresh application</source>
-        <translation>&amp;Reload applications</translation>
+        <translation>&amp;Reload registrations</translation>
     </message>
     <message id="scorelist-table-menu-remove-contestant">
         <source>Remove contestant</source>
@@ -581,7 +581,7 @@
     </message>
     <message id="pinchmap-not-set">
         <source>Not Set</source>
-        <translation>Not Set</translation>
+        <translation>Not set</translation>
     </message>
     <message id="pinchmap-error">
         <source>Error</source>
@@ -606,7 +606,7 @@
     </message>
     <message id="path-configuration-online-offline-regime">
         <source>Online offline regime</source>
-        <translation>Regime</translation>
+        <translation>Mode</translation>
     </message>
     <message id="path-configuration-competition-offline">
         <source>Offline</source>
@@ -661,11 +661,11 @@
     <message id="valid-apikey-connection-error-dialog-text">
         <source>Can not validate Api key on the server. Please check the network connection and try it again. %1</source>
         <oldsource>Can not validate Api key on the server. Please check the network connection and try it again.</oldsource>
-        <translation>Unable to connect to the server. Please check the network connection and try it again. %1</translation>
+        <translation>Unable to connect to the server. Check the network connection and try again. %1</translation>
     </message>
     <message id="competition-configuration-read-only-note">
         <source>Note: Online state - read-only</source>
-        <translation>Readonly - online state</translation>
+        <translation>Read-only - online mode</translation>
     </message>
     <message id="path-configuration-dialog-title-igc-folder">
         <source>IGC Folder</source>
@@ -768,7 +768,7 @@
     <message id="path-configuration-ok-button">
         <source>Ok</source>
         <oldsource>&amp;Ok</oldsource>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message id="path-configuration-ok-cancel">
         <source>Cancel</source>
@@ -927,15 +927,15 @@
     </message>
     <message id="select-competition-window-dialog-title">
         <source>Select competition window</source>
-        <translation>Competitions list</translation>
+        <translation>List of competitions</translation>
     </message>
     <message id="contestant-download-error-dialog-title">
         <source>Contestant download error dialog title</source>
-        <translation>Invalid registrations values</translation>
+        <translation>Invalid registrations</translation>
     </message>
     <message id="contestant-download-error-dialog-text">
         <source>Can not download registrations for selected competition. Some of the registrations includes invalid values. Please click on the Open button for more details.</source>
-        <translation>Can not download registrations for selected competition. Some of the registrations includes invalid values. Please click on the Open button for more details.</translation>
+        <translation>Cannot download registrations for the selected competition. Some of the registrations contain invalid values. Click the Open button for more details.</translation>
     </message>
     <message id="competitions-table-round">
         <source>Competition round</source>
@@ -955,7 +955,7 @@
     </message>
     <message id="contestant-download-access-error-dialog-text">
         <source>Can not download registrations for selected competition. Please check the settings (e.g. api_key) and try it again.</source>
-        <translation>Can not download registrations for selected competition. Please check the settings (e.g. API key) and try it again.</translation>
+        <translation>Cannot download registrations for the selected competition. Check the settings (for example, the API key) and try again.</translation>
     </message>
     <message id="contestant-download-connection-error-dialog-title">
         <source>Connection error dialog title</source>
@@ -964,7 +964,7 @@
     <message id="contestant-download-connection-error-dialog-text">
         <source>Can not download registrations for selected competition. Please check the network connection and try it again. %1</source>
         <oldsource>Can not download registrations for selected competition. Please check the network connection and try it again.</oldsource>
-        <translation>Can not download registrations for selected competition. Please check the network connection and try it again. %1</translation>
+        <translation>Cannot download registrations for the selected competition. Check the network connection and try again. %1</translation>
     </message>
     <message id="competitions-download-access-error-dialog-title">
         <source>Access error dialog title</source>
@@ -972,7 +972,7 @@
     </message>
     <message id="competitions-download-access-error-dialog-text">
         <source>Can not download competitions list from server. Please check the settings (e.g. api_key) and try it again.</source>
-        <translation>Can not download competitions list from server. Please check the settings (e.g.  API key) and try it again.</translation>
+        <translation>Cannot download the list of competitions from the server. Check the settings (for example, the API key) and try again.</translation>
     </message>
     <message id="competitions-download-connection-error-dialog-title">
         <source>Connection error dialog title</source>
@@ -981,7 +981,7 @@
     <message id="competitions-download-connection-error-dialog-text">
         <source>Can not download competitions list from server. Please check the network connection and try it again. %1</source>
         <oldsource>Can not download competitions list from server. Please check the network connection and try it again.</oldsource>
-        <translation>Can not download competitions list from server. Please check the network connection and try it again. %1</translation>
+        <translation>Cannot download the list of competitions from the server. Check the network connection and try again. %1</translation>
     </message>
     <message id="competition-type-navigation-along-known-track">
         <source>Navigation along known track</source>
@@ -997,7 +997,7 @@
     </message>
     <message id="competition-type-search-of-objects">
         <source>Search of objects</source>
-        <translation>Search of objects</translation>
+        <translation>Object search</translation>
     </message>
     <message id="competition-type-Triangle">
         <source>Triangle</source>
@@ -1013,7 +1013,7 @@
     </message>
     <message id="competition-list-ok-button">
         <source>Ok</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message id="competition-list-cancel-button">
         <source>Cancel</source>
@@ -1101,7 +1101,7 @@
     </message>
     <message id="html-results-circling">
         <source>circling on track</source>
-        <translation>Circling on track</translation>
+        <translation>Circling on the track</translation>
     </message>
     <message id="html-results-competition-arbitr">
         <source>competition referee</source>
@@ -1110,12 +1110,12 @@
     <message id="html-results-take-off-legend">
         <source>[S / E / D]</source>
         <oldsource>[O / N / F]</oldsource>
-        <translation>[S / M / D]</translation>
+        <translation>[C / M / D]</translation>
     </message>
     <message id="html-results-markers-legend">
         <source>[O / N / F]</source>
         <oldsource>[S / E / D]</oldsource>
-        <translation>[O / N / F]</translation>
+        <translation>[O / W / F]</translation>
     </message>
     <message id="html-results-point-legend">
         <source>[P]</source>
@@ -1179,7 +1179,7 @@
     </message>
     <message id="html-results-ctnt-landing-shortcut">
         <source>Lnd</source>
-        <translation>Lnf</translation>
+        <translation>Lnd</translation>
     </message>
     <message id="html-results-ctnt-takeOfF-shortcut">
         <source>TW</source>
@@ -1239,11 +1239,11 @@
     </message>
     <message id="html-results-ctnt-markersOk-shortcut-legend">
         <source>M legend</source>
-        <translation>Markers ok</translation>
+        <translation>Markers OK</translation>
     </message>
     <message id="html-results-ctnt-markersNok-shortcut-legend">
         <source>BM legend</source>
-        <translation>Markers nok</translation>
+        <translation>Markers wrong</translation>
     </message>
     <message id="html-results-ctnt-markersFalse-shortcut-legend">
         <source>FM legend</source>
@@ -1251,11 +1251,11 @@
     </message>
     <message id="html-results-ctnt-photosOk-shortcut-legend">
         <source>P legend</source>
-        <translation>Photos ok</translation>
+        <translation>Photos OK</translation>
     </message>
     <message id="html-results-ctnt-photosNok-shortcut-legend">
         <source>BP legend</source>
-        <translation>Photos nok</translation>
+        <translation>Photos wrong</translation>
     </message>
     <message id="html-results-ctnt-photosFalse-shortcut-legend">
         <source>FP legend</source>
@@ -1275,7 +1275,7 @@
     </message>
     <message id="html-results-ctnt-opposite-shortcut-legend">
         <source>OP legend</source>
-        <translation>Countercurrent fligh</translation>
+        <translation>Opposite direction flight</translation>
     </message>
     <message id="html-results-ctnt-otherPoints-shortcut-legend">
         <source>+p legend</source>
@@ -1347,7 +1347,7 @@
     </message>
     <message id="html-results-ctnt-classify">
         <source>classify</source>
-        <translation>Classify</translation>
+        <translation>Classified</translation>
     </message>
     <message id="html-results-ctnt-class-order">
         <source>class order</source>
@@ -1383,7 +1383,7 @@
     </message>
     <message id="html-results-landing-accurancy">
         <source>landing accurancy</source>
-        <translation>Landing accurancy</translation>
+        <translation>Landing accuracy</translation>
     </message>
     <message id="html-results-markers">
         <source>markers</source>
@@ -1399,11 +1399,11 @@
     </message>
     <message id="html-results-ok">
         <source>ok</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message id="html-results-opposite">
         <source>opposite</source>
-        <translation>Opposite flight direction</translation>
+        <translation>Opposite direction flight</translation>
     </message>
     <message id="html-results-other-penalty">
         <source>other penalty</source>
@@ -1427,7 +1427,7 @@
     </message>
     <message id="html-results-point-alt-measured">
         <source>alt measured</source>
-        <translation>Alt measured</translation>
+        <translation>Altitude measured</translation>
     </message>
     <message id="html-results-point-alt-min">
         <source>alt min</source>
@@ -1479,15 +1479,15 @@
     </message>
     <message id="html-results-tp-score">
         <source>tp results score</source>
-        <translation>TP Score</translation>
+        <translation>TP score</translation>
     </message>
     <message id="html-results-sg-score">
         <source>sg results score</source>
-        <translation>SG Score</translation>
+        <translation>SG score</translation>
     </message>
     <message id="html-results-alt-score">
         <source>alt results score</source>
-        <translation>Alt score</translation>
+        <translation>Altitude score</translation>
     </message>
     <message id="html-results-score">
         <source>results score</source>
@@ -1559,27 +1559,27 @@
     </message>
     <message id="html-results-alt-sec-min-count">
         <source>altitude sections min entries count</source>
-        <translation>Min alt entries count</translation>
+        <translation>Min altitude violations</translation>
     </message>
     <message id="html-results-alt-sec-min-time">
         <source>altitude sections min entries time</source>
-        <translation>Min alt entries time</translation>
+        <translation>Min altitude violation time</translation>
     </message>
     <message id="html-results-alt-sec-max-count">
         <source>altitude sections max entries count</source>
-        <translation>Max alt entries count</translation>
+        <translation>Max altitude violations</translation>
     </message>
     <message id="html-results-alt-sec-max-time">
         <source>altitude sections max entries time</source>
-        <translation>Max alt entries time</translation>
+        <translation>Max altitude violation time</translation>
     </message>
     <message id="html-results-space-sec-entries-count">
         <source>space sections entries count</source>
-        <translation>Entries count</translation>
+        <translation>Violations</translation>
     </message>
     <message id="html-results-space-sec-entries-time">
         <source>space sections entries time</source>
-        <translation>Entries time</translation>
+        <translation>Violation time</translation>
     </message>
     <message id="html-startList-order">
         <source>Starting number</source>
@@ -1604,7 +1604,7 @@
     </message>
     <message id="create-contestant-placeHolder-pilot-name">
         <source>Pilot name place holder</source>
-        <translation>Surname name</translation>
+        <translation>Surname first name</translation>
     </message>
     <message id="create-contestant-copilot-name">
         <source>Copilot name</source>
@@ -1612,7 +1612,7 @@
     </message>
     <message id="create-contestant-placeHolder-copilot-name">
         <source>Copilot name place holder</source>
-        <translation>Surname name</translation>
+        <translation>Surname first name</translation>
     </message>
     <message id="create-contestant-category">
         <source>Category</source>
@@ -1655,7 +1655,7 @@
     </message>
     <message id="IGC-Choose-Dialog-ok">
         <source>Ok</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message id="IGC-Choose-Dialog-deselect">
         <source>None</source>
@@ -1687,7 +1687,7 @@
     </message>
     <message id="refresh-dialog-ok-button">
         <source>Ok</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message id="refresh-dialog-cancel-button">
         <source>Cancel</source>
@@ -1717,7 +1717,7 @@
     <message id="results-upload-readonly-error-dialog-text">
         <source>Selected competition was already published and is currently in readonly mode. Please check the settings and try it again.</source>
         <oldsource>Selected competition is read only. Please check the settings and try it again.</oldsource>
-        <translation>Selected competition was already published and is currently in readonly mode. Please check the settings and try it again.</translation>
+        <translation>The selected competition is already published and is read-only. Check its settings on the server and try again.</translation>
     </message>
     <message id="results-upload-start-error-dialog-title">
         <source>Results upload error dialog title</source>
@@ -1725,7 +1725,7 @@
     </message>
     <message id="results-upload-start-error-dialog-text">
         <source>Unable to start the upload of the files. Please check the api key, destination competition and try it again.</source>
-        <translation>Unable to start the upload of the files. Please check the API key, destination competition and try it again.</translation>
+        <translation>Unable to start uploading the files. Check the API key and the destination competition, and try again.</translation>
     </message>
     <message id="results-upload-connection-error-dialog-title">
         <source>Connection error dialog title</source>
@@ -1734,7 +1734,7 @@
     <message id="results-upload-connection-error-dialog-text">
         <source>Unable to connect to the server. Please check the network connection and try it again. %1</source>
         <oldsource>Unable to connect to the server. Please check the network connection and try it again.</oldsource>
-        <translation>Unable to connect to the server. Please check the network connection and try it again. %1</translation>
+        <translation>Unable to connect to the server. Check the network connection and try again. %1</translation>
     </message>
     <message id="results-upload-finishing-error-dialog-title">
         <source>Results upload error</source>
@@ -1752,7 +1752,7 @@
     </message>
     <message id="create-contestant-classify">
         <source>Classify</source>
-        <translation>Classify</translation>
+        <translation>Classified</translation>
     </message>
     <message id="contestantsTableShowResultsDialog-missing-track">
         <source>Track file is missing</source>
@@ -1777,7 +1777,7 @@
     </message>
     <message id="speed-sections-score-table-time-diff">
         <source>Speed sections time difference</source>
-        <translation>Time of flight</translation>
+        <translation>Flight time</translation>
     </message>
     <message id="uploader-window-dialog-processing">
         <source>Processing results ...</source>
@@ -1802,7 +1802,7 @@
     </message>
     <message id="results-window-dialog-poly-time">
         <source>Inside start</source>
-        <translation>Start inside</translation>
+        <translation>Inside start</translation>
     </message>
     <message id="results-window-dialog-poly-time-end">
         <source>Inside end</source>
@@ -1844,7 +1844,7 @@
     </message>
     <message id="main-view-menu-zoom-to-position">
         <source>Center to position</source>
-        <translation>Center to position</translation>
+        <translation>Center on position</translation>
     </message>
     <message id="path-configuration-competition-circling-detection">
         <source>Circling detection (could be slow)</source>
@@ -1872,7 +1872,7 @@
     </message>
     <message id="IGC-Choose-dialog-altimeterSetting">
         <source>Altimeter Setting</source>
-        <translation>Altimeter Settings</translation>
+        <translation>Altimeter settings</translation>
     </message>
     <message id="IGC-Choose-dialog-competitionClass">
         <source>competitionClass</source>
@@ -1880,7 +1880,7 @@
     </message>
     <message id="IGC-Choose-dialog-competitionId">
         <source>competitionId</source>
-        <translation>Competition id</translation>
+        <translation>Competition ID</translation>
     </message>
     <message id="IGC-Choose-dialog-manufacturer">
         <source>manufacturer</source>
@@ -1888,11 +1888,11 @@
     </message>
     <message id="IGC-Choose-dialog-frType">
         <source>frType</source>
-        <translation>Recoreder type</translation>
+        <translation>Recorder type</translation>
     </message>
     <message id="IGC-Choose-dialog-gliderId">
         <source>gliderId</source>
-        <translation>Glider id</translation>
+        <translation>Glider ID</translation>
     </message>
     <message id="IGC-Choose-dialog-gps">
         <source>gps</source>
@@ -1966,7 +1966,7 @@
     </message>
     <message id="results-upload-finishing-error-dialog-text-unable">
         <source>Unable to complete the results upload. Please check the api key, destination competition, uploaded files and try it again.</source>
-        <translation>Unable to complete the results upload. Please check the api key, destination competition, uploaded files and try it again.</translation>
+        <translation>Unable to complete the upload of the results. Check the API key, the destination competition, and the uploaded files, and try again.</translation>
     </message>
     <message id="results-window-dialog-selected-position-pointName">
         <source>Circling point</source>
