@@ -35,3 +35,12 @@ js evaluate_all_data()
 wait 15000
 js if (evaluateTimer.running) throw new Error("third evaluation has not finished")
 js if (contestantsListModel.get(0).tgScoreSum !== 1) throw new Error("scored without the IGC file: " + contestantsListModel.get(0).tgScoreSum)
+
+# Save the crew without an IGC file and load the results again: the hand-entered points stay (markers, photos, landing).
+js var c = contestantsListModel; c.setProperty(0, "filename", ""); c.setProperty(0, "wptScoreDetails", ""); c.setProperty(0, "speedSectionsScoreDetails", ""); c.setProperty(0, "spaceSectionsScoreDetails", ""); c.setProperty(0, "altitudeSectionsScoreDetails", ""); c.setProperty(0, "score", ""); c.setProperty(0, "scorePoints", 1150)
+js writeAllNow()
+js contestantsListModel.clear()
+js workingTimer.action = "pathOnOk"; workingTimer.running = true
+wait 5000
+js if (contestantsListModel.get(0).filename !== "") throw new Error("the crew has an IGC file: " + contestantsListModel.get(0).filename)
+js if (contestantsListModel.get(0).scorePoints !== 1150) throw new Error("hand-entered points: " + contestantsListModel.get(0).scorePoints)

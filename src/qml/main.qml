@@ -2623,6 +2623,54 @@ ApplicationWindow {
         for (var i = 0; i < contestantsListModel.count; i++) {
             var contestant = contestantsListModel.get(i)
             applyPrevResultsSingle(i, contestant);
+
+            // a crew without an IGC file is never scored, only its manual values count
+            if (contestant.filename === "" && tracks !== undefined && tracks.tracks !== undefined) {
+                for (var t = 0; t < tracks.tracks.length; t++) {
+                    if (tracks.tracks[t].name === contestant.category) {
+                        trItem = tracks.tracks[t];
+                        loadManualValues(i);
+                        recalculateContestnatManualScoreValues(i);
+                        var score = getTotalScore(i);
+                        if (score > 0) {
+                            contestantsListModel.setProperty(i, "scorePoints", score);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    function loadManualValues(row) {
+        var contestant = contestantsListModel.get(row);
+
+        // load manual values from prev results cache
+        contestantsListModel.setProperty(row, "markersOk", contestant.prevResultsMarkersOk);
+        contestantsListModel.setProperty(row, "markersNok", contestant.prevResultsMarkersNok);
+        contestantsListModel.setProperty(row, "markersFalse", contestant.prevResultsMarkersFalse);
+        contestantsListModel.setProperty(row, "photosOk", contestant.prevResultsPhotosOk);
+        contestantsListModel.setProperty(row, "photosNok", contestant.prevResultsPhotosNok);
+        contestantsListModel.setProperty(row, "photosFalse", contestant.prevResultsPhotosFalse);
+        contestantsListModel.setProperty(row, "startTimeMeasured", contestant.prevResultsStartTimeMeasured);
+        contestantsListModel.setProperty(row, "landingScore", contestant.prevResultsLandingScore);
+        //contestantsListModel.setProperty(row, "circlingCount", contestant.prevResultsCirclingCount);
+        contestantsListModel.setProperty(row, "oppositeCount", contestant.prevResultsOppositeCount);
+        contestantsListModel.setProperty(row, "otherPoints", contestant.prevResultsOtherPoints);
+        contestantsListModel.setProperty(row, "otherPenalty", contestant.prevResultsOtherPenalty);
+        contestantsListModel.setProperty(row, "pointNote", contestant.prevResultsPointNote);
+        contestantsListModel.setProperty(row, "classify", contestant.prevResultsClassify);
+
+        // calc new start time difference
+        var sec = F.timeToUnix(contestant.prevResultsStartTimeMeasured);
+        var time;
+        if (sec > 0) { // valid time
+
+            var refVal = F.timeToUnix(contestant.startTime);
+            var diff = (sec - refVal);
+            contestantsListModel.setProperty(row, "startTimeDifference", F.addTimeStrFormat(diff));
+        } else {
+            // if prevResultsStartTimeMeasured not valid, difference is not valid -> no penalty
+            contestantsListModel.setProperty(row, "startTimeDifference", "");
         }
     }
 
@@ -3439,34 +3487,7 @@ ApplicationWindow {
         loadStringIntoListModel(spaceSectionsScoreListManualValuesCache, contestant.prevResultsSpaceSec, "; ");
         loadStringIntoListModel(altSectionsScoreListManualValuesCache, contestant.prevResultsAltSec, "; ");
 
-        // load manual values from prev results cache
-        contestantsListModel.setProperty(current, "markersOk", contestant.prevResultsMarkersOk);
-        contestantsListModel.setProperty(current, "markersNok", contestant.prevResultsMarkersNok);
-        contestantsListModel.setProperty(current, "markersFalse", contestant.prevResultsMarkersFalse);
-        contestantsListModel.setProperty(current, "photosOk", contestant.prevResultsPhotosOk);
-        contestantsListModel.setProperty(current, "photosNok", contestant.prevResultsPhotosNok);
-        contestantsListModel.setProperty(current, "photosFalse", contestant.prevResultsPhotosFalse);
-        contestantsListModel.setProperty(current, "startTimeMeasured", contestant.prevResultsStartTimeMeasured);
-        contestantsListModel.setProperty(current, "landingScore", contestant.prevResultsLandingScore);
-        //contestantsListModel.setProperty(current, "circlingCount", contestant.prevResultsCirclingCount);
-        contestantsListModel.setProperty(current, "oppositeCount", contestant.prevResultsOppositeCount);
-        contestantsListModel.setProperty(current, "otherPoints", contestant.prevResultsOtherPoints);
-        contestantsListModel.setProperty(current, "otherPenalty", contestant.prevResultsOtherPenalty);
-        contestantsListModel.setProperty(current, "pointNote", contestant.prevResultsPointNote);
-        contestantsListModel.setProperty(current, "classify", contestant.prevResultsClassify);
-
-        // calc new start time difference
-        var sec = F.timeToUnix(contestant.prevResultsStartTimeMeasured);
-        var time;
-        if (sec > 0) { // valid time
-
-            var refVal = F.timeToUnix(contestant.startTime);
-            var diff = (sec - refVal);
-            contestantsListModel.setProperty(current, "startTimeDifference", F.addTimeStrFormat(diff));
-        } else {
-            // if prevResultsStartTimeMeasured not valid, difference is not valid -> no penalty
-            contestantsListModel.setProperty(current, "startTimeDifference", "");
-        }
+        loadManualValues(current);
 
         console.time("computeScore")
 
