@@ -1192,7 +1192,7 @@ ApplicationWindow {
 
                         var filePath = pathConfiguration.igcDirectory + "/" + ctnt.filename;
                         if (file_reader.file_exists(Qt.resolvedUrl(filePath))) {
-                            var clipStartTime = mainViewMenuClipIgc.checked ? ctnt.startTime : "00:00:00" ;
+                            var clipStartTime = mainViewMenuClipIgc.checked ? F.logStartTime(ctnt.startTime) : "00:00:00" ;
                             igc.load( file_reader.toLocal(Qt.resolvedUrl(filePath)), clipStartTime , mainViewMenuClipIgc.checked);
                             errorLine.text = "";
                         } else {
@@ -3463,7 +3463,7 @@ ApplicationWindow {
             return;
         }
 
-        // Crews share loggers: before the start time the log can have the flight of another crew.
+        // Crews share loggers: the log can start with the flight of another crew.
         if (!mainViewMenuClipIgc.checked) {
             mainViewMenuClipIgc.checked = true; // loads the log again and computes the score from it
             return;
