@@ -186,6 +186,12 @@ function fixSeconds(time, nextTime) {
     return seconds < 0 ? seconds + 86400 : seconds;
 }
 
+// The log of a crew is used from 5 minutes before its start time: the crew may take off early, and the previous crew
+// with the same logger has landed by then.
+function logStartTime(startTime) {
+    return addTimeStrFormat(Math.max(timeToUnix(startTime) - 300, 0));
+}
+
 function test_timeToUnix() {
     var t = [
                 {

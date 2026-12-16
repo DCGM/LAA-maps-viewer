@@ -28,6 +28,17 @@ js if (evaluateTimer.running) throw new Error("second evaluation has not finishe
 js if (contestantsListModel.get(0).tgScoreSum !== 572) throw new Error("not scored again: " + contestantsListModel.get(0).tgScoreSum)
 js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
 
+# The crew crosses the first gate at 07:09:20. It counts up to 5 minutes before the start time, not earlier.
+js contestantsListModel.setProperty(0, "startTime", "07:12:00"); contestantsTable.rowSelected()
+js evaluate_all_data()
+wait 15000
+js var gate = JSON.parse(contestantsListModel.get(0).wptScoreDetails.split("; ")[0]); if (!gate.sg_hit_measured) throw new Error("first gate missed, start 07:12:00")
+js contestantsListModel.setProperty(0, "startTime", "07:15:00"); contestantsTable.rowSelected()
+js evaluate_all_data()
+wait 15000
+js var gate = JSON.parse(contestantsListModel.get(0).wptScoreDetails.split("; ")[0]); if (gate.sg_hit_measured) throw new Error("first gate hit, start 07:15:00")
+js contestantsListModel.setProperty(0, "startTime", "07:05:00"); contestantsTable.rowSelected()
+
 # The logger has the flight of another crew before the start time. "Clip GPS log" off shows it, but does not score it.
 js var f = "file://@CMAKE_CURRENT_BINARY_DIR@/ui-evaluate/crew-1.igc"; var lines = String(file_reader.read(f)).split("\n"); var first = lines.findIndex((l) => l[0] === "B"); var earlier = lines.filter((l) => l[0] === "B").map((l) => "B0" + (Number(l.substr(1, 2)) - 4) + l.substr(3)); file_reader.writeUTF8(f, lines.slice(0, first).concat(earlier, lines.slice(first)).join("\n"))
 js mainViewMenuClipIgc.checked = false

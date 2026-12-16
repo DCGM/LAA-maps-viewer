@@ -1,12 +1,12 @@
 // Fixes of an IGC file as the viewer gets them (src/igc.cpp and src/igcfiltered.cpp): only valid B records,
-// none before the start time, and with removeAfterLanding only 60 slow fixes after the first 3000 valid ones.
+// none more than 5 minutes before the start time, and with removeAfterLanding only 60 slow fixes after the first 3000 valid ones.
 'use strict';
 const fs = require('fs');
 const { G, F } = require('./load.js');
 
 function readFixes(file, startTime, removeAfterLanding) {
     const lines = fs.readFileSync(file, 'latin1').split(/\r?\n/);
-    const after = F.timeToUnix(startTime);
+    const after = F.timeToUnix(F.logStartTime(startTime));
     const fixes = [];
     let lat = 0;
     let lon = 0;
