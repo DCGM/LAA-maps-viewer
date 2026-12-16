@@ -3650,6 +3650,7 @@ ApplicationWindow {
             for (i = 1; i < igc.count; i++) {
                 igcthis = igcnext
                 igcnext = igc.get(i);
+                var fix_seconds = F.fixSeconds(igcthis.time, igcnext.time);
 
                 for (j = 0; j < tpiData.length; j++) {
                     var ti = tpiData[j]
@@ -3733,7 +3734,7 @@ ApplicationWindow {
                         }
 
                         if (parseFloat(igcthis.alt) > section.threshold_max) { // is above
-                            section_alt_array[j].time_spent_above = section.time_spent_above + 1;
+                            section_alt_array[j].time_spent_above = section.time_spent_above + fix_seconds;
 
                             if (!section.alt_is_above) { // entering space above
                                 section_alt_array[j].alt_is_above = true;
@@ -3747,7 +3748,7 @@ ApplicationWindow {
                         }
 
                         if (parseFloat(igcthis.alt) < section.threshold_min) { // is below
-                            section_alt_array[j].time_spent_below = section.time_spent_below + 1;
+                            section_alt_array[j].time_spent_below = section.time_spent_below + fix_seconds;
 
                             if (!section.alt_is_below) {
                                 section_alt_array[j].alt_is_below = true;
@@ -3798,7 +3799,7 @@ ApplicationWindow {
 
 
                                 if (mindistance > section.threshold) {
-                                    section_space_array[j].time_spent_out = section.time_spent_out + 1
+                                    section_space_array[j].time_spent_out = section.time_spent_out + fix_seconds
                                     if (!section.is_out) {
                                         section_space_array[j].is_out = true;
                                         section_space_array[j].entries_out = section.entries_out + 1;
@@ -3814,7 +3815,7 @@ ApplicationWindow {
                                 }
 
                                 if ((parseFloat(igcthis.alt) > section.alt_max_threshold) || (parseFloat(igcthis.alt) < section.alt_min_threshold) || (mindistance > section.threshold)) {
-                                    section_space_array[j].time_spent_out_bi = section.time_spent_out_bi + 1
+                                    section_space_array[j].time_spent_out_bi = section.time_spent_out_bi + fix_seconds
                                 }
 
                                 if (section_space_array[j].is_out_alt_min || section_space_array[j].is_out_alt_max || section_space_array[j].is_out) {
@@ -4113,7 +4114,7 @@ ApplicationWindow {
                     distance_out_spent = section.time_spent_out;
                     distance_out_bi_count = section.entries_out_bi;
                     distance_out_bi_spent = section.time_spent_out_bi;
-                    if (section.measure || (distance_max === F.distance_max_init)) {
+                    if (section.measure) {
                         distance_max = distance_time = distance_out_count = distance_out_spent = distance_out_bi_count = distance_out_bi_spent = '';
                     }
                 }

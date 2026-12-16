@@ -180,6 +180,12 @@ function timeToUnix(str) {
     return 0;
 }
 
+// Seconds between the times of two GPS fixes, also over midnight.
+function fixSeconds(time, nextTime) {
+    var seconds = timeToUnix(nextTime) - timeToUnix(time);
+    return seconds < 0 ? seconds + 86400 : seconds;
+}
+
 function test_timeToUnix() {
     var t = [
                 {
