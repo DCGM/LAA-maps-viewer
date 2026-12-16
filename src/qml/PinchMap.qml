@@ -1124,7 +1124,7 @@ Rectangle {
                     var prevItem = item;
 
                     var tp_enabled = getFlags(c.flags, tracks.default_flags, 0)
-                    var radius = (c.radius < 0) ? tracks.default_radius : c.radius;
+                    var radius = Number((c.radius < 0) ? tracks.default_radius : c.radius); // text in some files
 
                     if (tp_enabled) {
                         // kruznice
@@ -1270,7 +1270,7 @@ Rectangle {
 
                             var tp_enabled = getFlags(c.flags, tracks.default_flags, 0)
 //                            var tg_enabled = getFlags(c.flags, tracks.default_flags, 1)
-                            var radius = (c.radius < 0) ? tracks.default_radius : c.radius;
+                            var radius = Number((c.radius < 0) ? tracks.default_radius : c.radius); // text in some files
                             var prev = conns[i-1];
                             var prevItem = getPtByPid(prev.pid, points)
 

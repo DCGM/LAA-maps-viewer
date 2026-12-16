@@ -154,7 +154,7 @@ function buildTpInfos(trackModel, categoryIndex) {
     for (i = 0; i < conns.length; i++) {
         c = conns[i];
         item = getPtByPid(c.pid, points);
-        var radius = (c.radius < 0) ? tracks.default_radius : c.radius;
+        var radius = Number((c.radius < 0) ? tracks.default_radius : c.radius); // text in some files
         var showGate = (c.flags < 0) ? (tracks.default_flags > 1) : (c.flags > 1);
         var info = {
             "tid": c.tid,
