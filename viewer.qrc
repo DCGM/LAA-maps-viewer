@@ -49,6 +49,8 @@
         <file>src/qml/geom.js</file>
         <file>src/qml/md5.js</file>
         <file>src/qml/functions.js</file>
+        <file>src/qml/scoring.js</file>
+        <file>src/qml/flightevents.js</file>
 
         <file>images/emblem_readonly.png</file>
         <file>images/noimage-disabled.png</file>

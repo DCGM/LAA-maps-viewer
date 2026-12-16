@@ -80,6 +80,16 @@ js if (contestantsListModel.get(0).score !== "") throw new Error("scored with th
 wait 5000
 js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
 
+# The Flight events tab lists the take-off and the landing, and the score stays.
+js contestantsTableShowResultsDialog(0)
+wait 1000
+js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { for (var j = 0; j < kids[i].count; j++) { if (kids[i].getTab(j).eventList !== undefined) { kids[i].currentIndex = j; } } } }
+wait 2000
+shot flight-events
+js var kids = resultsDetailComponent.children; var list; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { list = kids[i].getTab(kids[i].currentIndex).eventList; } } var rows = []; for (var j = 0; j < list.count; j++) { rows.push(list.get(j).time + " " + list.get(j).event + " " + list.get(j).duration); } console.log("events: " + rows.join(", ")); if (list.count < 2 || list.get(0).event !== "Take-off" || list.get(list.count - 1).event !== "Landing") throw new Error("events: " + rows.join(", "))
+js resultsDetailComponent.visible = false
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
+
 # Without the IGC file the stored score is kept.
 js contestantsListModel.setProperty(0, "filename", "missing.igc")
 js contestantsListModel.setProperty(0, "tgScoreSum", 1)
