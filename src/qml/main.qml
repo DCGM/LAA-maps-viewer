@@ -3463,6 +3463,12 @@ ApplicationWindow {
             return;
         }
 
+        // Crews share loggers: before the start time the log can have the flight of another crew.
+        if (!mainViewMenuClipIgc.checked) {
+            mainViewMenuClipIgc.checked = true; // loads the log again and computes the score from it
+            return;
+        }
+
 
         if (tpiData.length > 0) {
             printMapWindow.makeImage();
