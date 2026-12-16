@@ -3657,15 +3657,23 @@ ApplicationWindow {
                 igcthis = igcnext
                 igcnext = igc.get(i);
                 var fix_seconds = F.fixSeconds(igcthis.time, igcnext.time);
+                var next_lat = parseFloat(igcnext.lat);
+                var this_position = { "lat": parseFloat(igcthis.lat), "lon": parseFloat(igcthis.lon) };
+                var near_gates = [];
 
                 for (j = 0; j < tpiData.length; j++) {
                     var ti = tpiData[j]
 
+                    // 1 degree of latitude is 111194.9 m: most gates are too far, without the slow distance
+                    if (Math.abs(next_lat - ti.lat) * 111194 > (ti.radius + 500)) {
+                        continue;
+                    }
 
                     var distance = igc.getDistanceTo(ti.lat, ti.lon, igcnext.lat, igcnext.lon);
                     if (distance > (ti.radius + 500)) {
                         continue;
                     }
+                    near_gates.push(ti);
 
                     if ((distance <= ti.radius) && (!ti.hit)) {
                         tpiData[j].hit = true;
@@ -3856,12 +3864,8 @@ ApplicationWindow {
                     }
                 }
 
-                for (j = 0; j < tpiData.length; j++) {
-                    var ti = tpiData[j]
-                    var distance = igc.getDistanceTo(ti.lat, ti.lon, igcnext.lat, igcnext.lon);
-                    if (distance > (ti.radius + 500)) {
-                        continue;
-                    }
+                for (j = 0; j < near_gates.length; j++) {
+                    var ti = near_gates[j]
                     var gate_inter = G.lineIntersection(parseFloat(igcthis.lat), parseFloat(igcthis.lon), parseFloat(igcnext.lat), parseFloat(igcnext.lon), ti.gateALat, ti.gateALon, ti.gateBLat, ti.gateBLon);
 
                     if (gate_inter !== false) {
@@ -3886,7 +3890,7 @@ ApplicationWindow {
                     var poly_result = poly_results[j];
                     poly_result.name = poly.name;
 
-                    var inside = G.pointInPolygon(poly.points, igcthis)
+                    var inside = G.pointInPolygon(poly.points, this_position)
                     if (inside) {
                         if (poly_result.inside_count === 0) {
                             poly_result.inside_time_start = igcthis.time;
