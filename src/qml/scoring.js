@@ -302,6 +302,9 @@ function evaluateFlight(tpiData, sectorCache, fixes, options) {
                 var already = F.timeToUnix(ti.time) > 0;
                 events.push({ "tid": ti.tid, "name": ti.name, "time": cur.time, "ok": ok, "already": already,
                               "flight": Math.round(flightAngle), "gate": Math.round(ti[angleKey]) });
+                if (!ok && !already && ti.wrong_direction_time === undefined) {
+                    ti.wrong_direction_time = cur.time;
+                }
                 if (!ok || already) {
                     continue;
                 }
@@ -686,6 +689,8 @@ function scoreCrew(trItem, flight, crew, manual) {
             "sg_hit_measured": ti.sg_hit,
             "sg_hit_manual": manualGateValue(manual.gates, "sg_hit_manual", ti.tid),
             "sg_category_max_score": trItem.sg_max_score,
+            "wrong_direction_time": (ti.sg_hit || ti.wrong_direction_time === undefined)
+                                    ? -1 : F.timeToUnix(ti.wrong_direction_time),
             "alt_max": trItem.conn[i].alt_max,
             "alt_min": trItem.conn[i].alt_min,
             "alt_measured": isNaN(altMeasured) ? -1 : altMeasured,

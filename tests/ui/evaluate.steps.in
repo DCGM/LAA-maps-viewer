@@ -28,6 +28,25 @@ js if (evaluateTimer.running) throw new Error("second evaluation has not finishe
 js if (contestantsListModel.get(0).tgScoreSum !== 572) throw new Error("not scored again: " + contestantsListModel.get(0).tgScoreSum)
 js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
 
+# A gate turned by 180 degrees: the crew crosses it in the wrong direction. The crew detail and the HTML results say when.
+js var gates = contestantsListModel.get(0).wptScoreDetails.split("; ").map((g) => JSON.parse(g)); var hit = gates.findIndex((g) => g.sg_hit_measured); var conn = tracks.tracks.find((t) => t.name === "C-RAL1").conn[hit]; conn.computed_angle = (conn.computed_angle + 180) % 360; map.requestUpdate()
+wait 1000
+js evaluate_all_data()
+wait 15000
+js var gates = contestantsListModel.get(0).wptScoreDetails.split("; ").map((g) => JSON.parse(g)); var wrong = gates.filter((g) => g.wrong_direction_time > 0); if (wrong.length !== 1 || wrong[0].sg_hit_measured) throw new Error("wrong direction: " + JSON.stringify(wrong))
+js if (String(file_reader.read("file://@CMAKE_CURRENT_BINARY_DIR@/ui-evaluate/Crew 1_C-RAL1.html")).indexOf("(wrong direction 0") === -1) throw new Error("wrong direction is not in the HTML results")
+js contestantsTableShowResultsDialog(0)
+wait 1000
+js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { kids[i].currentIndex = 2; } }
+wait 1000
+shot wrong-direction
+js resultsDetailComponent.visible = false
+js var gates = contestantsListModel.get(0).wptScoreDetails.split("; ").map((g) => JSON.parse(g)); var turned = gates.findIndex((g) => g.wrong_direction_time > 0); var conn = tracks.tracks.find((t) => t.name === "C-RAL1").conn[turned]; conn.computed_angle = (conn.computed_angle + 180) % 360; map.requestUpdate()
+wait 1000
+js evaluate_all_data()
+wait 15000
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points with the gate turned back: " + contestantsListModel.get(0).scorePoints)
+
 # Another category without gates is painted, then the crew is selected before the score is computed from that paint:
 # the crew must not be scored with the gates of the other category.
 js contestantsTable.selection.clear()

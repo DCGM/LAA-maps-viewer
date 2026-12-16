@@ -76,6 +76,10 @@ Item {
             //% "hit no"
             retVal = qsTrId("track-list-delegate-hit-no");
             break;
+        case ("html-results-wrong-direction"):
+            //% "wrong direction"
+            retVal = qsTrId("html-results-wrong-direction");
+            break;
         case ("hit-yes"):
             //% "hit yes"
             retVal = qsTrId("track-list-delegate-hit-yes");

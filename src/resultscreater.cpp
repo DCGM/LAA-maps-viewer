@@ -398,6 +398,12 @@ void ResultsCreater::createContestantResultsHTML(const QString& filename,
             tp_hit_measured = jsonObject["tp_hit_manual"].toDouble() < 0 ? jsonObject["tp_hit_measured"].toBool() : jsonObject["tp_hit_manual"].toBool();
             alt_measured = jsonObject["alt_manual"].toDouble() < 0 ? jsonObject["alt_measured"].toDouble() : jsonObject["alt_manual"].toDouble();
 
+            QString wrongDirection;
+            if (!sg_hit_measured && jsonObject["wrong_direction_time"].toInt() > 0) {
+                QTime crossed = QTime(0, 0, 0).addSecs(addUtcToTime(jsonObject["wrong_direction_time"].toInt(), utc_offset_sec));
+                wrongDirection = QString(" (%1 %2)").arg(getTranslatedString("html-results-wrong-direction"), crossed.toString("HH:mm:ss"));
+            }
+
             // check point type
             bool isTG = (int(jsonObject["type"].toDouble()) & 2) == 2;
             bool isTP = (int(jsonObject["type"].toDouble()) & 1) == 1;
@@ -411,7 +417,7 @@ void ResultsCreater::createContestantResultsHTML(const QString& filename,
                                       << (isTG ? "" : getFontColorStartTag("#bfbfbf")) + QTime(0, 0, 0).addSecs(addUtcToTime(jsonObject["tg_time_calculated"].toDouble(), utc_offset_sec)).toString("HH:mm:ss") + (isTG ? "" : getFontColorEndTag())
                                       << (isTG ? "" : getFontColorStartTag("#bfbfbf")) + QTime(0, 0, 0).addSecs(addUtcToTime(tg_time_measured, utc_offset_sec)).toString() + (isTG ? "" : getFontColorEndTag())
                                       << (isTP ? "" : getFontColorStartTag("#bfbfbf")) + (tp_hit_measured ? getTranslatedString("hit-yes") : getTranslatedString("hit-no")) + (isTP ? "" : getFontColorEndTag())
-                                      << (isSG ? "" : getFontColorStartTag("#bfbfbf")) + (sg_hit_measured ? getTranslatedString("hit-yes") : getTranslatedString("hit-no")) + (isSG ? "" : getFontColorEndTag())
+                                      << (isSG ? "" : getFontColorStartTag("#bfbfbf")) + (sg_hit_measured ? getTranslatedString("hit-yes") : getTranslatedString("hit-no")) + wrongDirection + (isSG ? "" : getFontColorEndTag())
                                       << ((jsonObject["alt_min"].toDouble() < 0 ? "GND" : QString::number(jsonObject["alt_min"].toDouble())) + " - " + (jsonObject["alt_max"].toDouble() < 0 ? "FL 660" : QString::number(jsonObject["alt_max"].toDouble())))
                                       << (alt_measured < 0 ? "" : QString::number(alt_measured))
 

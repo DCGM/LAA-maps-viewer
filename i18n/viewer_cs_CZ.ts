@@ -448,6 +448,14 @@
         <oldsource>hit yes</oldsource>
         <translation>Ano</translation>
     </message>
+    <message id="score-table-wrong_direction_time">
+        <source>Gate crossed in the wrong direction</source>
+        <translation>Opačný směr</translation>
+    </message>
+    <message id="html-results-wrong-direction">
+        <source>wrong direction</source>
+        <translation>opačný směr</translation>
+    </message>
     <message id="hit-no">
         <source>NO</source>
         <oldsource>hit no</oldsource>
