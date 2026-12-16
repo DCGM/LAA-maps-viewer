@@ -3714,7 +3714,10 @@ ApplicationWindow {
                                 }
                             }
 
-                        } else {
+                        } else if (!angle_ok) {
+                            if (!already_intersected && tpiData[j].wrong_direction_time === undefined) {
+                                tpiData[j].wrong_direction_time = igcthis.time;
+                            }
                             console.log(igcthis.time+ ": wrong direction on "+ ti.name  +":  B1 < A < B2: " + " " + Math.round(angle_low) + " " + Math.round(flight_angle) + "(+360) " + Math.round(angle_high))
                         }
 
@@ -4186,6 +4189,9 @@ ApplicationWindow {
                 "sg_hit_manual": sg_manual,
                 "sg_category_max_score": category_sg_max_score,
                 "sg_score": 0,
+
+                // seconds, -1: the gate was crossed in the right direction or not at all
+                "wrong_direction_time": (tpi_item.sg_hit || tpi_item.wrong_direction_time === undefined) ? -1 : F.timeToUnix(tpi_item.wrong_direction_time),
 
                 "alt_max": point_alt_max,
                 "alt_min": point_alt_min,

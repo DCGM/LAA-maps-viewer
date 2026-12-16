@@ -1270,6 +1270,9 @@ Rectangle {
                 //% "TG manual time"
                 TableColumn {title: qsTrId("score-table-tg_time_manual"); role: "tg_time_manual"; width: 100;}
 
+                //% "Gate crossed in the wrong direction"
+                TableColumn {title: qsTrId("score-table-wrong_direction_time"); role: "wrong_direction_time"; width: 120;}
+
                 //% "TG time difference"
                 TableColumn {title: qsTrId("score-table-tg_time_difference"); role: "tg_time_difference"; width: 100;}
 

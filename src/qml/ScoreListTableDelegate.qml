@@ -35,6 +35,7 @@ Item {
                   (styleData.role === "tp_score") ||
                   (styleData.role === "sg_hit_measured") ||
                   (styleData.role === "sg_score") ||
+                  (styleData.role === "wrong_direction_time") ||
                   (styleData.role === "alt_max") ||
                   (styleData.role === "alt_min") ||
                   (styleData.role === "alt_measured") ||
@@ -181,6 +182,7 @@ Item {
                 styleData.role !== "tp_score" &&
                 styleData.role !== "sg_hit_measured" &&
                 styleData.role !== "sg_score" &&
+                styleData.role !== "wrong_direction_time" &&
                 styleData.role !== "alt_max" &&
                 styleData.role !== "alt_min" &&
                 styleData.role !== "alt_measured" &&
@@ -325,6 +327,10 @@ Item {
                 break;
             case "tg_time_difference":
                 show = F.addTimeStrFormat(show);
+                break;
+            case "wrong_direction_time":
+                // undefined in the results of an older version
+                show = (value > 0) ? F.addTimeStrFormat(F.addUtcToTime(value, applicationWindow.utc_offset_sec)) : "";
                 break;
 
             case "sg_hit_manual":
