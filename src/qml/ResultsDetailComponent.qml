@@ -1491,13 +1491,13 @@ Rectangle {
                 TableColumn {title: qsTrId("alt-sections-score-table-end-name"); role: "endPointName"; width: 150;}
 
                 //% "Alt sections min entries count"
-                TableColumn {title: qsTrId("alt-sections-score-table-min-entries-count"); role: "manualAltMinEntriesCount"; width: 150;}
+                TableColumn {title: qsTrId("alt-sections-score-table-min-entries-count"); role: "manualAltMinEntriesCount"; width: 190;}
 
                 //% "Alt sections min entries time"
                 TableColumn {title: qsTrId("alt-sections-score-table-min-entries-time"); role: "manualAltMinEntriesTime"; width: 150;}
 
                 //% "Alt sections max entries count"
-                TableColumn {title: qsTrId("alt-sections-score-table-max-entries-count"); role: "manualAltMaxEntriesCount"; width: 150;}
+                TableColumn {title: qsTrId("alt-sections-score-table-max-entries-count"); role: "manualAltMaxEntriesCount"; width: 190;}
 
                 //% "Alt sections max entries time"
                 TableColumn {title: qsTrId("alt-sections-score-table-max-entries-time"); role: "manualAltMaxEntriesTime"; width: 150;}
@@ -1563,7 +1563,7 @@ Rectangle {
                 TableColumn {title: qsTrId("space-sections-score-table-end-name"); role: "endPointName"; width: 150;}
 
                 //% "Space sections entries out count"
-                TableColumn {title: qsTrId("space-sections-score-table-entries-count"); role: "manualEntries_out"; width: 150;}
+                TableColumn {title: qsTrId("space-sections-score-table-entries-count"); role: "manualEntries_out"; width: 190;}
 
                 //% "Space sections entries out time"
                 TableColumn {title: qsTrId("space-sections-score-table-entries-time"); role: "manualTime_spent_out"; width: 150;}

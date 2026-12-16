@@ -403,19 +403,19 @@
     </message>
     <message id="alt-sections-score-table-min-entries-count">
         <source>Alt sections min entries count</source>
-        <translation>Min altitude violations</translation>
+        <translation>Number of times below min</translation>
     </message>
     <message id="alt-sections-score-table-min-entries-time">
         <source>Alt sections min entries time</source>
-        <translation>Min altitude violation time</translation>
+        <translation>Duration below min</translation>
     </message>
     <message id="alt-sections-score-table-max-entries-count">
         <source>Alt sections max entries count</source>
-        <translation>Max altitude violations</translation>
+        <translation>Number of times above max</translation>
     </message>
     <message id="alt-sections-score-table-max-entries-time">
         <source>Alt sections max entries time</source>
-        <translation>Max altitude violation time</translation>
+        <translation>Duration above max</translation>
     </message>
     <message id="alt-sections-score-table-score">
         <source>Alt sections score points</source>
@@ -435,11 +435,11 @@
     </message>
     <message id="space-sections-score-table-entries-count">
         <source>Space sections entries out count</source>
-        <translation>Violations</translation>
+        <translation>Number of times outside</translation>
     </message>
     <message id="space-sections-score-table-entries-time">
         <source>Space sections entries out time</source>
-        <translation>Violation time</translation>
+        <translation>Duration outside</translation>
     </message>
     <message id="space-sections-score-table-score">
         <source>Space sections score points</source>
@@ -1559,27 +1559,27 @@
     </message>
     <message id="html-results-alt-sec-min-count">
         <source>altitude sections min entries count</source>
-        <translation>Min altitude violations</translation>
+        <translation>Number of times below min</translation>
     </message>
     <message id="html-results-alt-sec-min-time">
         <source>altitude sections min entries time</source>
-        <translation>Min altitude violation time</translation>
+        <translation>Duration below min</translation>
     </message>
     <message id="html-results-alt-sec-max-count">
         <source>altitude sections max entries count</source>
-        <translation>Max altitude violations</translation>
+        <translation>Number of times above max</translation>
     </message>
     <message id="html-results-alt-sec-max-time">
         <source>altitude sections max entries time</source>
-        <translation>Max altitude violation time</translation>
+        <translation>Duration above max</translation>
     </message>
     <message id="html-results-space-sec-entries-count">
         <source>space sections entries count</source>
-        <translation>Violations</translation>
+        <translation>Number of times outside</translation>
     </message>
     <message id="html-results-space-sec-entries-time">
         <source>space sections entries time</source>
-        <translation>Violation time</translation>
+        <translation>Duration outside</translation>
     </message>
     <message id="html-startList-order">
         <source>Starting number</source>
@@ -1604,7 +1604,7 @@
     </message>
     <message id="create-contestant-placeHolder-pilot-name">
         <source>Pilot name place holder</source>
-        <translation>Surname first name</translation>
+        <translation>Surname and first name</translation>
     </message>
     <message id="create-contestant-copilot-name">
         <source>Copilot name</source>
@@ -1612,7 +1612,7 @@
     </message>
     <message id="create-contestant-placeHolder-copilot-name">
         <source>Copilot name place holder</source>
-        <translation>Surname first name</translation>
+        <translation>Surname and first name</translation>
     </message>
     <message id="create-contestant-category">
         <source>Category</source>
