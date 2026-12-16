@@ -87,6 +87,11 @@ js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; 
 wait 2000
 shot flight-events
 js var kids = resultsDetailComponent.children; var list; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { list = kids[i].getTab(kids[i].currentIndex).eventList; } } var rows = []; for (var j = 0; j < list.count; j++) { rows.push(list.get(j).time + " " + list.get(j).event + " " + list.get(j).duration); } console.log("events: " + rows.join(", ")); if (list.count < 2 || list.get(0).event !== "Take-off" || list.get(list.count - 1).event !== "Landing") throw new Error("events: " + rows.join(", "))
+# A click on the first event shows the crew's position at that time on the map.
+js map.currentPositionIndex = 0
+mouse click (function() { var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { var tab = kids[i].getTab(kids[i].currentIndex); var p = tab.mapToItem(null, 150, 33); return [p.x, p.y]; } } })()
+wait 500
+js var kids = resultsDetailComponent.children; var list; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { list = kids[i].getTab(kids[i].currentIndex).eventList; } } if (map.currentPositionIndex === 0 || F.timeToUnix(map.currentPositionTime) !== list.get(0).seconds) throw new Error("position after the click: " + map.currentPositionIndex + " " + map.currentPositionTime + ", event " + list.get(0).seconds)
 js resultsDetailComponent.visible = false
 js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
 
