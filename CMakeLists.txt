@@ -147,6 +147,9 @@ if(NODE_EXECUTABLE)
     add_test(NAME scoring_text_radius COMMAND ${NODE_EXECUTABLE}
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/text-radius.js
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026 07:05:00 C-RAL1)
+    add_test(NAME scoring_turn_point COMMAND ${NODE_EXECUTABLE}
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/turn-point.js
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026 C-RAL1)
     add_test(NAME scoring_flight_events COMMAND ${NODE_EXECUTABLE}
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/flight-events.js)
     foreach(DATA_SET 2016 2026)

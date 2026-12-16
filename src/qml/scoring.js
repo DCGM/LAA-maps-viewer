@@ -289,7 +289,8 @@ function evaluateFlight(tpiData, sectorCache, fixes, options) {
                 if (d > ti.radius + 500) {
                     continue;
                 }
-                if (d <= ti.radius && !ti.hit) {
+                if (!ti.hit && (d <= ti.radius || G.isLineNearPoint(cur.lat, cur.lon, next.lat, next.lon,
+                                                                    ti.lat, ti.lon, ti.radius))) {
                     ti.hit = true;
                 }
                 var crossing = G.lineIntersection(cur.lat, cur.lon, next.lat, next.lon,

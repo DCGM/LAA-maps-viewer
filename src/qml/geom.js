@@ -356,6 +356,11 @@ function projectionPointToLineLatLon(Ax, Ay, Bx, By, Cx,Cy) {
     return metersToLatLon(D[0], D[1]);
 }
 
+// true if the line AB passes C in the distance or closer
+function isLineNearPoint(Ax, Ay, Bx, By, Cx, Cy, distance) {
+    var D = projectionPointToLineLatLon(Ax, Ay, Bx, By, Cx, Cy);
+    return getDistanceTo(D[0], D[1], Cx, Cy) <= distance;
+}
 
 /**
   * point C projected to line AB

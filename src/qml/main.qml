@@ -3675,7 +3675,11 @@ ApplicationWindow {
                     }
                     near_gates.push(ti);
 
-                    if ((distance <= ti.radius) && (!ti.hit)) {
+                    // the rules count a position in the circle, or a line between two positions that crosses it
+                    if ((!ti.hit) && ((distance <= ti.radius)
+                                      || G.isLineNearPoint(this_position.lat, this_position.lon,
+                                                           next_lat, parseFloat(igcnext.lon),
+                                                           ti.lat, ti.lon, ti.radius))) {
                         tpiData[j].hit = true;
                     }
 
