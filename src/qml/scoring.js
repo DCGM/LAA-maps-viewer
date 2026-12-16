@@ -279,6 +279,7 @@ function evaluateFlight(tpiData, sectorCache, fixes, options) {
         for (var i = 1; i < fixes.length; i++) {
             var cur = next;
             next = fixes[i];
+            var fixSeconds = F.fixSeconds(cur.time, next.time);
             for (j = 0; j < tpiData.length; j++) {
                 ti = tpiData[j];
                 d = G.getDistanceTo(ti.lat, ti.lon, next.lat, next.lon);
@@ -337,7 +338,7 @@ function evaluateFlight(tpiData, sectorCache, fixes, options) {
                 }
                 var alt = cur.alt;
                 if (alt > s.threshold_max) {
-                    s.time_spent_above++;
+                    s.time_spent_above += fixSeconds;
                     if (!s.alt_is_above) {
                         s.alt_is_above = true;
                         s.entries_above++;
@@ -347,7 +348,7 @@ function evaluateFlight(tpiData, sectorCache, fixes, options) {
                     s.alt_is_above = false;
                 }
                 if (alt < s.threshold_min) {
-                    s.time_spent_below++;
+                    s.time_spent_below += fixSeconds;
                     if (!s.alt_is_below) {
                         s.alt_is_below = true;
                         s.entries_below++;
@@ -388,7 +389,7 @@ function evaluateFlight(tpiData, sectorCache, fixes, options) {
                         s.distance = minDistance;
                     }
                     if (minDistance > s.threshold) {
-                        s.time_spent_out++;
+                        s.time_spent_out += fixSeconds;
                         if (!s.is_out) {
                             s.is_out = true;
                             s.entries_out++;
