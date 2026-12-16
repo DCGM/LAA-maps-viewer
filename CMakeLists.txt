@@ -144,6 +144,8 @@ if(NODE_EXECUTABLE)
     add_test(NAME scoring_wrong_direction COMMAND ${NODE_EXECUTABLE}
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/wrong-direction.js
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026 07:05:00 C-RAL1)
+    add_test(NAME scoring_flight_events COMMAND ${NODE_EXECUTABLE}
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/flight-events.js)
     foreach(DATA_SET 2016 2026)
         set(DATA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/${DATA_SET})
         add_test(NAME scoring_${DATA_SET} COMMAND ${NODE_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/run.js

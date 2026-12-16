@@ -4,6 +4,8 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 import "functions.js" as F
 import "geom.js" as G
+import "scoring.js" as Scoring
+import "flightevents.js" as FlightEvents
 import "./components"
 
 Rectangle {
@@ -1780,6 +1782,94 @@ Rectangle {
 
                 }
 
+            }
+        }
+
+        Tab {
+            id: flightEventsTab
+            //% "Flight events"
+            title: qsTrId("flight-events-tab-title")
+
+            property ListModel eventList: ListModel {}
+
+            function eventText(type) {
+                switch (type) {
+                case "takeoff":
+                    //% "Take-off"
+                    return qsTrId("flight-event-takeoff");
+                case "landing":
+                    //% "Landing"
+                    return qsTrId("flight-event-landing");
+                case "nextFlight":
+                    //% "Take-off again"
+                    return qsTrId("flight-event-next-flight");
+                case "wrongDirection":
+                    //% "Gate crossed in the opposite direction"
+                    return qsTrId("flight-event-wrong-direction");
+                case "againstTrack":
+                    //% "Flight against the track direction"
+                    return qsTrId("flight-event-against-track");
+                case "gap":
+                    //% "No valid GPS position"
+                    return qsTrId("flight-event-gap");
+                }
+                return type;
+            }
+
+            function fillEvents() {
+                eventList.clear();
+                var filePath = Qt.resolvedUrl(pathConfiguration.igcDirectory + "/" + curentContestant.filename);
+                if (tracks === undefined || tracks.tracks === undefined || curentContestant.filename === "" || !file_reader.file_exists(filePath)) {
+                    return;
+                }
+                var category = -1;
+                for (var i = 0; i < tracks.tracks.length; i++) {
+                    if (tracks.tracks[i].name === curentContestant.category) {
+                        category = i;
+                    }
+                }
+                if (category < 0) {
+                    return;
+                }
+                // the log to its end: also what the score leaves out after the landing
+                igc_helper.load(file_reader.toLocal(filePath), F.logStartTime(curentContestant.startTime), false);
+                var fixes = [];
+                for (i = 0; i < igc_helper.count; i++) {
+                    var fix = igc_helper.get(i);
+                    fixes.push({"time": fix.time, "lat": parseFloat(fix.lat), "lon": parseFloat(fix.lon)});
+                }
+                var events = FlightEvents.flightEvents(Scoring.buildTpInfos(tracks, category), fixes);
+                for (i = 0; i < events.length; i++) {
+                    eventList.append({
+                        "time": F.addTimeStrFormat(F.addUtcToTime(events[i].time, applicationWindow.utc_offset_sec)),
+                        "event": eventText(events[i].type),
+                        "name": events[i].name,
+                        "duration": events[i].seconds > 0 ? F.addTimeStrFormat(events[i].seconds) : "",
+                        "seconds": events[i].time
+                    });
+                }
+            }
+
+            onVisibleChanged: {
+                if (visible) {
+                    fillEvents();
+                }
+            }
+
+            DataTable {
+                anchors.fill: parent
+                model: flightEventsTab.eventList
+
+                //% "Time"
+                TableColumn { title: qsTrId("flight-events-time"); role: "time"; width: 90 }
+                //% "Event"
+                TableColumn { title: qsTrId("flight-events-event"); role: "event"; width: 300 }
+                //% "Gate"
+                TableColumn { title: qsTrId("flight-events-gate"); role: "name"; width: 250 }
+                //% "Duration"
+                TableColumn { title: qsTrId("flight-events-duration"); role: "duration"; width: 90 }
+
+                onClicked: (row) => clickedMeasuredTime(flightEventsTab.eventList.get(row).seconds)
             }
         }
 

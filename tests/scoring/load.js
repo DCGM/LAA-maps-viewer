@@ -39,4 +39,6 @@ const G = loadLibrary('geom.js', {});
 const F = loadLibrary('functions.js', {});
 const Scoring = loadLibrary('scoring.js', { G: G, F: F });
 
-module.exports = { G, F, Scoring, QML_DIR };
+const FlightEvents = loadLibrary('flightevents.js', { G: G, F: F });
+
+module.exports = { G, F, Scoring, FlightEvents, QML_DIR };

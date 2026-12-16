@@ -347,6 +347,50 @@
         <source>Point altitude min</source>
         <translation>Min výška</translation>
     </message>
+    <message id="flight-events-tab-title">
+        <source>Flight events</source>
+        <translation>Události letu</translation>
+    </message>
+    <message id="flight-event-takeoff">
+        <source>Take-off</source>
+        <translation>Vzlet</translation>
+    </message>
+    <message id="flight-event-landing">
+        <source>Landing</source>
+        <translation>Přistání</translation>
+    </message>
+    <message id="flight-event-next-flight">
+        <source>Take-off again</source>
+        <translation>Další vzlet</translation>
+    </message>
+    <message id="flight-event-wrong-direction">
+        <source>Gate crossed in the opposite direction</source>
+        <translation>Průlet bránou v opačném směru</translation>
+    </message>
+    <message id="flight-event-against-track">
+        <source>Flight against the track direction</source>
+        <translation>Let proti směru trati</translation>
+    </message>
+    <message id="flight-event-gap">
+        <source>No valid GPS position</source>
+        <translation>Chybí platná poloha GPS</translation>
+    </message>
+    <message id="flight-events-time">
+        <source>Time</source>
+        <translation>Čas</translation>
+    </message>
+    <message id="flight-events-event">
+        <source>Event</source>
+        <translation>Událost</translation>
+    </message>
+    <message id="flight-events-gate">
+        <source>Gate</source>
+        <translation>Brána</translation>
+    </message>
+    <message id="flight-events-duration">
+        <source>Duration</source>
+        <translation>Trvání</translation>
+    </message>
     <message id="summary-tab-title">
         <source>Summary</source>
         <translation>Přehled</translation>

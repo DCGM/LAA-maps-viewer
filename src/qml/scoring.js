@@ -42,7 +42,8 @@ function arcPointsFromPrevious(arc, item) {
     return (firstDistance > lastDistance) ? arc : arc.slice().reverse();
 }
 
-// Gates and turn points of one category (tpinfos) and the polygons of its space sections (sectorCache).
+// Gates and turn points of one category (tpinfos), the polygons of its space sections (sectorCache) and the shape of
+// each leg (legs).
 function buildTpInfos(trackModel, categoryIndex) {
     var tracks = trackModel.tracks[categoryIndex];
     var points = trackModel.points;
@@ -51,13 +52,14 @@ function buildTpInfos(trackModel, categoryIndex) {
     var trackAngles = []; // gate angle of each conn computed from the track shape
     var sectorCache = [];
     var tpinfos = [];
+    var legs = [];
     var i;
     var c;
     var item;
     var angle;
     var arc;
     if (conns.length === 0) {
-        return { "tpinfos": tpinfos, "sectorCache": sectorCache, "polys": [] };
+        return { "tpinfos": tpinfos, "sectorCache": sectorCache, "polys": [], "legs": [] };
     }
 
     var polygonCachePoints = [];
@@ -144,6 +146,7 @@ function buildTpInfos(trackModel, categoryIndex) {
             spaceEnabled = true;
             spaceStartTid = c.tid;
         }
+        legs.push(polygonCachePoints);
         polygonCachePoints = [];
         prevItem = item;
     }
@@ -199,7 +202,7 @@ function buildTpInfos(trackModel, categoryIndex) {
             polys.push(found);
         }
     }
-    return { "tpinfos": tpinfos, "sectorCache": sectorCache, "polys": polys };
+    return { "tpinfos": tpinfos, "sectorCache": sectorCache, "polys": polys, "legs": legs };
 }
 
 // Sections of the category: speed (flags 7, 8), altitude (9, 10) and space (11, 12).

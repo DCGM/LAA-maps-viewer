@@ -349,6 +349,50 @@
         <source>Point altitude min</source>
         <translation>Min altitude</translation>
     </message>
+    <message id="flight-events-tab-title">
+        <source>Flight events</source>
+        <translation>Flight events</translation>
+    </message>
+    <message id="flight-event-takeoff">
+        <source>Take-off</source>
+        <translation>Take-off</translation>
+    </message>
+    <message id="flight-event-landing">
+        <source>Landing</source>
+        <translation>Landing</translation>
+    </message>
+    <message id="flight-event-next-flight">
+        <source>Take-off again</source>
+        <translation>Take-off again</translation>
+    </message>
+    <message id="flight-event-wrong-direction">
+        <source>Gate crossed in the opposite direction</source>
+        <translation>Gate crossed in the opposite direction</translation>
+    </message>
+    <message id="flight-event-against-track">
+        <source>Flight against the track direction</source>
+        <translation>Flight against the track direction</translation>
+    </message>
+    <message id="flight-event-gap">
+        <source>No valid GPS position</source>
+        <translation>No valid GPS position</translation>
+    </message>
+    <message id="flight-events-time">
+        <source>Time</source>
+        <translation>Time</translation>
+    </message>
+    <message id="flight-events-event">
+        <source>Event</source>
+        <translation>Event</translation>
+    </message>
+    <message id="flight-events-gate">
+        <source>Gate</source>
+        <translation>Gate</translation>
+    </message>
+    <message id="flight-events-duration">
+        <source>Duration</source>
+        <translation>Duration</translation>
+    </message>
     <message id="summary-tab-title">
         <source>Summary</source>
         <translation>Summary</translation>
