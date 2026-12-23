@@ -113,6 +113,7 @@ Component {
                 id: nameRow
 
                 Layout.fillWidth: true
+                Layout.fillHeight: true
 
                 Item {
                     id: checkBox
@@ -160,6 +161,7 @@ Component {
 
                     Switch {
                         id: nameSwitch
+                        objectName: "nameSwitch"
                         enabled: name !== newName && selected
                         opacity: enabled ? 1 : 0.2
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -167,6 +169,7 @@ Component {
                         checked: nameSelector
 
                         onClicked: {
+                            rowDelegate.ListView.view.model.setProperty(index, "nameSelector", checked ? 1 : 0);
                         }
                     }
                 }
