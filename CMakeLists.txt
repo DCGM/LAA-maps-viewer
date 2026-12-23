@@ -225,6 +225,7 @@ set_tests_properties(ui_gps_gaps_igc PROPERTIES FIXTURES_REQUIRED ui_gps_gaps_da
 set_property(TEST ui_gps_gaps APPEND PROPERTY FIXTURES_REQUIRED ui_gps_gaps_igc)
 add_ui_test(table_click_no_flash)
 add_ui_test(combo_lazy_popup)
+add_ui_test(igc_chooser_background)
 add_ui_test(exports)
 if(Python3_Interpreter_FOUND)
     add_ui_test(api_download NO_SETUP)

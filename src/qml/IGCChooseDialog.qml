@@ -24,6 +24,9 @@ ApplicationWindow {
 
     signal choosenFilename(string filename, string filePath);
 
+    property string selectedFilename
+    property int nextFile: 0
+
     function folderModelChanged() {
 
         if (datamodel === undefined) {
@@ -34,70 +37,99 @@ ApplicationWindow {
             return;
         }
 
-        if (datamodel === undefined) {
+        // the hidden chooser reads the files when it opens
+        if (!visible) {
             return;
         }
 
         var cmItem = cm.get(crow); // contestant from contestant Table
 
-        var selectedFilename = cmItem === undefined ? "" : cmItem.filename; //
+        selectedFilename = cmItem === undefined ? "" : cmItem.filename; //
 
         lateSelect = -1;
         fileContestantPairModel.clear();
-        for (var i = 0; i < datamodel.count; i++) {
-            var filename = datamodel.get(i, "fileName");
-            var filepath = datamodel.get(i, "filePath");
-            var matchCount = 0;
-            var contestant = "";
-            var fixFirst = "00:00:00"
-            var fixLast = "00:00:00"
-            var fixCount = 0;
-            for (var j = 0; j < cm.count; j++) {
-                var item = cm.get(j);
-                if (item.filename === filename) {
-                    contestant = contestant + item.name + " ";
-                    matchCount++;
-                }
-            }
-            var loaded = igc_helper.load(filepath, "00:00:00", false);
-            fixCount = igc_helper.count;
-            if (!loaded) {
-                //% "Cannot read"
-                fixFirst = qsTrId("IGC-Choose-dialog-cannot-read");
-                fixLast = "";
-            } else if (fixCount === 0) {
-                fixFirst = "";
-                fixLast = "";
-            } else {
-                fixFirst = igc_helper.get(0).time
-                fixFirst = F.addTimeStrFormat(F.addUtcToTime(F.timeToUnix(fixFirst), applicationWindow.utc_offset_sec));
-                fixLast = igc_helper.get(fixCount - 1).time
-                fixLast = F.addTimeStrFormat(F.addUtcToTime(F.timeToUnix(fixLast), applicationWindow.utc_offset_sec));
-            }
+        nextFile = 0;
+        fillTimer.restart();
+    }
 
-            fileContestantPairModel.append
-                    ({
-                         "filepath" : filepath,
-                         "filename" : filename,
-                         "contestant" : contestant,
-                         "matchCount" : matchCount,
-                         "fixFirst": fixFirst,
-                         "fixLast": fixLast,
-                         "fixCount": fixCount,
-                         "date": igc_helper.date.toLocaleDateString(Qt.locale(locale), Locale.ShortFormat),
-                         "altimeterSetting": igc_helper.altimeterSetting,
-                         "competitionClass": igc_helper.competitionClass,
-                         "competitionId": igc_helper.competitionId,
-                         "manufacturer": igc_helper.manufacturer,
-                         "frType": igc_helper.frType,
-                         "gliderId": igc_helper.gliderId,
-                         "gps": igc_helper.gps,
-                         "pilot": igc_helper.pilot,
-                     })
+    onVisibleChanged: {
+        if (visible) {
+            folderModelChanged();
+        } else {
+            fillTimer.stop();
+        }
+    }
 
-            if (filename === selectedFilename) {
-                lateSelect = i;
+    // the files are read a few at a time, so that the windows stay responsive while a long list loads
+    Timer {
+        id: fillTimer
+        interval: 1
+        repeat: true
+        onTriggered: {
+            var start = Date.now();
+            while (nextFile < datamodel.count && Date.now() - start < 50) {
+                appendFile(nextFile);
+                nextFile++;
             }
+            if (nextFile >= datamodel.count) {
+                stop();
+            }
+        }
+    }
+
+    function appendFile(i) {
+        var filename = datamodel.get(i, "fileName");
+        var filepath = datamodel.get(i, "filePath");
+        var matchCount = 0;
+        var contestant = "";
+        var fixFirst = "00:00:00"
+        var fixLast = "00:00:00"
+        var fixCount = 0;
+        for (var j = 0; j < cm.count; j++) {
+            var item = cm.get(j);
+            if (item.filename === filename) {
+                contestant = contestant + item.name + " ";
+                matchCount++;
+            }
+        }
+        var loaded = igc_helper.load(filepath, "00:00:00", false);
+        fixCount = igc_helper.count;
+        if (!loaded) {
+            //% "Cannot read"
+            fixFirst = qsTrId("IGC-Choose-dialog-cannot-read");
+            fixLast = "";
+        } else if (fixCount === 0) {
+            fixFirst = "";
+            fixLast = "";
+        } else {
+            fixFirst = igc_helper.get(0).time
+            fixFirst = F.addTimeStrFormat(F.addUtcToTime(F.timeToUnix(fixFirst), applicationWindow.utc_offset_sec));
+            fixLast = igc_helper.get(fixCount - 1).time
+            fixLast = F.addTimeStrFormat(F.addUtcToTime(F.timeToUnix(fixLast), applicationWindow.utc_offset_sec));
+        }
+
+        fileContestantPairModel.append
+                ({
+                     "filepath" : filepath,
+                     "filename" : filename,
+                     "contestant" : contestant,
+                     "matchCount" : matchCount,
+                     "fixFirst": fixFirst,
+                     "fixLast": fixLast,
+                     "fixCount": fixCount,
+                     "date": igc_helper.date.toLocaleDateString(Qt.locale(locale), Locale.ShortFormat),
+                     "altimeterSetting": igc_helper.altimeterSetting,
+                     "competitionClass": igc_helper.competitionClass,
+                     "competitionId": igc_helper.competitionId,
+                     "manufacturer": igc_helper.manufacturer,
+                     "frType": igc_helper.frType,
+                     "gliderId": igc_helper.gliderId,
+                     "gps": igc_helper.gps,
+                     "pilot": igc_helper.pilot,
+                 })
+
+        if (filename === selectedFilename) {
+            lateSelect = i;
         }
     }
 
