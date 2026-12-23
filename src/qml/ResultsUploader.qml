@@ -358,7 +358,8 @@ Item {
             if (filesToUploadIterator < filesToUpload.length && uploaderDialog.visible && !errMessageDialog.visible) {
                 uploader.sendFile(fileUploadURL, file_reader.toLocal(filesToUpload[filesToUploadIterator].fileUrl), destinationCompetitionId, api_key_value);
             }
-            else {
+            // closed by the user during the upload: stop without finish, the server would publish a part of the files
+            else if (uploaderDialog.visible) {
 
                 // init evaluation of the uploaded files on the server
                 callUploadFinish(pathConfiguration.base_url + "/competitionFilesFinish.php", destinationCompetitionId, api_key_value);

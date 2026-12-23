@@ -1,0 +1,8 @@
+# The upload window closed during the upload (test server, tests/apiserver/): the server is not told to finish.
+# A "callUploadFinish" line in the log fails the test.
+js pathConfiguration.base_url = "http://127.0.0.1:" + String(file_reader.read("file://@API_WORK_DIR@/port")).trim()
+js config.set("api_key", "referee-key"); resultsUploaderComponent.api_key_value = "referee-key"
+js resultsUploaderComponent.uploadResultsFiles(101); uploaderDialog.close()
+waitfor resultsUploaderComponent.filesToUploadIterator === 1 10000
+wait 1000
+expect !uploaderDialog.visible && resultsUploaderComponent.filesToUploadIterator === 1
