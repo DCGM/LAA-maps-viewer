@@ -251,15 +251,15 @@ function buildSections(tpiData) {
         }
         if (F.getFlagsByIndex(9, f)) {
             altStart = ti.tid;
-            altMaxThreshold = ti.alt_max;
-            altMinThreshold = ti.alt_min;
+            altMaxThreshold = Number(ti.alt_max); // text in some files
+            altMinThreshold = Number(ti.alt_min);
             startName = ti.name;
         }
         if (F.getFlagsByIndex(11, f)) {
             spaceStart = ti.tid;
             spaceThreshold = ti.radius;
-            spaceAltMax = ti.alt_max;
-            spaceAltMin = ti.alt_min;
+            spaceAltMax = Number(ti.alt_max);
+            spaceAltMin = Number(ti.alt_min);
             startName = ti.name;
         }
     }
