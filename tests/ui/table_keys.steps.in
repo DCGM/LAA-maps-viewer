@@ -1,0 +1,19 @@
+
+# Up and Down keys move the selection in the crew table after a click on a row.
+js var c = contestantsListModel.get(0); var copy = {}; for (var k in c) copy[k] = c[k]; copy.name = "Second crew"; copy.filename = "missing.igc"; contestantsListModel.append(copy)
+js contestantsTable.selection.clear(); contestantsTable.currentRow = -1
+mouse click (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor contestantsTable.currentRow === 0 5000
+key Down
+waitfor contestantsTable.currentRow === 1 5000
+expect contestantsTable.selection.contains(1) && ctnt.name === "Second crew"
+key Up
+waitfor contestantsTable.currentRow === 0 5000
+expect ctnt.name !== "Second crew"
+
+# The competition table: the selected competition follows the current row (moved by the keys or a click).
+js var t = (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })(); t.model.clear(); t.model.append({"id": 11, "name": "First", "round": "1", "date": ""}); t.model.append({"id": 12, "name": "Second", "round": "2", "date": ""})
+js (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().currentRow = 1
+expect selectCompetitionOnlineDialog.selectedCompetitionId === 12
+js (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().currentRow = 0
+expect selectCompetitionOnlineDialog.selectedCompetitionId === 11

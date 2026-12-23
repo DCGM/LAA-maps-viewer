@@ -144,6 +144,12 @@ ApplicationWindow {
 
         property bool loading: false
 
+        onCurrentRowChanged: {
+            if (currentRow >= 0 && currentRow < competitions.count) {
+                selectedCompetitionId = competitions.get(currentRow).id;
+            }
+        }
+
         Rectangle {
 
             color: "#ffffff";
@@ -207,6 +213,7 @@ ApplicationWindow {
 
                 onClicked: {
 
+                    competitionsTable.forceActiveFocus(); // Up and Down keys
                     competitionsTable.selection.clear();
 
                     if (styleData.row !== undefined) {
