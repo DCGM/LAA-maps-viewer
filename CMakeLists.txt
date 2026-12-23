@@ -116,11 +116,9 @@ function(add_ui_test NAME)
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/ui/setup.steps.in ${CMAKE_CURRENT_SOURCE_DIR}/tests/ui/${NAME}.steps.in)
 
-    add_test(NAME ui_${NAME}_clean COMMAND ${CMAKE_COMMAND} -E remove_directory ${DATA_DIR})
-    add_test(NAME ui_${NAME}_copy COMMAND ${CMAKE_COMMAND} -E copy_directory
-             ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026 ${DATA_DIR})
-    set_tests_properties(ui_${NAME}_clean PROPERTIES FIXTURES_SETUP ui_${NAME}_data)
-    set_tests_properties(ui_${NAME}_copy PROPERTIES FIXTURES_SETUP ui_${NAME}_data DEPENDS ui_${NAME}_clean)
+    add_test(NAME ui_${NAME}_data COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026
+             -DDATA_DIR=${DATA_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/ui/copy-data.cmake)
+    set_tests_properties(ui_${NAME}_data PROPERTIES FIXTURES_SETUP ui_${NAME}_data)
     add_test(NAME ui_${NAME} COMMAND viewer)
     set_tests_properties(ui_${NAME} PROPERTIES
         FIXTURES_REQUIRED ui_${NAME}_data
