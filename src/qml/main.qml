@@ -1914,7 +1914,6 @@ ApplicationWindow {
             if (!shoot) {
                 return;
             }
-            shoot = false;
             console.log("writeAllTimer.triggered")
 
             if (genResultsDetailTimer.running
@@ -1926,6 +1925,7 @@ ApplicationWindow {
                 console.log("other timer running, skipping write")
                 return;
             }
+            shoot = false;
             writeAllNow();
         }
     }
