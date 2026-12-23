@@ -875,20 +875,20 @@ const inline QString ResultsCreater::getPrintOnlyText(const QString text)
 const QStringList ResultsCreater::getTranslatedStringList(QStringList sourceList)
 {
 
-    // load qml component, used for localization
+    // load qml component, used for localization; once, in the engine of the application
     QVariant returnedValue;
     QStringList translatedList;
-    QQmlEngine engine;
-    QQmlComponent component(&engine, QStringLiteral("qrc:/src/qml/components/MyTranslator.qml"));
-    QObject* object = component.create();
+    if (m_translator == nullptr) {
+        QQmlComponent component(qmlEngine(this), QStringLiteral("qrc:/src/qml/components/MyTranslator.qml"));
+        m_translator = component.create();
+        m_translator->setParent(this);
+    }
 
     for (int i = 0; i < sourceList.length(); i++) {
 
-        QMetaObject::invokeMethod(object, "myTranslate", Q_RETURN_ARG(QVariant, returnedValue), Q_ARG(QVariant, sourceList.at(i)));
+        QMetaObject::invokeMethod(m_translator, "myTranslate", Q_RETURN_ARG(QVariant, returnedValue), Q_ARG(QVariant, sourceList.at(i)));
         translatedList.push_back(returnedValue.toString());
     }
-
-    delete object;
 
     return translatedList;
 }

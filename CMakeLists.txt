@@ -255,6 +255,7 @@ if(Python3_Interpreter_FOUND)
     add_ui_test(competition_browse NO_SETUP)
     set_property(TEST ui_competition_browse APPEND PROPERTY FIXTURES_REQUIRED apiserver)
 endif()
+add_ui_test(results_file_speed)
 
 
 option(DEPLOY_QT_LIBRARIES "Deploy Qt libraries to executable path" OFF)
