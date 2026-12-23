@@ -1,0 +1,17 @@
+# A click on a crew with a stored score does not dim the table (task 85): the busy overlay takes the clicks
+# while the log loads, but it stays transparent. A crew without a score is dimmed while it is scored.
+js Qt.createQmlObject('import QtQuick; Item { objectName: "overlayCounter"; width: 1; height: 1; property int blocked: 0; property int dimmed: 0 }', applicationWindow.contentItem)
+js var c = __steps.item("overlayCounter"); applicationWindow.frameSwapped.connect(function() { if (workingStatusRectangle.visible) c.blocked++; if (workingStatusRectangle.visible && workingStatusRectangle.opacity > 0) c.dimmed++; })
+mouse click (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor __steps.item("overlayCounter").blocked > 0 5000
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js console.log("overlay frames: blocked " + __steps.item("overlayCounter").blocked + " dimmed " + __steps.item("overlayCounter").dimmed)
+expect __steps.item("overlayCounter").dimmed === 0
+expect contestantsListModel.get(0).scorePoints === 2472
+
+# the crew without a score: the click scores it again behind the dimmed table
+js contestantsListModel.setProperty(0, "score", ""); __steps.item("overlayCounter").blocked = 0
+mouse click (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor __steps.item("overlayCounter").dimmed > 0 5000
+waitfor contestantsListModel.get(0).score !== "" && !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.get(0).scorePoints === 2472
