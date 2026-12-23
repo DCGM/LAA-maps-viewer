@@ -2,6 +2,7 @@
 #define IGCFILTERED_H
 
 #include "igc.h"
+#include <QJSValue>
 #include <QObject>
 #include <QTime>
 #include <QtCore>
@@ -26,6 +27,7 @@ public:
     Q_INVOKABLE bool load(const QString& path, const QTime after, const bool removeAfterLanding);
     Q_INVOKABLE void clear();
     Q_INVOKABLE QVariant get(int row);
+    Q_INVOKABLE QJSValue getFixes();
 
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const;
     int rowCount(const QModelIndex& parent = QModelIndex()) const;

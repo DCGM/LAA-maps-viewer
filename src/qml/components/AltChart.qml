@@ -41,12 +41,13 @@ Canvas {
             return;
         }
 
-        var item = gpsModel.get(0);
+        var fixes = gpsModel.fixes;
+        var item = fixes[0];
         var minAlt = item.alt;
         var maxAlt = item.alt;
 
         for (i = 1; i < gpsModel.count; i++) {
-            item = gpsModel.get(i);
+            item = fixes[i];
             minAlt = Math.min(minAlt, item.alt);
             maxAlt = Math.max(maxAlt, item.alt);
         }
@@ -75,7 +76,7 @@ Canvas {
 
         }
 
-        item = gpsModel.get(0);
+        item = fixes[0];
 
         yCoord = height-(height*(item.alt-minAlt)/dataHeight);
 
@@ -85,7 +86,7 @@ Canvas {
         ctx.moveTo(xCoord, yCoord);
 
         for (i = 1; i < gpsModel.count; i++) {
-            item = gpsModel.get(i);
+            item = fixes[i];
 
             xCoord = width*i/dataWidth;
             yCoord = height-(height*(item.alt-minAlt)/dataHeight);
