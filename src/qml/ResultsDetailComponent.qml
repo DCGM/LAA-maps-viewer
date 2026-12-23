@@ -142,7 +142,7 @@ Rectangle {
             if (curentContestant.wptScoreDetails !== "") {
                 var arr = curentContestant.wptScoreDetails.split("; ")
                 for (i = 0; i < arr.length; i++) {
-                    currentWptScoreList.append(JSON.parse(arr[i]))
+                    currentWptScoreList.append(F.parseGateScore(arr[i]))
                 }
             }
 

@@ -3,6 +3,22 @@
 var base_url_default = 'https://ppt.laacr.cz'
 
 var alt_hysteresis = 20; // meters
+
+// Category values of a gate score, stored as numbers or as text in track.json. A ListModel keeps the type of
+// the first row it gets and sets 0 when a later row has the other type, so they are numbers before an append.
+var gateScoreNumberKeys = ["tg_category_time_tolerance", "tg_category_max_score", "tg_category_penalty",
+                           "tp_category_max_score", "sg_category_max_score", "category_alt_penalty"];
+
+function parseGateScore(text) {
+    var gate = JSON.parse(text);
+    for (var i = 0; i < gateScoreNumberKeys.length; i++) {
+        var key = gateScoreNumberKeys[i];
+        if (gate[key] !== undefined) {
+            gate[key] = Number(gate[key]);
+        }
+    }
+    return gate;
+}
 var alt_max_init = -100000;
 var alt_min_init = 100000;
 var space_hysteresis = 25; // meters
