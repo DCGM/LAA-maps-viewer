@@ -1,0 +1,7 @@
+# Upload of the results to the test server (tests/apiserver/): all files, then the finish call.
+js pathConfiguration.base_url = "http://127.0.0.1:" + String(file_reader.read("file://@API_WORK_DIR@/port")).trim()
+js config.set("api_key", "referee-key"); file_reader.write("file://@DATA_DIR@/upload_results.start", String(String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).length)); resultsUploaderComponent.uploadResults(101)
+waitfor uploaderDialog.visible 10000
+waitfor uploaderDialog.filesCount > 0 && uploaderDialog.processedFiles === uploaderDialog.filesCount && !uploaderDialog.finishRunning 20000
+expect String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).substring(parseInt(file_reader.read("file://@DATA_DIR@/upload_results.start"))).indexOf("/competitionFilesFinish.php") !== -1
+expect String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).substring(parseInt(file_reader.read("file://@DATA_DIR@/upload_results.start"))).indexOf("crew-1.igc") !== -1

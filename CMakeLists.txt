@@ -163,6 +163,8 @@ if(Python3_Interpreter_FOUND)
     add_ui_test(upload_close)
     set_property(TEST ui_upload_close APPEND PROPERTY FIXTURES_REQUIRED apiserver)
     set_property(TEST ui_upload_close APPEND PROPERTY FAIL_REGULAR_EXPRESSION "callUploadFinish")
+    add_ui_test(upload_results)
+    set_property(TEST ui_upload_results APPEND PROPERTY FIXTURES_REQUIRED apiserver)
 endif()
 add_ui_test(screenshots)
 
