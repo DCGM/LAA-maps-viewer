@@ -40,6 +40,8 @@ qreal IgcFiltered::getBearingTo(qreal lat, qreal lon, qreal tlat, qreal tlon)
 
 bool IgcFiltered::load(const QString& path, const QTime after, const bool removeAfterLanding)
 {
+    // filtered_events points to the events of igcFile: a view must not read them while they are replaced
+    beginResetModel();
     igcFile->load(path);
 
     QList<IgcEvent*> events = igcFile->events();
@@ -94,6 +96,7 @@ bool IgcFiltered::load(const QString& path, const QTime after, const bool remove
         }
     }
 
+    endResetModel();
     emit eventsChanged();
 
     return false;
@@ -101,10 +104,12 @@ bool IgcFiltered::load(const QString& path, const QTime after, const bool remove
 
 void IgcFiltered::clear()
 {
+    beginResetModel();
     filtered_events.clear();
     m_invalid_count = 0;
     m_trimmed_count = 0;
     m_trimmed_end_count = 0;
+    endResetModel();
     emit eventsChanged();
 }
 
