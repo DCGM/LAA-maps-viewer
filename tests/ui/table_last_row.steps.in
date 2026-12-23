@@ -1,0 +1,8 @@
+# Scrolled to the end, the last crew row is above the horizontal scroll bar, not under it.
+js var c = contestantsListModel.get(0); for (var n = 2; n <= 40; n++) { var copy = {}; for (var k in c) copy[k] = c[k]; copy.name = "Crew " + n; copy.filename = "missing.igc"; contestantsListModel.append(copy); }
+js mainViewMenuManualColumns.checked = true
+waitfor contestantsTable.columns.length === contestantsTable.allColumns.length 5000
+# scroll to the end, as the user does with the scroll bar or the wheel
+js contestantsTable.positionViewAtRow(contestantsListModel.count - 1, ListView.End)
+js (function() { var list = null; (function find(o) { if (!o || list) return; if (o.contentY !== undefined && o.headerPositioning !== undefined) { list = o; return; } var d = o.children || []; for (var i = 0; i < d.length; i++) find(d[i]); })(contestantsTable); list.contentY = list.originY + list.contentHeight + list.bottomMargin - list.height; })()
+expect (function() { var list = null; (function find(o) { if (!o || list) return; if (o.contentY !== undefined && o.headerPositioning !== undefined) { list = o; return; } var d = o.children || []; for (var i = 0; i < d.length; i++) find(d[i]); })(contestantsTable); var bar = list.ScrollBar.horizontal; if (!bar.visible) throw new Error("no horizontal scroll bar"); var last = list.itemAtIndex(contestantsListModel.count - 1); var bottom = last.mapToItem(list, 0, last.height).y; var barTop = bar.mapToItem(list, 0, 0).y; console.log("last row bottom " + bottom + " bar top " + barTop); return bottom <= barTop + 0.5; })()

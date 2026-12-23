@@ -145,7 +145,10 @@ FocusScope {
             }
             return Math.max(width, sum);
         }
+        // room for the horizontal scroll bar under the last row
+        bottomMargin: horizontalBar.policy === ScrollBar.AlwaysOn ? horizontalBar.height : 0
         ScrollBar.horizontal: ScrollBar {
+            id: horizontalBar
             policy: listView.contentWidth > listView.width ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
         }
         ScrollBar.vertical: ScrollBar {}
