@@ -76,7 +76,7 @@ On the **Manual values** tab, enter:
 - **Circling on the track, opposite direction flight**: how many times. The viewer doesn't count them for you.
 - **Other score** and **Other penalty**: points, with a note that says why.
 
-To type the sheets of the other referees for all crews, turn on **Window > Manual values in the crew table**. The
+To type the sheets of the other referees for all crews, turn on **Window > Manual values in the crew table** (Ctrl+M). The
 crew table then has a column for each kind of marker and photo, and one for the landing points. Click a cell, type
 the number, and press `Enter`: the score of the crew changes at once.
 
