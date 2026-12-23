@@ -7,7 +7,8 @@ js var m = menuToolBar.menuAt(1); var s = []; for (var i = 0; i < m.count; i++) 
 mouse click (function() { var m = menuToolBar.menuAt(1); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it.text.replace("&", "") === "Upload results") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
 waitfor selectCompetitionOnlineDialog.visible && selectCompetitionOnlineDialog.exportResultsMode
 waitfor (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().model.count === 2 10000
-expect selectCompetitionOnlineDialog.selectedCompetitionId === 101
+# the id is taken on OK (Q9); the current row is the competition
+expect (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var t = find(selectCompetitionOnlineDialog.contentItem); return t.model.get(t.currentRow).id; })() === 101
 shotwindow upload-select-competition selectCompetitionOnlineDialog
 mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(selectCompetitionOnlineDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, selectCompetitionOnlineDialog]; })()
 waitfor uploaderDialog.visible 10000
