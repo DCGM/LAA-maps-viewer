@@ -1,0 +1,89 @@
+name: Linux
+on: [push, pull_request]
+jobs:
+  test:
+    # the push run already tests a pull request from a branch of this repository
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [release, asan, valgrind, coverage]
+    env:
+      QT_QPA_PLATFORM: offscreen
+      LC_ALL: C.UTF-8
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        fetch-depth: 0
+    - name: Install Qt and tools
+      run: >
+        sudo apt-get update && sudo apt-get install -y --no-install-recommends
+        cmake g++ make qt6-base-dev qt6-declarative-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools
+        qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-templates qml6-module-qtquick-layouts
+        qml6-module-qtquick-dialogs qml6-module-qtquick-effects qml6-module-qt-labs-folderlistmodel qml6-module-qtquick-localstorage
+        qml6-module-qtquick-window qml6-module-qtqml-models qml6-module-qtqml-workerscript qml6-module-qttest
+        libqt6sql6-sqlite nodejs valgrind gcovr
+    - name: Configure
+      run: |
+        case "${{ matrix.check }}" in
+          release)  FLAGS="" ; TYPE=Release ;;
+          asan)     FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined" ; TYPE=Debug ;;
+          valgrind) FLAGS="" ; TYPE=Debug ;;
+          coverage) FLAGS="--coverage" ; TYPE=Debug ;;
+        esac
+        cmake -B build -DCMAKE_BUILD_TYPE=$TYPE -DCMAKE_CXX_FLAGS="$FLAGS"
+    - name: Build
+      run: cmake --build build -j4
+    - name: Test
+      if: matrix.check != 'valgrind'
+      run: ctest --test-dir build --output-on-failure --output-junit test-results/junit.xml
+    - name: Test under valgrind
+      if: matrix.check == 'valgrind'
+      env:
+        QV4_FORCE_INTERPRETER: 1
+        QT_ENABLE_REGEXP_JIT: 0
+      run: >
+        ctest --test-dir build --output-on-failure --timeout 1200 -E "^(scoring_|ui_)"
+        -T memcheck --overwrite MemoryCheckCommand=/usr/bin/valgrind
+        --overwrite "MemoryCheckCommandOptions=--error-exitcode=1 --leak-check=full --errors-for-leak-kinds=definite
+        --suppressions=${{ github.workspace }}/tests/valgrind.supp"
+    - name: Valgrind report
+      if: failure() && matrix.check == 'valgrind'
+      run: |
+        for log in build/Testing/Temporary/MemoryChecker.*.log; do
+          grep -q 'ERROR SUMMARY: [1-9]' "$log" || continue
+          { echo "### $log"; echo '```'; grep -v '^==[0-9]*== *$' "$log" | head -200; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # also as an annotation, which can be read without logging in; newlines are encoded as %0A
+          echo "::error title=valgrind $(basename "$log")::$(grep -v '^==[0-9]*== *$' "$log" | sed 's/^==[0-9]*== //' \
+            | sed '1,/^Parent PID/d' | head -60 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')"
+        done
+    - name: Upload valgrind logs
+      if: failure() && matrix.check == 'valgrind'
+      uses: actions/upload-artifact@v7
+      with:
+        name: valgrind-logs
+        path: build/Testing/Temporary/MemoryChecker.*.log
+    - name: Test summary
+      if: always() && matrix.check != 'valgrind'
+      uses: test-summary/action@v2
+      with:
+        paths: build/test-results/junit.xml
+    - name: Upload screenshots
+      if: always() && matrix.check == 'release'
+      uses: actions/upload-artifact@v7
+      with:
+        name: screenshots
+        path: build/screenshots/*.png
+        if-no-files-found: ignore
+    - name: Coverage report
+      if: matrix.check == 'coverage'
+      run: |
+        gcovr -r . --filter src/ build --txt coverage.txt --xml coverage.xml
+        { echo '```'; cat coverage.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+    - name: Upload coverage
+      if: matrix.check == 'coverage'
+      uses: actions/upload-artifact@v7
+      with:
+        name: coverage
+        path: coverage.xml
