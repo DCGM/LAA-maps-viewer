@@ -4867,7 +4867,6 @@ ApplicationWindow {
                 "competitionRound": pathConfiguration.competitionRound,
                 "competitionGroupName": pathConfiguration.competitionGroupName,
                 "api_key_get_url": pathConfiguration.api_key_get_url,
-                "prevApi_key": pathConfiguration.prevApi_key,
                 "apiKeyStatus": pathConfiguration.apiKeyStatus,
                 "prevUserNameValidity" :pathConfiguration.prevUserNameValidity,
                 "prevUserKeyValidity": pathConfiguration.prevUserKeyValidity,
