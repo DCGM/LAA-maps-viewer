@@ -394,8 +394,8 @@ void ResultsCreater::createContestantResultsHTML(const QString& filename,
             jsonObject = jsonResponse.object();
 
             tg_time_measured = jsonObject["tg_time_manual"].toDouble() < 0 ? jsonObject["tg_time_measured"].toDouble() : jsonObject["tg_time_manual"].toDouble();
-            sg_hit_measured = jsonObject["sg_hit_manual"].toDouble() < 0 ? jsonObject["sg_hit_measured"].toBool() : jsonObject["sg_hit_manual"].toBool();
-            tp_hit_measured = jsonObject["tp_hit_manual"].toDouble() < 0 ? jsonObject["tp_hit_measured"].toBool() : jsonObject["tp_hit_manual"].toBool();
+            sg_hit_measured = jsonObject["sg_hit_manual"].toDouble() < 0 ? jsonObject["sg_hit_measured"].toBool() : jsonObject["sg_hit_manual"].toDouble() > 0;
+            tp_hit_measured = jsonObject["tp_hit_manual"].toDouble() < 0 ? jsonObject["tp_hit_measured"].toBool() : jsonObject["tp_hit_manual"].toDouble() > 0;
             alt_measured = jsonObject["alt_manual"].toDouble() < 0 ? jsonObject["alt_measured"].toDouble() : jsonObject["alt_manual"].toDouble();
 
             QString wrongDirection;
