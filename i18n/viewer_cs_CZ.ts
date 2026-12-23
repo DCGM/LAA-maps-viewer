@@ -188,6 +188,10 @@
         <oldsource>File %1 not found.</oldsource>
         <translation>Soubor %1 nebyl nalezen!</translation>
     </message>
+    <message id="trackFile-damaged-dialog-text">
+        <source>File %1 is damaged: it is not a track file.</source>
+        <translation>Soubor %1 je poškozený: není to soubor s tratí.</translation>
+    </message>
     <message id="unmatched-results-dialog-title">
         <source>Stored results</source>
         <translation>Uložené výsledky</translation>
