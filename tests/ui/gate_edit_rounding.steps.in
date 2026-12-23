@@ -1,0 +1,13 @@
+
+# With a penalty of 4.5 points per second a gate has half points. A time typed in the crew detail gives the same
+# points as the evaluation, not rounded per gate.
+js tracks.tracks[0].tg_penalty = 4.5
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js var gate = JSON.parse(contestantsListModel.get(0).wptScoreDetails.split("; ")[0]); console.log("first gate: " + JSON.stringify(gate)); if (gate.tg_score !== 177.5) throw new Error("evaluated gate: " + gate.tg_score)
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { kids[i].currentIndex = 2; } }
+wait 500
+js function cell(o) { if (o.changeModel !== undefined && o.itemDelegate === undefined && o.visible) return o; for (var i = 0; i < o.children.length; i++) { var d = cell(o.children[i]); if (d) return d; } return null; }; function table(o) { if (o.changeModel === undefined && o.itemDelegate !== undefined && o.visible) return o; for (var i = 0; i < o.children.length; i++) { var t = table(o.children[i]); if (t) return t; } return null; }; var d = cell(resultsDetailComponent); var m = table(resultsDetailComponent).model; d.changeModel(0, "tg_time_manual", m.get(0).tg_time_measured); console.log("edited gate: " + m.get(0).tg_time_manual + " " + m.get(0).tg_score); if (m.get(0).tg_score !== 177.5) throw new Error("edited gate: " + m.get(0).tg_score)
+js resultsDetailComponent.visible = false
