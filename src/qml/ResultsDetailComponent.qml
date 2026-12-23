@@ -2046,7 +2046,7 @@ Rectangle {
                 var refVal = F.timeToUnix(curentContestant.startTime);
                 var diff = (F.subUtcFromTime(sec, applicationWindow.utc_offset_sec)) - refVal ;
                 curentContestant.startTimeDifference = F.addTimeStrFormat(diff);
-                curentContestant.startTimeScore = getTakeOffScore(tabView.scrollView.startTimeDifferenceText, curentContestant.time_window_size, curentContestant.time_window_penalty, totalPointsScore);
+                curentContestant.startTimeScore = getTakeOffScore(curentContestant.startTimeDifference, curentContestant.time_window_size, curentContestant.time_window_penalty, totalPointsScore);
             }
         }
 
