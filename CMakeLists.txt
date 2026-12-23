@@ -81,6 +81,7 @@ find_package(Qt6 COMPONENTS Test REQUIRED)
 add_executable(tst_igc
   tests/tst_igc.cpp
   src/igc.cpp
+  src/igcfiltered.cpp
 )
 target_include_directories(tst_igc PRIVATE src)
 target_link_libraries(tst_igc PRIVATE Qt6::Core Qt6::Test)

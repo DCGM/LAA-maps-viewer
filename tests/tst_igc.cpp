@@ -1,7 +1,9 @@
 #include <QBuffer>
+#include <QSortFilterProxyModel>
 #include <QtTest>
 
 #include "igc.h"
+#include "igcfiltered.h"
 
 class TestIgc : public QObject {
     Q_OBJECT
@@ -91,6 +93,37 @@ private slots:
         QVERIFY(igc.load(&buffer));
         QCOMPARE(igc.date(), date);
         QCOMPARE(fixes(igc).size(), 8);
+    }
+
+    // a view on the model (here a proxy) must see the new rows of load() and clear()
+    void viewSeesLoadAndClear()
+    {
+        IgcFile igc;
+        QSortFilterProxyModel view;
+        view.setSourceModel(&igc);
+        QCOMPARE(view.rowCount(), 0);
+
+        QVERIFY(igc.load(QFINDTESTDATA("data/green-logger.igc")));
+        QVERIFY(igc.rowCount() > 0);
+        QCOMPARE(view.rowCount(), igc.rowCount());
+
+        igc.clear();
+        QCOMPARE(view.rowCount(), 0);
+    }
+
+    void filteredViewSeesLoadAndClear()
+    {
+        IgcFiltered igc;
+        QSortFilterProxyModel view;
+        view.setSourceModel(&igc);
+        QCOMPARE(view.rowCount(), 0);
+
+        igc.load(QFINDTESTDATA("data/green-logger.igc"), QTime(0, 0), false);
+        QCOMPARE(igc.rowCount(), 8);
+        QCOMPARE(view.rowCount(), 8);
+
+        igc.clear();
+        QCOMPARE(view.rowCount(), 0);
     }
 
     void missingFile()
