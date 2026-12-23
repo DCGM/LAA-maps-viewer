@@ -1,0 +1,18 @@
+# The altitude profile marks each gate crossing at the time the scoring measured, and the altitude limits of the gates
+# and of the altitude sections, with the category default for a gate value -1.
+js contestantsTable.selection.clear(); contestantsTable.currentRow = -1
+mouse click (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor igc.count > 100 && !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js mainViewMenuAltChart.trigger()
+waitfor altChart.visible && altChart.height > 100 && altChart.gateMarks.length > 0
+# every gate the scoring found crossed has a mark at the fix of that time, and no other gate has one
+js (function() { var crossed = contestantsListModel.get(0).wptScoreDetails.split("; ").map(function(x) { return JSON.parse(x); }).filter(function(g) { return g.tg_time_measured > 0; }); var marks = altChart.gateMarks.filter(function(m) { return !m.wrongDirection; }); if (marks.length !== crossed.length) throw new Error("marks " + marks.length + ", crossed gates " + crossed.length); for (var i = 0; i < crossed.length; i++) { var m = marks.filter(function(x) { return x.name === crossed[i].title; })[0]; if (m === undefined || F.timeToUnix(igc.fixes[m.index].time) !== crossed[i].tg_time_measured || m.min !== -1 || m.max !== -1) throw new Error("gate " + crossed[i].title + ": " + JSON.stringify(m)); } console.log("gate marks: " + marks.length); })()
+# a gate with the altitude flags and the limits -1 gets the category default; gates 3 to 6 make an altitude section
+js var t = tracks.tracks[0]; var c = t.conn[1]; c.flags = ((c.flags >= 0) ? c.flags : t.default_flags) | 8 | 16; c.alt_min = -1; c.alt_max = -1; t.default_alt_min = "550"; t.default_alt_max = "800"; c = t.conn[3]; c.flags = ((c.flags >= 0) ? c.flags : t.default_flags) | 512; c.alt_min = 600; c.alt_max = 750; c = t.conn[6]; c.flags = ((c.flags >= 0) ? c.flags : t.default_flags) | 1024
+js altChart.igcUpdate()
+waitfor altChart.sectionMarks.length === 1
+expect (function() { var name = tracks.points.filter(function(p) { return p.pid === tracks.tracks[0].conn[1].pid; })[0].name; var m = altChart.gateMarks.filter(function(x) { return x.name === name; })[0]; return m.min === 550 && m.max === 800; })()
+expect (function() { var s = altChart.sectionMarks[0]; return s.min === 600 && s.max === 750 && s.start > 0 && s.end > s.start; })()
+js mainViewMenuTables.trigger()
+waitfor !contestantsTable.visible
+shot alt-chart-gates
