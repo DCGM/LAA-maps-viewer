@@ -4,6 +4,7 @@ ColumnLayout {
     signal zoomIn()
     signal zoomOut()
     signal panToMyPosition()
+    property bool following: false
 
     anchors.right: parent.right
     anchors.bottom: parent.bottom
@@ -28,6 +29,7 @@ ColumnLayout {
 
             anchors.fill: parent
             radius: 3
+            color: following ? "#b3d4fc" : "white"
 
             Image {
                 source: "qrc:///images/ic_my_location_black_24dp_1x.png"

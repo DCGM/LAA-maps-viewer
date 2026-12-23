@@ -1753,13 +1753,19 @@ ApplicationWindow {
                     anchors.bottom: parent.bottom;
                     onZoomIn: map.zoomIn();
                     onZoomOut: map.zoomOut();
+                    following: map.followPosition
                     onPanToMyPosition: {
+                        if (map.followPosition) {
+                            map.followPosition = false;
+                            return;
+                        }
                         if (igc.count === 0) {
                             map.pointsInBounds();
                             return;
                         }
                         map.setZoomLevel(14);
                         map.setCenterLatLon(map.currentPositionLat, map.currentPositionLon);
+                        map.followPosition = true;
                     }
                 }
 
