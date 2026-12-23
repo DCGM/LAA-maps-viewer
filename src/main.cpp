@@ -34,23 +34,12 @@ void myMessageHandler(QtMsgType type, const QMessageLogContext& context, const Q
     int offset = now.offsetFromUtc();
     now = now.toOffsetFromUtc(offset);
 
-#if defined(Q_OS_LINUX)
-    if (!QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).exists()) {
-        QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
-    }
-    QFile outFile(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QDir::separator() + "viewer.log");
-#elif (defined(Q_OS_WIN) || defined(Q_OS_WIN32) || defined(Q_OS_WIN64))
-    QFile outFile("viewer.log");
-#else
-    QFile outfile("viewer.log");
-#endif
+    // never destroyed: Qt logs after main() returns (plugins unloaded in exit handlers)
+    static QMutex* outFileMutex = new QMutex();
+    static QFile* outFile = new QFile();
+
     QTextStream std_out(stdout, QIODevice::WriteOnly);
     QTextStream std_err(stderr, QIODevice::WriteOnly);
-
-    if (!outFile.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
-        std_err << "Cannot open log file" << Qt::endl;
-    }
-    QTextStream ts(&outFile);
 
     switch (type) {
     case QtDebugMsg:
@@ -74,9 +63,26 @@ void myMessageHandler(QtMsgType type, const QMessageLogContext& context, const Q
         std_err << txt << Qt::endl;
         break;
     }
-    ts << txt << Qt::endl;
 
-    outFile.close();
+    QMutexLocker locker(outFileMutex);
+    if (!outFile->isOpen()) {
+#if defined(Q_OS_LINUX)
+        if (!QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).exists()) {
+            QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
+        }
+        outFile->setFileName(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QDir::separator() + "viewer.log");
+#else
+        outFile->setFileName("viewer.log");
+#endif
+        if (!outFile->open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
+            std_err << "Cannot open log file" << Qt::endl;
+            return;
+        }
+    }
+
+    QTextStream ts(outFile);
+    ts << txt << Qt::endl;
+    outFile->flush();
 }
 
 int main(int argc, char* argv[])
