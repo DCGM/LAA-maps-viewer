@@ -1,0 +1,46 @@
+# Results files after Evaluate all: the continuous results (HTML and CSV), the start list, the crew page and its
+# track picture. The competition has no name in the test data: the file names start with "_".
+expect file_reader.file_exists("file://@DATA_DIR@/_results.html")
+expect /"Crew 1";"C-RAL1";.*"2472";"1000";/.test(String(file_reader.read("file://@DATA_DIR@/_results.csv")))
+expect String(file_reader.read("file://@DATA_DIR@/_results.html")).indexOf("Crew 1") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/_results.html")).indexOf("2472") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/_start list.html")).indexOf("Crew 1") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/_start list.html")).indexOf("OK AAA 01") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/Crew 1_C-RAL1.html")).indexOf("2472") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/Crew 1_C-RAL1.html")).indexOf("VBT Křižovatka na Rudice") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/Crew 1_C-RAL1.png")).indexOf("PNG") === 1
+
+# Results > Show results and Show start list are enabled when the files exist.
+js resultsMenu.aboutToShow()
+expect resultsMenu.resultsFileExist && resultsMenu.startListExist
+
+# The crew menu (right click on the crew name): Generate contestant results writes the crew page again.
+# The menu item also opens the page in a browser, so the test calls its function with showOnFinished false.
+js file_reader.delete_file("file://@DATA_DIR@/Crew 1_C-RAL1.html")
+expect !file_reader.file_exists("file://@DATA_DIR@/Crew 1_C-RAL1.html")
+mouse rclick (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor updateContestantMenu.opened
+js updateContestantMenu.close()
+waitfor !updateContestantMenu.visible
+js contestantsTable.generateResults(updateContestantMenu.row, false)
+waitfor file_reader.file_exists("file://@DATA_DIR@/Crew 1_C-RAL1.html")
+expect String(file_reader.read("file://@DATA_DIR@/Crew 1_C-RAL1.html")).indexOf("2472") !== -1
+
+# Recalculate (crew menu) scores the crew again.
+js file_reader.delete_file("file://@DATA_DIR@/Crew 1_C-RAL1.png")
+mouse rclick (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor updateContestantMenu.opened
+mouse click (function() { var m = updateContestantMenu; for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it.text === "Recalculate") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item Recalculate"); })()
+waitfor contestantsListModel.get(0).scorePoints === -1 || computingTimer.running 10000
+waitfor contestantsListModel.get(0).scorePoints === 2472 && !computingTimer.running 60000
+waitfor file_reader.file_exists("file://@DATA_DIR@/Crew 1_C-RAL1.png") 30000
+
+# Save (as File > Exit does before it quits): the crew list and the results with a manual value changed.
+js contestantsListModel.changeLisModel(0, "landingScore", 100)
+waitfor contestantsListModel.get(0).scorePoints === 2422
+js writeAllNow()
+expect String(file_reader.read("file://@DATA_DIR@/posadky.csv")).indexOf("\"Crew 1\";\"C-RAL1\";\"Crew 1_C-RAL1\";\"07:05:00\";\"crew-1.igc\";\"126\";\"EV-97\";\"OK AAA 01\"") === 0
+expect file_reader.file_exists("file://@DATA_DIR@/posadky.csv~")
+expect /\n"Crew 1";"2";"0";"0";"8";"0";"0";"100";/.test(String(file_reader.read("file://@DATA_DIR@/results.csv")))
+expect /\n"Crew 1";.*;"2422";"1000";/.test(String(file_reader.read("file://@DATA_DIR@/results.csv")))
+expect String(file_reader.read("file://@DATA_DIR@/tucek.csv")).indexOf("\"Crew 1_C-RAL1\";\"crew-1.igc\";") === 0
