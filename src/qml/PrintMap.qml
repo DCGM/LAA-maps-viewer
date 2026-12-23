@@ -8,6 +8,13 @@ Rectangle {
     id: pinchmap;
     property bool mapTileVisible: false
 
+    // debug line of every paint; on with QT_LOGGING_RULES="viewer.paint.debug=true"
+    LoggingCategory {
+        id: paintLog
+        name: "viewer.paint"
+        defaultLogLevel: LoggingCategory.Warning
+    }
+
     property int zoomLevel: 7;
     property int oldZoomLevel: 99
     property int maxZoomLevel: 19;
@@ -408,7 +415,7 @@ Rectangle {
         height: map.height
         renderStrategy: Canvas.Immediate
         onPaint: {
-            console.time("canvas-print-onPaint")
+            var paintStart = Date.now();
 
             pointsInBounds();
 
@@ -480,7 +487,7 @@ Rectangle {
 
             ctx.restore();
 
-            console.timeEnd("canvas-print-onPaint")
+            console.debug(paintLog, "canvas-print-onPaint: " + (Date.now() - paintStart) + "ms")
         }
 
         onPainted: {

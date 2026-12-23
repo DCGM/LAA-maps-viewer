@@ -7,6 +7,13 @@ import "./components"
 Rectangle {
     id: pinchmap;
     property bool mapTileVisible:true;
+
+    // debug lines of every update and paint; on with QT_LOGGING_RULES="viewer.paint.debug=true"
+    LoggingCategory {
+        id: paintLog
+        name: "viewer.paint"
+        defaultLogLevel: LoggingCategory.Warning
+    }
     property bool mapAirspaceVisible: false;
 
     property real zoomLevel: 7;
@@ -394,7 +401,7 @@ Rectangle {
 //        var end = getCoordFromScreenpoint(pinchmap.width,pinchmap.height)
         canvas.requestPaint()
 
-        console.debug("Update requested.")
+        console.debug(paintLog, "Update requested.")
     }
 
     function requestUpdateDetails() {
@@ -777,7 +784,7 @@ Rectangle {
 
         onPaint: {
 
-            console.time("canvas-onPaint")
+            var paintStart = Date.now();
 
             var ctx = canvas.getContext("2d");
             ctx.save();
@@ -1502,7 +1509,7 @@ Rectangle {
             ctx.restore();
             tpiComputedData(tpinfos, tpipoly);
 
-            console.timeEnd("canvas-onPaint")
+            console.debug(paintLog, "canvas-onPaint: " + (Date.now() - paintStart) + "ms")
         }
 
 
