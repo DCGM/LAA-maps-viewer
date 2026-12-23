@@ -194,7 +194,6 @@ add_ui_test(settings_server)
 # known bugs Q12, Q13 of Agents/analysis/viewer-qt-review.md: enable each test with its fix
 add_ui_test(settings_q12)
 add_ui_test(settings_q13)
-set_tests_properties(ui_settings_q12 ui_settings_q13 PROPERTIES DISABLED TRUE)
 add_ui_test(unmatched_results)
 add_ui_test(track_picture_scaled)
 set_property(TEST ui_track_picture_scaled APPEND PROPERTY ENVIRONMENT "QT_SCALE_FACTOR=2")
@@ -227,7 +226,8 @@ if(Python3_Interpreter_FOUND)
     add_ui_test(api_upload)
     set_property(TEST ui_api_upload APPEND PROPERTY FIXTURES_REQUIRED apiserver)
     # they upload to round 101: the init call of one deletes the files of the other
-    set_property(TEST ui_upload ui_api_upload ui_api_key_log APPEND PROPERTY RESOURCE_LOCK apiserver_round_101)
+    set_property(TEST ui_upload ui_api_upload ui_api_key_log ui_upload_close ui_upload_results APPEND PROPERTY RESOURCE_LOCK
+                 apiserver_round_101)
     add_ui_test(api_upload_readonly)
     set_property(TEST ui_api_upload_readonly APPEND PROPERTY FIXTURES_REQUIRED apiserver)
     add_ui_test(api_online)
