@@ -125,50 +125,36 @@ void ResultsCreater::createContinuousResultsHTML(const QString& filePath,
         // add category results header
         rows.append(header);
 
-        // get category results data
-        QRegularExpression rx("\\\".*?\\\"", QRegularExpression::DotMatchesEverythingOption);
-        QRegularExpressionMatchIterator it = rx.globalMatch(categoryData);
-        QString category;
-        dataRow.clear();
-
-        int col = 0;
-
-        // get ctnt results data
-        while (it.hasNext()) {
+        // get category results data: one array of strings per crew
+        const QJsonArray crews = QJsonDocument::fromJson(categoryData.toUtf8()).array();
+        for (const QJsonValue& crew : crews) {
+            const QJsonArray values = crew.toArray();
+            QString category;
+            dataRow.clear();
 
             // add row number (order)
-            if (dataRow.size() == 0) {
+            dataRow.push_back(QString::number(row));
+            row++;
 
-                dataRow.push_back(QString::number(row));
-                row++;
-            }
-
-            // get data from string
-            QRegularExpressionMatch match = it.next();
-            if (match.hasMatch()) {
-
+            for (int col = 0; col < values.size(); col++) {
+                QString value = values.at(col).toString();
+                if (value == "-1") {
+                    value = "";
+                }
                 if (col != 1) { // skip class
-                    dataRow.push_back(QString(match.captured(0)).remove("\"") == "-1" ? "" : QString(match.captured(0)).remove("\""));
+                    dataRow.push_back(value);
                 } else {
-                    category = QString(match.captured(0)).remove("\"") == "-1" ? "" : QString(match.captured(0)).remove("\"");
+                    category = value;
                 }
             }
 
-            // add data to table struct
-            if (!(dataRow.size() % (recordSize + 1))) {
+            // change name to href for evaluated crews
+            if (dataRow[dataRow.size() - 2] != "") {
 
-                // change name to href for evaluated crews
-                if (dataRow[dataRow.size() - 2] != "") {
-
-                    dataRow[1] = "<a href=\"" + dataRow.at(1) + "_" + category + ".html" + "\" class=\"hidden-print\">" + dataRow.at(1) + "</a><div class=\"visible-print-block\">" + dataRow.at(1) + "</div>";
-                }
-
-                rows.append(dataRow);
-                dataRow.clear();
-                col = 0;
-            } else {
-                col++;
+                dataRow[1] = "<a href=\"" + dataRow.at(1) + "_" + category + ".html" + "\" class=\"hidden-print\">" + dataRow.at(1) + "</a><div class=\"visible-print-block\">" + dataRow.at(1) + "</div>";
             }
+
+            rows.append(dataRow);
         }
 
         // echo table and spacer
