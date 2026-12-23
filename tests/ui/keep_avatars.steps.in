@@ -1,0 +1,7 @@
+
+
+# The photos of the pilots stay in posadky.csv when the viewer saves the crews.
+js contestantsListModel.setProperty(0, "pilotAvatarBase64", "UElMT1Q=")
+js contestantsListModel.setProperty(0, "copilotAvatarBase64", "Q09QSUxPVA==")
+js writeAllNow()
+expect String(file_reader.read(Qt.resolvedUrl(pathConfiguration.contestantsFile))).indexOf("\"-1\";\"UElMT1Q=\";\"Q09QSUxPVA==\"") !== -1
