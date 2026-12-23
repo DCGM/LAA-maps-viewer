@@ -5268,6 +5268,10 @@ ApplicationWindow {
 
 
     function evaluate_all_data() {
+        // no track, no score: the evaluation would wait for it forever
+        if (tracks === undefined) {
+            return;
+        }
         contestantsTable.currentRow = -1;
         contestantsTable.selection.clear();
         for (var i = 0; i < contestantsListModel.count; i++) {
@@ -5502,6 +5506,13 @@ ApplicationWindow {
                     }
 
                 } else {
+
+                    // drop the track of the competition before: its crews must not be scored with it
+                    tracks = undefined;
+                    competitionClassModel.clear();
+                    competitionClassModel.append({text:"-"})
+                    tracksVbtTimes = [];
+                    tracksPrepTimes = [];
 
                     //% "Track file"
                     errorMessage.title = qsTrId("trackFile-not-found-dialog-title");
