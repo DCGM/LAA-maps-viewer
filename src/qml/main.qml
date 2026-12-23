@@ -4328,8 +4328,8 @@ ApplicationWindow {
             var tp_manual = returnManualValueFromListModelIfExist(wptNewScoreListManualValuesCache, "tp_hit_manual", -1, "tid", tpi_item.tid);
             var sg_manual = returnManualValueFromListModelIfExist(wptNewScoreListManualValuesCache, "sg_hit_manual", -1, "tid", tpi_item.tid);
             var alt_manual = returnManualValueFromListModelIfExist(wptNewScoreListManualValuesCache, "alt_manual", -1, "tid", tpi_item.tid);
-            var point_alt_min = trItemCurrentPoint.alt_min;
-            var point_alt_max = trItemCurrentPoint.alt_max;
+            var point_alt_min = Number(tpi_item.alt_min);
+            var point_alt_max = Number(tpi_item.alt_max);
 
             var newScoreData = {
 
