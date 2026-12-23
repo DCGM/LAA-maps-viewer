@@ -1473,7 +1473,14 @@ ApplicationWindow {
                     // used instead of the append due to some post processing (call some on change method)
                     contestantsListModel.changeLisModel(row, "category", curentContestant.category);
                     contestantsListModel.changeLisModel(row, "speed", parseInt("0"+curentContestant.speed, 10));
+                    // the start time sorts the list: find the row of the crew again
+                    var crew = contestantsListModel.get(row);
                     contestantsListModel.changeLisModel(row, "startTime", curentContestant.startTime);
+                    for (var i = 0; i < contestantsListModel.count; i++) {
+                        if (contestantsListModel.get(i) === crew) {
+                            row = i;
+                        }
+                    }
 
                     // recalculate score
                     var score = getTotalScore(row);
