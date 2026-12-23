@@ -110,6 +110,8 @@ delete the corrected one and press `Enter`.
 | `CREW_CATEGORY.html` | the details of one crew |
 | `results.csv`, `tucek.csv`, `tucek.json`, `tucek-settings.csv` | data for the viewer and the website; don't edit them |
 
+In `NAME` and `CREW`, the characters `/ \ : * ? " < > | # %` become `_`.
+
 To open the results, click **Results > Show results** (`Ctrl+P`).
 
 To send them to the website, click **Results > Upload results** (`Ctrl+X`). The upload first deletes the files of the round

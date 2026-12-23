@@ -160,6 +160,7 @@ if(Python3_Interpreter_FOUND)
 endif()
 
 add_ui_test(evaluate_again)
+add_ui_test(safe_file_names)
 add_ui_test(start_window)
 add_ui_test(igc_chooser)
 add_ui_test(clip_igc)

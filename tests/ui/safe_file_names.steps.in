@@ -1,0 +1,11 @@
+
+
+# A competition or crew name with characters that a file name cannot have: the files are written with "_" instead.
+js pathConfiguration.competitionName = "Cup 1/2: #3"
+js contestantsListModel.setProperty(0, "name", "Crew/1: #2"); contestantsListModel.setProperty(0, "fullName", "Crew/1: #2_C-RAL1")
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/Crew_1_ _2_C-RAL1.html"))
+expect file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/Crew_1_ _2_C-RAL1.png"))
+expect file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/Cup 1_2_ _3_" + qsTrId("file-name-ontinuous-results") + ".html"))
+expect file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/Cup 1_2_ _3_" + qsTrId("start-list-filename") + ".html"))

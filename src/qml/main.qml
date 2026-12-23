@@ -92,8 +92,8 @@ ApplicationWindow {
 
             onAboutToShow: {
 
-                resultsFileExist = file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + pathConfiguration.competitionName + "_" + qsTrId("file-name-ontinuous-results") + ".html"));
-                startListExist = file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + pathConfiguration.competitionName + "_" + qsTrId("start-list-filename") + ".html"));
+                resultsFileExist = file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + F.fileName(pathConfiguration.competitionName) + "_" + qsTrId("file-name-ontinuous-results") + ".html"));
+                startListExist = file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + F.fileName(pathConfiguration.competitionName) + "_" + qsTrId("start-list-filename") + ".html"));
             }
 
             property bool resultsFileExist: false;
@@ -1905,7 +1905,7 @@ ApplicationWindow {
                     return;
                 }
 
-                imageSaver.save(printMap, Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+con.fullName+".png"))
+                imageSaver.save(printMap, Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+F.fileName(con.fullName)+".png"))
                 printMapWindow.visible = false;
             }
         }
@@ -2857,7 +2857,7 @@ ApplicationWindow {
 
     // function show results in local web viewer
     function showResults() {
-        Qt.openUrlExternally(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + pathConfiguration.competitionName + "_" + qsTrId("file-name-ontinuous-results") + ".html"));
+        Qt.openUrlExternally(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + F.fileName(pathConfiguration.competitionName) + "_" + qsTrId("file-name-ontinuous-results") + ".html"));
     }
 
 
@@ -2893,7 +2893,7 @@ ApplicationWindow {
 
 
         // HTML
-        results_creator.createContinuousResultsHTML(pathConfiguration.resultsFolder + "/" + pathConfiguration.competitionName + "_" + resultsFilename,
+        results_creator.createContinuousResultsHTML(pathConfiguration.resultsFolder + "/" + F.fileName(pathConfiguration.competitionName) + "_" + resultsFilename,
                                                     reStringArr,
                                                     recSize,
                                                     pathConfiguration.competitionName,
@@ -2936,12 +2936,12 @@ ApplicationWindow {
             csvString += "\n";
         }
 
-        file_reader.copy_file(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + pathConfiguration.competitionName + "_" + resultsFilename + ".csv"), Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + pathConfiguration.competitionName + "_" + resultsFilename + ".csv~"))
-        file_reader.write(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + pathConfiguration.competitionName + "_" + resultsFilename + ".csv"), csvString);
+        file_reader.copy_file(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + F.fileName(pathConfiguration.competitionName) + "_" + resultsFilename + ".csv"), Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + F.fileName(pathConfiguration.competitionName) + "_" + resultsFilename + ".csv~"))
+        file_reader.write(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + F.fileName(pathConfiguration.competitionName) + "_" + resultsFilename + ".csv"), csvString);
     }
 
     function showStartList() {
-        Qt.openUrlExternally(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + pathConfiguration.competitionName + "_" + qsTrId("start-list-filename") + ".html"));
+        Qt.openUrlExternally(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + F.fileName(pathConfiguration.competitionName) + "_" + qsTrId("start-list-filename") + ".html"));
     }
 
     function createStartList() {
@@ -2974,7 +2974,7 @@ ApplicationWindow {
         var filename = qsTrId("start-list-filename");
 
         // HTML
-        results_creator.createStartListHTML(pathConfiguration.resultsFolder + "/" + pathConfiguration.competitionName + "_" + filename, date, pathConfiguration.competitionName, applicationWindow.utc_offset_sec);
+        results_creator.createStartListHTML(pathConfiguration.resultsFolder + "/" + F.fileName(pathConfiguration.competitionName) + "_" + filename, date, pathConfiguration.competitionName, applicationWindow.utc_offset_sec);
     }
 
 
@@ -3565,7 +3565,7 @@ ApplicationWindow {
             return;
         }
 
-        var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+contestant.fullName+".png");
+        var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+F.fileName(contestant.fullName)+".png");
 
         if ((contestant.score !== undefined) && (contestant.score !== "") && file_reader.file_exists(imagePath)) { // pokud je vypocitane, tak nepocitame znovu
             console.log("contestant.score is defined and imagePath exists");
@@ -5637,7 +5637,7 @@ ApplicationWindow {
 
             var item = contestantsListModel.get(current);
 
-            var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+item.fullName+".png");
+            var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+F.fileName(item.fullName)+".png");
 
             if ((item.filename === "") || ( (item.score !== "") && file_reader.file_exists(imagePath)))  { // if ((no contestent selected) or (already computed))
                 if (current + 1 == contestantsListModel.count) { // finsihed
