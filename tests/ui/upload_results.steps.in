@@ -9,3 +9,5 @@ expect String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).substrin
 expect String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).substring(parseInt(file_reader.read("file://@DATA_DIR@/upload_results.start"))).indexOf("crew-1.igc") !== -1
 
 expect String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).substring(parseInt(file_reader.read("file://@DATA_DIR@/upload_results.start"))).indexOf("tucek.json") === -1
+# the API key is only a request parameter: no stored file holds it
+expect (function() { var m = uploaderDialog.filesListModelAlias; for (var i = 0; i < m.count; i++) { var n = m.get(i).fileName; if (!file_reader.file_exists("file://@API_WORK_DIR@/101/" + n)) return false; if (String(file_reader.read("file://@API_WORK_DIR@/101/" + n)).indexOf("referee-key") !== -1) return false; } return m.count > 0; })()
