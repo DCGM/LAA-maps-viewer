@@ -524,7 +524,7 @@ Rectangle {
 
         // console.log("cache miss ("+imageCache.length+"): " + imageUrl )
         var newImage = Qt.createQmlObject(
-            'import QtQuick 2.15;
+            'import QtQuick;
                 Image {
                     property var lastHit: new Date();
                     property string cacheUrl: "'+imageUrl+'";

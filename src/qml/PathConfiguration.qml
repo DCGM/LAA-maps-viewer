@@ -1121,7 +1121,7 @@ ApplicationWindow {
                     console.log("url = " + url + " method = " + method + " api_key = " + api_key)
 
                     // set timeout
-                    var timer = Qt.createQmlObject("import QtQuick 2.9; Timer {interval: 5000; repeat: false; running: true;}", pathConfiguration, "MyTimer");
+                    var timer = Qt.createQmlObject("import QtQuick; Timer {interval: 5000; repeat: false; running: true;}", pathConfiguration, "MyTimer");
                     timer.triggered.connect(function(){
                         console.log("validApiKey http.abort()")
                         http.abort();
