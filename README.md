@@ -37,7 +37,8 @@ To add a crew by hand, right-click the crew table and click **Create crew**.
 ## Evaluate the crews
 
 1. In the crew table, click the **File name** of a crew and choose its logger file. Check the date and the first and the
-   last fix: the crews share loggers, so one file can have more flights.
+   last fix: the crews share loggers, so one file can have more flights. A file that cannot be read shows "Cannot read"
+   instead of the first fix; a file without fixes has a count of 0.
 2. Check the **Category**, the **Start time**, and the **Speed**. All three change the score.
 3. To evaluate all crews, click **Results > Evaluate all** (`Ctrl+R`). To evaluate one crew again, right-click it and click
    **Recalculate**.

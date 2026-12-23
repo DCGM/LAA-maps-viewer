@@ -1944,6 +1944,10 @@
         <source>Count of fixes</source>
         <translation>Počet</translation>
     </message>
+    <message id="IGC-Choose-dialog-cannot-read">
+        <source>Cannot read</source>
+        <translation>Nelze přečíst</translation>
+    </message>
     <message id="IGC-Choose-dialog-date">
         <source>Date</source>
         <translation>Datum</translation>

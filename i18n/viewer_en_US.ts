@@ -1958,6 +1958,10 @@
         <source>Count of fixes</source>
         <translation>Count</translation>
     </message>
+    <message id="IGC-Choose-dialog-cannot-read">
+        <source>Cannot read</source>
+        <translation>Cannot read</translation>
+    </message>
     <message id="IGC-Choose-dialog-date">
         <source>Date</source>
         <translation>Date</translation>
