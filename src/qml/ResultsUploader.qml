@@ -73,7 +73,7 @@ Item {
         // igc files
         for (i = 0; i < igcFolderModel.count; i++) {
 
-            filesToUpload.push({"fileUrl": Qt.resolvedUrl(igcFolderModel.get(i, "fileURL")), "fileName": igcFolderModel.get(i, "fileName")});
+            filesToUpload.push({"fileUrl": Qt.resolvedUrl(igcFolderModel.get(i, "fileUrl")), "fileName": igcFolderModel.get(i, "fileName")});
         }
 
         // html files
@@ -338,25 +338,32 @@ Item {
             }
 
 
+            // add current file into list od processed files
+            uploaderDialog.filesListModelAlias.append({"fileName" : filesToUpload[filesToUploadIterator].fileName, "uploadState" : status});
+
+            // stop: the server must not evaluate a part of the files
             if (status !== 0) {
+                if (uploader.errorCode !== 0) {
+                    message = uploader.errorMessage;
+                }
                 //% "Connection error dialog title"
                 errMessageDialog.title = qsTrId("results-upload-connection-error-dialog-title")
                 errMessageDialog.text = message;
                 errMessageDialog.buttons = MessageDialog.Close
                 errMessageDialog.showDialog();
                 uploaderDialog.finishRunning  = false;
-
+                return;
             }
-
-            // add current file into list od processed files
-            uploaderDialog.filesListModelAlias.append({"fileName" : filesToUpload[filesToUploadIterator].fileName, "uploadState" : status});
 
             // upload next file
             filesToUploadIterator++;
             uploaderDialog.processedFiles = filesToUploadIterator;
 
-            if (filesToUploadIterator < filesToUpload.length && uploaderDialog.visible && !errMessageDialog.visible) {
-                uploader.sendFile(fileUploadURL, file_reader.toLocal(filesToUpload[filesToUploadIterator].fileUrl), destinationCompetitionId, api_key_value);
+            if (filesToUploadIterator < filesToUpload.length) {
+                // the dialog closed by the user stops the upload
+                if (uploaderDialog.visible && !errMessageDialog.visible) {
+                    uploader.sendFile(fileUploadURL, file_reader.toLocal(filesToUpload[filesToUploadIterator].fileUrl), destinationCompetitionId, api_key_value);
+                }
             }
             else {
 

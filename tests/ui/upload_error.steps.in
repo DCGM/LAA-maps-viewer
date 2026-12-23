@@ -1,0 +1,25 @@
+
+
+# An upload error stops the upload: no next file, no "finish" call (CMakeLists.txt also fails the test on its log line).
+# Port 1 of this computer refuses the connection.
+js pathConfiguration.base_url = "http://127.0.0.1:1"
+js resultsUploaderComponent.uploadResultsFiles(101)
+waitfor uploaderDialog.filesListModelAlias.count > 0 10000
+wait 2000
+expect uploaderDialog.filesListModelAlias.count === 1
+expect uploaderDialog.filesListModelAlias.get(0).uploadState !== 0
+expect !uploaderDialog.finishRunning
+js uploaderDialog.close()
+# The test server answers the upload of a file with an error (--fail /competitionFilesAjax.php=7).
+js config.set("api_key", "referee-key")
+js pathConfiguration.base_url = "http://127.0.0.1:" + String(file_reader.read("file://@API_FAIL_WORK_DIR@/port")).trim()
+# the server appends to its request log: empty it, so that a second run of the test counts its own requests only
+js file_reader.write("file://@API_FAIL_WORK_DIR@/requests.jsonl", "")
+js resultsUploaderComponent.uploadResults(101)
+waitfor uploaderDialog.visible && uploaderDialog.filesListModelAlias.count > 0 10000
+wait 2000
+expect uploaderDialog.filesListModelAlias.count === 1
+expect uploaderDialog.filesListModelAlias.get(0).uploadState === 7
+expect String(file_reader.read("file://@API_FAIL_WORK_DIR@/requests.jsonl")).split("/competitionFilesAjax.php").length === 2
+expect String(file_reader.read("file://@API_FAIL_WORK_DIR@/requests.jsonl")).indexOf("/competitionFilesFinish.php") === -1
+js uploaderDialog.close()
