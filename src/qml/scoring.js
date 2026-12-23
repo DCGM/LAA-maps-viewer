@@ -520,14 +520,17 @@ function getSpeedSectionScore(speedDiff, speedTolerance, speedMaxScore, speedPen
                                ? (speedMaxScore - (speedDiff - speedTolerance) * speedPenalty) : speedMaxScore, 0));
 }
 
-function getMarkersScore(markersOk, markersNok, markersFalse, marker_max_score) {
+function getMarkersScore(markersOk, markersNok, markersFalse, marker_max_score, category) {
 
-    return markersOk * marker_max_score - (markersNok + markersFalse) * marker_max_score;
+    // wrong (over 5 mm) and false: minus only in class A (SŘ 2.8.7(g)); class C has the rules of class B
+    var minus = /^[BC]-/.test(category) ? 0 : (markersNok + markersFalse) * marker_max_score;
+    return markersOk * marker_max_score - minus;
 }
 
-function getPhotosScore(photosOk, photosNok, photosFalse, photos_max_score) {
+function getPhotosScore(photosOk, photosNok, photosFalse, photos_max_score, category) {
 
-    return photosOk * photos_max_score - (photosNok + photosFalse) * photos_max_score;
+    var minus = /^[BC]-/.test(category) ? 0 : (photosNok + photosFalse) * photos_max_score;
+    return photosOk * photos_max_score - minus;
 }
 
 function getTakeOffScore(startTimeDifferenceText, time_window_size, time_window_penalty, totalPointsScore) {
@@ -718,8 +721,8 @@ function scoreCrew(trItem, flight, crew, manual) {
     for (i = 0; i < speedSections.length; i++) {
         speedSecScoreSum += Math.max(speedSections[i].speedSecScore, 0);
     }
-    var markersScore = getMarkersScore(crew.markersOk, crew.markersNok, crew.markersFalse, trItem.marker_max_score);
-    var photosScore = getPhotosScore(crew.photosOk, crew.photosNok, crew.photosFalse, trItem.photos_max_score);
+    var markersScore = getMarkersScore(crew.markersOk, crew.markersNok, crew.markersFalse, trItem.marker_max_score, trItem.name);
+    var photosScore = getPhotosScore(crew.photosOk, crew.photosNok, crew.photosFalse, trItem.photos_max_score, trItem.name);
     var sums = {
         "tgScoreSum": Math.round(tgScoreSum),
         "sgScoreSum": Math.round(sgScoreSum),

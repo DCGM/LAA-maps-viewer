@@ -239,6 +239,7 @@ add_ui_test(results_match)
 add_ui_test(csv_quotes)
 add_ui_test(gate_alt_default)
 add_ui_test(text_altitude)
+add_ui_test(wrong_photos)
 add_ui_test(screenshots)
 if(Python3_Interpreter_FOUND)
     add_ui_test(competition_browse NO_SETUP)
@@ -297,6 +298,7 @@ if(NODE_EXECUTABLE)
     add_test(NAME scoring_turn_point COMMAND ${NODE_EXECUTABLE}
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/turn-point.js
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026 C-RAL1)
+    add_test(NAME scoring_wrong_photos COMMAND ${NODE_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/wrong-photos.js)
     add_test(NAME scoring_flight_events COMMAND ${NODE_EXECUTABLE}
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/flight-events.js)
     foreach(DATA_SET 2016 2026)

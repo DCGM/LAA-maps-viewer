@@ -7,11 +7,11 @@ waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTim
 js if (contestantsListModel.get(0).filename !== "") throw new Error("the crew has an IGC file: " + contestantsListModel.get(0).filename)
 js if (contestantsListModel.get(0).scorePoints !== 1150) throw new Error("hand-entered points: " + contestantsListModel.get(0).scorePoints)
 
-# The Summary tab of the crew detail lists the points and the penalties.
+# The Summary tab of the crew detail lists the points and the penalties. Wrong markers of a class C crew cost nothing.
 js contestantsListModel.setProperty(0, "markersNok", 2)
 js contestantsTableShowResultsDialog(0)
 waitfor __steps.item("tabView") !== null
 js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { for (var j = 0; j < kids[i].count; j++) { if (kids[i].getTab(j).summaryList !== undefined) { kids[i].currentIndex = j; } } } }
 wait 300
 shot summary
-js var kids = resultsDetailComponent.children; var list; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { list = kids[i].getTab(kids[i].currentIndex).summaryList; } } var rows = []; for (var j = 0; j < list.count; j++) { rows.push(list.get(j).detail + "=" + list.get(j).points); } console.log("summary: " + rows.join(", ")); var sum = 0; for (j = 0; j < list.count; j++) { sum += list.get(j).points; } var c = resultsDetailComponent.curentContestant; if (list.count < 2 || sum !== 1150 - 2 * c.marker_max_score) throw new Error("summary: " + rows.join(", "))
+js var kids = resultsDetailComponent.children; var list; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { list = kids[i].getTab(kids[i].currentIndex).summaryList; } } var rows = []; for (var j = 0; j < list.count; j++) { rows.push(list.get(j).detail + "=" + list.get(j).points); } console.log("summary: " + rows.join(", ")); var sum = 0; for (j = 0; j < list.count; j++) { sum += list.get(j).points; } var c = resultsDetailComponent.curentContestant; if (list.count < 2 || sum !== 1150) throw new Error("summary: " + rows.join(", "))
