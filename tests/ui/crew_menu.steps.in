@@ -1,0 +1,66 @@
+# The crew menu (right click on a crew): Create crew, Edit crew, Remove crew.
+mouse rclick (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor updateContestantMenu.opened
+mouse click (function() { var m = updateContestantMenu; for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it.text === "Create crew") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor resultsDetailComponent.visible && resultsDetailComponent.crew_row_index === -1
+waitfor __steps.item("pilotNameTextField") !== null
+expect __steps.item("pilotNameTextField").text === ""
+mouse click (function() { var b = __steps.item("pilotNameTextField"); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+type New crew
+js __steps.item("categoryCombo").currentIndex = competitionClassModel.categoryToIndex("C-RAL1")
+# start time 2 hours after the first crew, typed in local time
+js var s = 9 * 3600 + 5 * 60 + applicationWindow.utc_offset_sec; __steps.item("startTimeTextField").text = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(function(n) { return (n < 10 ? "0" : "") + n; }).join(":")
+# select the old text of the field first
+js __steps.item("speedTextField").forceActiveFocus()
+key Ctrl+A
+type 110
+js __steps.item("registrationTextField").forceActiveFocus()
+type OK NEW 02
+shot crew-menu-create
+# a click while the crew is scored in the background can be lost: wait until it is done
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "Save" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(resultsDetailComponent); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y]; })()
+waitfor !resultsDetailComponent.visible
+waitfor contestantsListModel.count === 2
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js var c = contestantsListModel.get(1); console.log("new crew: " + c.name + " " + c.category + " " + c.startTime + " " + c.speed + " " + c.aircraft_registration + " " + c.filename + " " + c.scorePoints)
+expect contestantsListModel.get(1).name === "New crew" && contestantsListModel.get(1).category === "C-RAL1" && contestantsListModel.get(1).startTime === "09:05:00"
+expect contestantsListModel.get(1).speed === 110 && contestantsListModel.get(1).aircraft_registration === "OK NEW 02" && contestantsListModel.get(1).filename === ""
+expect contestantsListModel.get(0).name === "Crew 1" && contestantsListModel.get(0).scorePoints === 2472
+
+# Edit crew opens the detail of the crew under the mouse.
+mouse rclick (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 45); return [p.x, p.y]; })()
+waitfor updateContestantMenu.opened
+expect updateContestantMenu.row === 1
+mouse click (function() { var m = updateContestantMenu; for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it.text === "Edit crew") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor resultsDetailComponent.visible && resultsDetailComponent.crew_row_index === 1
+waitfor __steps.item("pilotNameTextField") !== null && __steps.item("pilotNameTextField").text === "New crew"
+js resultsDetailComponent.visible = false
+
+# Remove crew: the crew leaves the table and the crew file.
+mouse rclick (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 45); return [p.x, p.y]; })()
+waitfor updateContestantMenu.opened
+mouse click (function() { var m = updateContestantMenu; for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it.text === "Remove crew") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor contestantsListModel.count === 1 && contestantsListModel.get(0).name === "Crew 1"
+# the crew file is written by a timer every 10 s
+waitfor String(file_reader.read("file://@DATA_DIR@/posadky.csv")).indexOf("Crew 1") === 1 && String(file_reader.read("file://@DATA_DIR@/posadky.csv")).indexOf("New crew") === -1 15000
+
+# The file name button of the crew opens the IGC chooser: None takes the file away, OK on a file gives it back.
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "crew-1.igc" && typeof o.clicked === "function" && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(contestantsTable); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y]; })()
+waitfor igcChooseDialog.visible
+shotwindow crew-menu-igc-chooser igcChooseDialog
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "None" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(igcChooseDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, igcChooseDialog]; })()
+waitfor !igcChooseDialog.visible && contestantsListModel.get(0).filename === ""
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "" && typeof o.clicked === "function" && o.visible && o.width > 100) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(contestantsTable); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y]; })()
+waitfor igcChooseDialog.visible
+mouse click (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var t = find(igcChooseDialog.contentItem); var p = t.mapToItem(null, 100, t.headerHeight + 15); return [p.x, p.y, igcChooseDialog]; })()
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(igcChooseDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, igcChooseDialog]; })()
+waitfor !igcChooseDialog.visible && contestantsListModel.get(0).filename === "crew-1.igc"
+waitfor contestantsListModel.get(0).scorePoints === 2472 && !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+
+# The Classified combo of the crew table.
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.currentText === "Yes" && o.popup !== undefined && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(contestantsTable); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y]; })()
+waitfor (function() { var r = null; (function f(o) { if (r) return; if (o.currentText === "Yes" && o.popup !== undefined && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(contestantsTable); return r.popup.opened; })()
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.currentText === "Yes" && o.popup !== undefined && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(contestantsTable); var it = r.popup.contentItem.itemAtIndex(1); var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; })()
+waitfor contestantsListModel.get(0).classify === 1
