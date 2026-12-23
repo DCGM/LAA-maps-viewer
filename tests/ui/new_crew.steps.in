@@ -1,0 +1,12 @@
+# A crew created by hand does not get the positions and manual values of the selected crew.
+js contestantsTable.selectRow(0)
+waitfor ctnt !== undefined && ctnt.name === "Crew 1" 5000
+js contestantsListModel.setProperty(0, "selectedPositions", "[{\"lat\": 49.1, \"lon\": 16.1, \"time\": \"07:30:00\"}]")
+js ctnt = contestantsListModel.get(0)
+expect contestantsListModel.get(0).prevResultsPhotosOk === 8
+js var c = createBlankUserObject(); c.name = "Hand crew"; c.category = contestantsListModel.get(0).category; c.speed = 100; resultsDetailComponent.curentContestant = c; resultsDetailComponent.crew_row_index = -1; resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.count === 2 && contestantsListModel.get(1).name === "Hand crew"
+expect contestantsListModel.get(1).prevResultsPhotosOk === 0
+expect contestantsListModel.get(1).selectedPositions === "[]"
+expect contestantsListModel.get(0).prevResultsPhotosOk === 8

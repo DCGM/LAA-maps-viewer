@@ -1468,7 +1468,7 @@ ApplicationWindow {
                     }
 
                     // set current values as prev results - used as cache when recomputing score
-                    saveCurrentResultValues(row, ctnt);
+                    saveCurrentResultValues(row, contestantsListModel.get(row));
 
                     // used instead of the append due to some post processing (call some on change method)
                     contestantsListModel.changeLisModel(row, "category", curentContestant.category);
