@@ -64,6 +64,7 @@ public:
 
 private:
     FileReader file;
+    QObject* m_translator = nullptr;
 
     static const QString LAA_LOG_BASE64;
     static const QString FIT_LOG_BASE64;

@@ -198,6 +198,7 @@ if(Python3_Interpreter_FOUND)
     set_property(TEST ui_upload_error APPEND PROPERTY FAIL_REGULAR_EXPRESSION "callUploadFinish")
 endif()
 add_ui_test(screenshots)
+add_ui_test(results_file_speed)
 
 
 option(DEPLOY_QT_LIBRARIES "Deploy Qt libraries to executable path" OFF)

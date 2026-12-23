@@ -1,0 +1,2 @@
+# The results file of a crew is written after each score: ten of them take much less than a second.
+js var start = Date.now(); for (var i = 0; i < 10; i++) contestantsTable.generateResults(0, false); var ms = Date.now() - start; console.log("ten results files: " + ms + " ms"); if (ms > 1000) throw new Error("ten results files: " + ms + " ms")
