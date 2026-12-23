@@ -1,0 +1,10 @@
+# A new start time moves the crew in the table; the total goes to the same crew, not to the crew now at its old row.
+js var c = JSON.parse(JSON.stringify(contestantsListModel.get(0))); c.name = "Second crew"; c.filename = ""; c.startTime = "07:10:00"; c.scorePoints = -1; contestantsListModel.append(c)
+expect contestantsListModel.get(1).name === "Second crew" && contestantsListModel.get(1).scorePoints === -1
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js resultsDetailComponent.curentContestant.startTime = "07:20:00"; resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.get(0).name === "Second crew" && contestantsListModel.get(1).name === "Crew 1"
+expect contestantsListModel.get(0).scorePoints === -1
+expect contestantsListModel.get(1).scorePoints > 0
