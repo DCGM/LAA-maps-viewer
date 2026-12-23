@@ -98,6 +98,8 @@ delete the corrected one and press `Enter`.
 - The position button above the **+** and **-** buttons zooms in and centers the map on the airplane. With no GPS log
   loaded, it fits the track.
 - **Window > Altitude profile** (`Ctrl+A`): shows the altitude of the crew under the map.
+- A gap of 10 s or more in the GPS log (no position, e.g. poor signal) is a dark dashed line on the map and a gray band
+  with its length in the altitude profile.
 - **Window > Clip GPS log**: hides the part of the log earlier than five minutes before the start time. The
   evaluation always uses the clipped log.
 - **Ruler**: right-click the map, then drag. Right-click again to turn it off.

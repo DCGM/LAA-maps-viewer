@@ -13,6 +13,18 @@ var GAP_SECONDS = 10;
 var CORRIDOR = 500; // meters on each side of the track
 var AGAINST_SECONDS = 5;
 
+// Indexes of the fixes that come GAP_SECONDS or more after the previous fix: no GPS data in between (an outage, poor
+// signal). The whole log, on the ground too. fixes: [{time "hh:mm:ss.zzz"}], count: the number of fixes.
+function gapIndexes(fixes, count) {
+    var gaps = [];
+    for (var i = 1; i < count; i++) {
+        if (F.fixSeconds(fixes[i - 1].time, fixes[i].time) >= GAP_SECONDS) {
+            gaps.push(i);
+        }
+    }
+    return gaps;
+}
+
 // Meters from the first point of the track, precise enough for a track of 100 km.
 function toLocal(origin, lat, lon) {
     return { "x": (lon - origin.lon) * 111320 * Math.cos(origin.lat * Math.PI / 180), "y": (lat - origin.lat) * 110574 };
