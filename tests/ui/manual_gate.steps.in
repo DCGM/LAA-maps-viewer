@@ -1,0 +1,21 @@
+# A gate corrected by hand in the crew detail stays corrected after Evaluate all.
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { kids[i].currentIndex = 2; } }
+wait 500
+js function table(o) { if (o.changeModel === undefined && o.itemDelegate !== undefined && o.visible) return o; for (var i = 0; i < o.children.length; i++) { var t = table(o.children[i]); if (t) return t; } return null; }; var m = table(resultsDetailComponent).model; m.setProperty(0, "tp_hit_manual", 0); m.setProperty(0, "tp_score", 0); var arr = []; for (var i = 0; i < m.count; i++) arr.push(JSON.stringify(m.get(i))); resultsDetailComponent.curentContestant.wptScoreDetails = arr.join("; "); resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (contestantsListModel.get(0).scorePoints >= 2472) throw new Error("points after the correction: " + contestantsListModel.get(0).scorePoints)
+js contestantsListModel.setProperty(0, "tgScoreSum", 1)
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (evaluateTimer.running || contestantsListModel.get(0).tgScoreSum !== 572) throw new Error("not scored again: " + contestantsListModel.get(0).tgScoreSum)
+js var c = contestantsListModel.get(0); var gate = JSON.parse(c.wptScoreDetails.split("; ")[0]); console.log("corrected gate: " + gate.tp_hit_manual + " " + gate.tp_score + " " + c.scorePoints); if (gate.tp_hit_manual !== 0 || gate.tp_score !== 0 || c.scorePoints !== 2472 - 50) throw new Error("the correction is lost: " + JSON.stringify(gate) + " " + c.scorePoints)
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js var c = resultsDetailComponent.curentContestant; c.wptScoreDetails = c.wptScoreDetails.split("; ").map((g, i) => { var gate = JSON.parse(g); if (i === 0) { gate.tp_hit_manual = -1; gate.tp_score = 50; } return JSON.stringify(gate); }).join("; "); resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (evaluateTimer.running) throw new Error("the evaluation without the correction has not finished")
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points without the correction: " + contestantsListModel.get(0).scorePoints)

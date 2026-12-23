@@ -94,17 +94,46 @@ target_include_directories(tst_filereader PRIVATE src)
 target_link_libraries(tst_filereader PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME tst_filereader COMMAND tst_filereader)
 
-configure_file(tests/ui/evaluate.steps.in evaluate.steps @ONLY)
-add_test(NAME ui_evaluate_clean COMMAND ${CMAKE_COMMAND} -E remove_directory ${CMAKE_CURRENT_BINARY_DIR}/ui-evaluate)
-add_test(NAME ui_evaluate_copy COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026
-         ${CMAKE_CURRENT_BINARY_DIR}/ui-evaluate)
-add_test(NAME ui_evaluate COMMAND viewer)
-set_tests_properties(ui_evaluate_clean PROPERTIES FIXTURES_SETUP ui_evaluate_data)
-set_tests_properties(ui_evaluate_copy PROPERTIES FIXTURES_SETUP ui_evaluate_data DEPENDS ui_evaluate_clean)
-set_tests_properties(ui_evaluate PROPERTIES
-    FIXTURES_REQUIRED ui_evaluate_data
-    ENVIRONMENT "QT_LOGGING_RULES=*.debug=true\;viewer.paint.debug=false;QT_QPA_PLATFORM=offscreen;QSG_RENDER_LOOP=basic;LC_ALL=C.UTF-8;HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate;XDG_DATA_HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate/.local/share;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate/.config;VIEWER_SCREENSHOT_STEPS=${CMAKE_CURRENT_BINARY_DIR}/evaluate.steps;VIEWER_SCREENSHOT_DIR=${CMAKE_CURRENT_BINARY_DIR}/screenshots"
-    FAIL_REGULAR_EXPRESSION "is not installed;is not a type;unavailable;ReferenceError;TypeError;SyntaxError;Screenshot steps:;canvas-onPaint;canvas-print-onPaint;Update requested")
+# UI tests: the steps tests/ui/setup.steps.in (load a copy of the 2026 scoring data, Evaluate all), then the steps
+# tests/ui/NAME.steps.in, with its own copy of the data and its own home folder. NO_SETUP: only the steps of the test.
+# A QML error, a failed step or a paint message fails the test.
+function(add_ui_test NAME)
+    set(DATA_DIR ${CMAKE_CURRENT_BINARY_DIR}/ui-${NAME})
+    set(HOME_DIR ${CMAKE_CURRENT_BINARY_DIR}/home-${NAME})
+    set(SETUP "")
+    if(NOT "NO_SETUP" IN_LIST ARGN)
+        file(READ ${CMAKE_CURRENT_SOURCE_DIR}/tests/ui/setup.steps.in SETUP)
+    endif()
+    file(READ ${CMAKE_CURRENT_SOURCE_DIR}/tests/ui/${NAME}.steps.in STEPS)
+    string(CONFIGURE "${SETUP}${STEPS}" STEPS @ONLY)
+    file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/${NAME}.steps "${STEPS}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/ui/setup.steps.in ${CMAKE_CURRENT_SOURCE_DIR}/tests/ui/${NAME}.steps.in)
+
+    add_test(NAME ui_${NAME}_clean COMMAND ${CMAKE_COMMAND} -E remove_directory ${DATA_DIR})
+    add_test(NAME ui_${NAME}_copy COMMAND ${CMAKE_COMMAND} -E copy_directory
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026 ${DATA_DIR})
+    set_tests_properties(ui_${NAME}_clean PROPERTIES FIXTURES_SETUP ui_${NAME}_data)
+    set_tests_properties(ui_${NAME}_copy PROPERTIES FIXTURES_SETUP ui_${NAME}_data DEPENDS ui_${NAME}_clean)
+    add_test(NAME ui_${NAME} COMMAND viewer)
+    set_tests_properties(ui_${NAME} PROPERTIES
+        FIXTURES_REQUIRED ui_${NAME}_data
+        TIMEOUT 300
+        ENVIRONMENT "QT_LOGGING_RULES=*.debug=true\;viewer.paint.debug=false;QT_QPA_PLATFORM=offscreen;QSG_RENDER_LOOP=basic;LC_ALL=C.UTF-8;HOME=${HOME_DIR};XDG_DATA_HOME=${HOME_DIR}/.local/share;XDG_CONFIG_HOME=${HOME_DIR}/.config;VIEWER_SCREENSHOT_STEPS=${CMAKE_CURRENT_BINARY_DIR}/${NAME}.steps;VIEWER_SCREENSHOT_DIR=${CMAKE_CURRENT_BINARY_DIR}/screenshots"
+        FAIL_REGULAR_EXPRESSION "is not installed;is not a type;unavailable;ReferenceError;TypeError;SyntaxError;Screenshot steps:;canvas-onPaint;canvas-print-onPaint;Update requested")
+endfunction()
+
+add_ui_test(evaluate_again)
+add_ui_test(start_window)
+add_ui_test(clip_igc)
+add_ui_test(wrong_direction)
+add_ui_test(manual_gate)
+add_ui_test(other_category)
+add_ui_test(flight_events)
+add_ui_test(missing_igc)
+add_ui_test(saved_points)
+add_ui_test(category_types NO_SETUP)
+add_ui_test(screenshots)
 
 
 option(DEPLOY_QT_LIBRARIES "Deploy Qt libraries to executable path" OFF)

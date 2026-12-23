@@ -1,0 +1,10 @@
+# The crew crosses the first gate at 07:09:20. It counts up to 5 minutes before the start time, not earlier.
+js contestantsListModel.setProperty(0, "startTime", "07:12:00"); contestantsTable.rowSelected()
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js var gate = JSON.parse(contestantsListModel.get(0).wptScoreDetails.split("; ")[0]); if (!gate.sg_hit_measured) throw new Error("first gate missed, start 07:12:00")
+js contestantsListModel.setProperty(0, "startTime", "07:15:00"); contestantsTable.rowSelected()
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js var gate = JSON.parse(contestantsListModel.get(0).wptScoreDetails.split("; ")[0]); if (gate.sg_hit_measured) throw new Error("first gate hit, start 07:15:00")
+js contestantsListModel.setProperty(0, "startTime", "07:05:00"); contestantsTable.rowSelected()

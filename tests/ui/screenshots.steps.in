@@ -1,0 +1,72 @@
+# Screenshots of every part of the UI, in build/screenshots; the CI uploads them.
+js resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+shot 01-main
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null 10000
+js __steps.item("tabView").currentIndex = 0
+wait 500
+shot 02-results-crew
+js __steps.item("tabView").currentIndex = 1
+wait 500
+shot 03-results-manual-values
+js __steps.item("tabView").currentIndex = 2
+wait 500
+shot 04-results-gates
+js __steps.item("tabView").currentIndex = 3
+wait 500
+shot 05-results-speed-sections
+js __steps.item("tabView").currentIndex = 4
+wait 500
+shot 06-results-altitude-sections
+js __steps.item("tabView").currentIndex = 5
+wait 500
+shot 07-results-space-sections
+js __steps.item("tabView").currentIndex = 6
+wait 500
+shot 08-results-polygons
+js __steps.item("tabView").currentIndex = 7
+wait 500
+shot 09-results-circling
+js __steps.item("tabView").currentIndex = 8
+wait 500
+shot 10-results-selected-positions
+js __steps.item("tabView").currentIndex = 9
+wait 500
+shot 11-results-flight-events
+js __steps.item("tabView").currentIndex = 10
+wait 500
+shot 12-results-summary
+js resultsDetailComponent.visible = false
+js pathConfiguration.show()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js (function f(o) { if (o.getTab !== undefined) { o.currentIndex = 0; return true } var k = o.children || []; for (var j = 0; j < k.length; j++) { if (f(k[j])) return true } return false })(pathConfiguration.contentItem)
+wait 500
+shotwindow 13-settings-environment pathConfiguration
+js (function f(o) { if (o.getTab !== undefined) { o.currentIndex = 1; return true } var k = o.children || []; for (var j = 0; j < k.length; j++) { if (f(k[j])) return true } return false })(pathConfiguration.contentItem)
+wait 500
+shotwindow 14-settings-competition pathConfiguration
+js (function f(o) { if (o.getTab !== undefined) { o.currentIndex = 2; return true } var k = o.children || []; for (var j = 0; j < k.length; j++) { if (f(k[j])) return true } return false })(pathConfiguration.contentItem)
+wait 500
+shotwindow 15-settings-user pathConfiguration
+js pathConfiguration.close()
+js aboutDialog.show()
+wait 500
+shotwindow 16-about aboutDialog
+js aboutDialog.close()
+js igcChooseDialog.show()
+wait 500
+shotwindow 17-igc-choose igcChooseDialog
+js igcChooseDialog.close()
+js refreshContestantsDialog.show()
+wait 500
+shotwindow 18-refresh-crews refreshContestantsDialog
+js refreshContestantsDialog.close()
+js uploaderDialog.show()
+wait 500
+shotwindow 19-upload uploaderDialog
+js uploaderDialog.close()
+js mapurl_dialog.open()
+waitfor mapurl_dialog.opened
+shot 20-map-url
+js mapurl_dialog.close()

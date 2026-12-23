@@ -1,0 +1,18 @@
+# A gate turned by 180 degrees: the crew crosses it in the wrong direction. The crew detail and the HTML results say when.
+js var gates = contestantsListModel.get(0).wptScoreDetails.split("; ").map((g) => JSON.parse(g)); var hit = gates.findIndex((g) => g.sg_hit_measured); var conn = tracks.tracks.find((t) => t.name === "C-RAL1").conn[hit]; conn.computed_angle = (conn.computed_angle + 180) % 360; map.requestUpdate()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js var gates = contestantsListModel.get(0).wptScoreDetails.split("; ").map((g) => JSON.parse(g)); var wrong = gates.filter((g) => g.wrong_direction_time > 0); if (wrong.length !== 1 || wrong[0].sg_hit_measured) throw new Error("wrong direction: " + JSON.stringify(wrong))
+js if (String(file_reader.read("file://@DATA_DIR@/Crew 1_C-RAL1.html")).indexOf("(wrong direction 0") === -1) throw new Error("wrong direction is not in the HTML results")
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { kids[i].currentIndex = 2; } }
+wait 300
+shot wrong-direction
+js resultsDetailComponent.visible = false
+js var gates = contestantsListModel.get(0).wptScoreDetails.split("; ").map((g) => JSON.parse(g)); var turned = gates.findIndex((g) => g.wrong_direction_time > 0); var conn = tracks.tracks.find((t) => t.name === "C-RAL1").conn[turned]; conn.computed_angle = (conn.computed_angle + 180) % 360; map.requestUpdate()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points with the gate turned back: " + contestantsListModel.get(0).scorePoints)
