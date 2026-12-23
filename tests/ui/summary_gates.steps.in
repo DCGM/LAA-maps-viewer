@@ -1,0 +1,8 @@
+
+# The Summary tab: the gate and turn point rows say (max points x number of gates) - penalty.
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { for (var j = 0; j < kids[i].count; j++) { if (kids[i].getTab(j).summaryList !== undefined) { kids[i].currentIndex = j; } } } }
+js var kids = resultsDetailComponent.children; var list; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { list = kids[i].getTab(kids[i].currentIndex).summaryList; } } var rows = []; for (var j = 0; j < list.count; j++) { rows.push(list.get(j).name + ": " + list.get(j).detail + " = " + list.get(j).points); } console.log("summary: " + rows.join("; "))
+# track.json C-RAL1: 7 time gates (6 with the default flags 3), 6 turn points, 12 space gates
+js var kids = resultsDetailComponent.children; var list; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { list = kids[i].getTab(kids[i].currentIndex).summaryList; } } var details = []; for (var j = 0; j < list.count; j++) { details.push(list.get(j).detail); } var expected = ["(200 x 7) - 828", "(50 x 6) - 50", "(50 x 12) - 100"]; for (var k = 0; k < expected.length; k++) { if (details.indexOf(expected[k]) === -1) throw new Error("no row " + expected[k] + " in " + details.join("; ")) }
