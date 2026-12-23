@@ -1093,6 +1093,7 @@ ApplicationWindow {
                     id: contestantsTableDelegate
 
                     onSelectRow: (row) => {
+                        contestantsTable.forceActiveFocus(); // Up and Down keys
                         contestantsTable.selectRow(row);
                     }
 
@@ -1126,6 +1127,7 @@ ApplicationWindow {
                                 createContestantMenu.popup();
                             } else {
                                 if ((row >= 0) && (row < contestantsListModel.count)) {
+                                    contestantsTable.forceActiveFocus(); // Up and Down keys
                                     contestantsTable.selectRow(row);
                                 }
                             }

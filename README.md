@@ -48,6 +48,7 @@ A crew without a logger file keeps its stored score. A crew with **No** in **Cla
 
 ## Check a crew
 
+Click a crew to show its track on the map; the `Up` and `Down` keys select the previous or the next crew.
 Double-click a crew to open its details:
 
 | Tab | Content |
