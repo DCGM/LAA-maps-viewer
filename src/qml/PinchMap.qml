@@ -773,7 +773,7 @@ Rectangle {
         y: map.y
         width: map.width
         height: map.height
-        renderStrategy: Canvas.Cooperative
+        renderStrategy: Canvas.Immediate
 
         onPaint: {
 
