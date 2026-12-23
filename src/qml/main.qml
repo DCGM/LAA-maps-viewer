@@ -1229,8 +1229,11 @@ ApplicationWindow {
                         var filePath = pathConfiguration.igcDirectory + "/" + ctnt.filename;
                         if (file_reader.file_exists(Qt.resolvedUrl(filePath))) {
                             var clipStartTime = mainViewMenuClipIgc.checked ? F.logStartTime(ctnt.startTime) : "00:00:00" ;
-                            igc.load( file_reader.toLocal(Qt.resolvedUrl(filePath)), clipStartTime , mainViewMenuClipIgc.checked);
-                            errorLine.text = "";
+                            if (igc.load( file_reader.toLocal(Qt.resolvedUrl(filePath)), clipStartTime , mainViewMenuClipIgc.checked)) {
+                                errorLine.text = "";
+                            } else {
+                                errorLine.text = qsTrId("file-list-cannot-read-file-error").arg(ctnt.filename)
+                            }
                         } else {
                             console.log(ctnt.name + ": igc file \"" + ctnt.filename + "\" doesn't exists")
                             if (ctnt.filename !== "") {

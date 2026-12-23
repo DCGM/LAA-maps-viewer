@@ -59,12 +59,21 @@ ApplicationWindow {
                     matchCount++;
                 }
             }
-            igc_helper.load(filepath, "00:00:00", false)
+            var loaded = igc_helper.load(filepath, "00:00:00", false);
             fixCount = igc_helper.count;
-            fixFirst = igc_helper.get(0).time
-            fixFirst = F.addTimeStrFormat(F.addUtcToTime(F.timeToUnix(fixFirst), applicationWindow.utc_offset_sec));
-            fixLast = igc_helper.get(fixCount - 1).time
-            fixLast = F.addTimeStrFormat(F.addUtcToTime(F.timeToUnix(fixLast), applicationWindow.utc_offset_sec));
+            if (!loaded) {
+                //% "Cannot read"
+                fixFirst = qsTrId("IGC-Choose-dialog-cannot-read");
+                fixLast = "";
+            } else if (fixCount === 0) {
+                fixFirst = "";
+                fixLast = "";
+            } else {
+                fixFirst = igc_helper.get(0).time
+                fixFirst = F.addTimeStrFormat(F.addUtcToTime(F.timeToUnix(fixFirst), applicationWindow.utc_offset_sec));
+                fixLast = igc_helper.get(fixCount - 1).time
+                fixLast = F.addTimeStrFormat(F.addUtcToTime(F.timeToUnix(fixLast), applicationWindow.utc_offset_sec));
+            }
 
             fileContestantPairModel.append
                     ({

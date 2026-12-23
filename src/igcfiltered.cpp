@@ -42,7 +42,7 @@ bool IgcFiltered::load(const QString& path, const QTime after, const bool remove
 {
     // filtered_events points to the events of igcFile: a view must not read them while they are replaced
     beginResetModel();
-    igcFile->load(path);
+    bool loaded = igcFile->load(path);
 
     QList<IgcEvent*> events = igcFile->events();
     filtered_events.clear();
@@ -99,7 +99,7 @@ bool IgcFiltered::load(const QString& path, const QTime after, const bool remove
     endResetModel();
     emit eventsChanged();
 
-    return false;
+    return loaded;
 }
 
 void IgcFiltered::clear()

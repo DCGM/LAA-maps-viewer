@@ -164,6 +164,15 @@ add_ui_test(safe_file_names)
 add_ui_test(refresh_crew)
 add_ui_test(start_window)
 add_ui_test(igc_chooser)
+if(UNIX)
+    add_ui_test(igc_bad_file)
+    add_test(NAME ui_igc_bad_file_files COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}/tests/data
+             -DDATA_DIR=${CMAKE_CURRENT_BINARY_DIR}/ui-igc_bad_file
+             -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/ui/igc-bad-files.cmake)
+    set_tests_properties(ui_igc_bad_file_files PROPERTIES FIXTURES_REQUIRED ui_igc_bad_file_data
+                         FIXTURES_SETUP ui_igc_bad_file_files)
+    set_property(TEST ui_igc_bad_file APPEND PROPERTY FIXTURES_REQUIRED ui_igc_bad_file_files)
+endif()
 add_ui_test(damaged_track)
 add_ui_test(results_tabs)
 add_ui_test(clip_igc)
