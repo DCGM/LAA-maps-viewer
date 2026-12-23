@@ -1,0 +1,24 @@
+# Positions selected on the map, then confirmed in the crew detail: the next map click adds to them.
+js contestantsTable.selection.clear(); contestantsTable.selection.select(0)
+js map.selectPosition(100, 49.1, 16.1, "07:10:00", 300, 90); map.selectPosition(200, 49.2, 16.2, "07:12:00", 310, 95)
+expect JSON.parse(contestantsListModel.get(0).selectedPositions).length === 2
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+expect resultsDetailComponent.currentSelectedPositionsListAlias.count === 2
+js resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js map.selectPosition(300, 49.3, 16.3, "07:14:00", 320, 100)
+expect JSON.parse(contestantsListModel.get(0).selectedPositions).length === 3
+
+# Positions removed in the crew detail down to one stay removed after Confirm.
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js var m = resultsDetailComponent.currentSelectedPositionsListAlias; m.remove(2); m.remove(1)
+js resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect JSON.parse(contestantsListModel.get(0).selectedPositions).length === 1
+
+# Positions stored by older versions (objects joined by "; ") are read too.
+js contestantsListModel.setProperty(0, "selectedPositions", JSON.stringify({gpsindex: 1, lat: 49, lon: 16}) + "; " + JSON.stringify({gpsindex: 2, lat: 49, lon: 16}))
+js map.selectPosition(300, 49.3, 16.3, "07:14:00", 320, 100)
+expect JSON.parse(contestantsListModel.get(0).selectedPositions).length === 3
