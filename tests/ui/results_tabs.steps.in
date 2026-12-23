@@ -1,0 +1,113 @@
+# The crew detail opens with a double click on the crew name.
+mouse dclick (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor resultsDetailComponent.visible
+expect __steps.item("tabView").currentIndex === 0 && __steps.item("pilotNameTextField").text === "Crew 1"
+
+# Manual values tab: type the values. 2472 + 50 landing + 100 marker + 10 extra points - 20 penalty = 2612.
+mouse click (function() { function f(o) { if (String(o).indexOf("TabButton") === 0 && o.text === "Manual values") return o; var k = o.children || []; for (var i = 0; i < k.length; i++) { var r = f(k[i]); if (r) return r; } return null; } var b = f(__steps.item("tabView")); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor __steps.item("landingScoreTextField") !== null
+mouse click (function() { var b = __steps.item("landingScoreTextField"); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor __steps.item("landingScoreTextField").activeFocus
+key Ctrl+A
+type 200
+key Return
+waitfor resultsDetailComponent.totalPointsScore === 2522
+js __steps.item("markersOkSpinBox").contentItem.forceActiveFocus()
+key Ctrl+A
+type 3
+key Return
+waitfor __steps.item("markersOkSpinBox").value === 3
+waitfor resultsDetailComponent.totalPointsScore === 2622
+js __steps.item("otherPointsTextField").forceActiveFocus()
+key Ctrl+A
+type 10
+key Return
+js __steps.item("otherPenaltyTextField").forceActiveFocus()
+key Ctrl+A
+type 20
+key Return
+waitfor resultsDetailComponent.totalPointsScore === 2612
+js __steps.item("pointNoteTextField").forceActiveFocus()
+type test note
+key Tab
+# take-off 30 s after the start time, in the window of 60 s: no penalty; the field shows local time
+js var f = __steps.item("startTimeMeasuredTextField"); var s = 7 * 3600 + 5 * 60 + 30 + applicationWindow.utc_offset_sec; f.forceActiveFocus(); f.text = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(function(n) { return (n < 10 ? "0" : "") + n; }).join(":")
+key Return
+waitfor resultsDetailComponent.curentContestant.startTimeDifference === "00:00:30"
+shot results-tabs-manual-values
+
+# Save stores the values in the crew table and scores the crew.
+# a click while the crew is scored in the background can be lost: wait until it is done
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+mouse click (function() { function f(o) { if (o.text === "Save" && typeof o.clicked === "function") return o; var k = o.children || []; for (var i = 0; i < k.length; i++) { var r = f(k[i]); if (r) return r; } return null; } var b = f(resultsDetailComponent); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor !resultsDetailComponent.visible
+waitfor contestantsListModel.get(0).scorePoints === 2612 10000
+expect contestantsListModel.get(0).landingScore === 200 && contestantsListModel.get(0).markersOk === 3
+expect contestantsListModel.get(0).otherPoints === 10 && contestantsListModel.get(0).otherPenalty === 20
+expect contestantsListModel.get(0).pointNote === "test note" && contestantsListModel.get(0).startTimeMeasured === "07:05:30"
+expect contestantsListModel.get(0).startTimeScore === 0
+
+# Cancel drops the changes.
+js contestantsTableShowResultsDialog(0)
+waitfor resultsDetailComponent.visible
+js __steps.item("tabView").currentIndex = 1
+waitfor __steps.item("landingScoreTextField") !== null
+expect __steps.item("landingScoreTextField").text === "200"
+js __steps.item("landingScoreTextField").forceActiveFocus()
+key Ctrl+A
+type 0
+key Return
+waitfor resultsDetailComponent.totalPointsScore === 2412
+# a click while the crew is scored in the background can be lost: wait until it is done
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+mouse click (function() { function f(o) { if (o.text === "Cancel" && typeof o.clicked === "function") return o; var k = o.children || []; for (var i = 0; i < k.length; i++) { var r = f(k[i]); if (r) return r; } return null; } var b = f(resultsDetailComponent); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor !resultsDetailComponent.visible
+expect contestantsListModel.get(0).landingScore === 200 && contestantsListModel.get(0).scorePoints === 2612
+
+# Crew detail tab: a new registration and aircraft type, Save.
+js contestantsTableShowResultsDialog(0)
+waitfor resultsDetailComponent.visible
+js __steps.item("tabView").currentIndex = 0
+waitfor __steps.item("registrationTextField") !== null
+mouse click (function() { var b = __steps.item("registrationTextField"); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+key Ctrl+A
+type OK BBB 02
+js __steps.item("planeTypeTextField").forceActiveFocus()
+key Ctrl+A
+type C42
+# a click while the crew is scored in the background can be lost: wait until it is done
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+mouse click (function() { function f(o) { if (o.text === "Save" && typeof o.clicked === "function") return o; var k = o.children || []; for (var i = 0; i < k.length; i++) { var r = f(k[i]); if (r) return r; } return null; } var b = f(resultsDetailComponent); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor !resultsDetailComponent.visible
+waitfor contestantsListModel.get(0).aircraft_registration === "OK BBB 02"
+expect contestantsListModel.get(0).aircraft_type === "C42" && contestantsListModel.get(0).name === "Crew 1"
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.get(0).scorePoints === 2612
+
+# Gates tab: one row per gate of the category, in the order of the track.
+js contestantsTableShowResultsDialog(0)
+waitfor resultsDetailComponent.visible
+js __steps.item("tabView").currentIndex = 2
+waitfor (function() { function table(o) { if (o.itemDelegate !== undefined && o.visible && o.model && o.model.count > 0) return o; for (var i = 0; i < o.children.length; i++) { var t = table(o.children[i]); if (t) return t; } return null; } return table(__steps.item("tabView")) !== null; })()
+js var m = (function() { function table(o) { if (o.itemDelegate !== undefined && o.visible && o.model && o.model.count > 0) return o; for (var i = 0; i < o.children.length; i++) { var t = table(o.children[i]); if (t) return t; } return null; } return table(__steps.item("tabView")); })().model; var s = []; for (var i = 0; i < m.count; i++) s.push(m.get(i).title + "=" + m.get(i).tg_score + "/" + m.get(i).tp_score + "/" + m.get(i).sg_score); console.log("gates: " + s.join(", "))
+expect (function() { function table(o) { if (o.itemDelegate !== undefined && o.visible && o.model && o.model.count > 0) return o; for (var i = 0; i < o.children.length; i++) { var t = table(o.children[i]); if (t) return t; } return null; } var m = table(__steps.item("tabView")).model; return m.count === 19 && m.get(0).title === "VBT Křižovatka na Rudice" && m.get(18).title === "KBT Hriste Sosuvka"; })()
+
+# Polygons tab: the polygon of the category is listed.
+js __steps.item("tabView").currentIndex = 6
+waitfor (function() { function table(o) { if (o.itemDelegate !== undefined && o.visible && o.model && o.model.count > 0) return o; for (var i = 0; i < o.children.length; i++) { var t = table(o.children[i]); if (t) return t; } return null; } return table(__steps.item("tabView")) !== null; })()
+js var m = (function() { function table(o) { if (o.itemDelegate !== undefined && o.visible && o.model && o.model.count > 0) return o; for (var i = 0; i < o.children.length; i++) { var t = table(o.children[i]); if (t) return t; } return null; } return table(__steps.item("tabView")); })().model; var s = []; for (var i = 0; i < m.count; i++) s.push(JSON.stringify(m.get(i))); console.log("polygons: " + s.join(", "))
+expect (function() { function table(o) { if (o.itemDelegate !== undefined && o.visible && o.model && o.model.count > 0) return o; for (var i = 0; i < o.children.length; i++) { var t = table(o.children[i]); if (t) return t; } return null; } return table(__steps.item("tabView")).model.get(0).name === "Zeleznice"; })()
+shot results-tabs-polygons
+
+# Window > Select position (Space) stores the current position of the airplane; the Selected positions tab lists it.
+js resultsDetailComponent.visible = false
+js map.currentPositionIndex = 1000
+mouse click (function() { var b = menuToolBar.itemAt(3); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(3).opened
+mouse click (function() { var m = menuToolBar.menuAt(3); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it.text === "Select position") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor JSON.parse(contestantsListModel.get(0).selectedPositions).length === 1
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView").getTab(8).enabled
+expect resultsDetailComponent.currentSelectedPositionsListAlias.count === 1
+expect resultsDetailComponent.currentSelectedPositionsListAlias.get(0).gpsindex === 1000
+js resultsDetailComponent.visible = false
