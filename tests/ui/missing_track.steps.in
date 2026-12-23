@@ -1,0 +1,17 @@
+# Settings OK with a missing track file: the tracks and categories of the competition before are not kept.
+js pathConfiguration.trackFile_user_defined = "file://@DATA_DIR@/missing-track.json"
+js pathConfiguration.setFilesTabContent("", 1, 1, 1, 0, pathConfiguration.enableSelfIntersectionDetector)
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+# click the default (Ok) button of the path configuration window
+mouse click (function() { var w = pathConfiguration; function find(o) { if (!o || (o !== w && o.visibility !== undefined)) return null; if (o.highlighted === true && o.text !== undefined) return o; var kids = []; var d = o.data || []; for (var j = 0; j < d.length; j++) kids.push(d[j]); if (o.contentItem) kids.push(o.contentItem); for (var i = 0; i < kids.length; i++) { var r = find(kids[i]); if (r) return r; } return null; }; var b = find(w.contentItem); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y, w]; })()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+waitfor errorMessage.visible 5000
+js errorMessage.close()
+js var c = contestantsListModel.get(0); console.log("missing track: " + (tracks === undefined) + " " + competitionClassModel.count + " " + contestantsListModel.count + " " + c.scorePoints + " " + c.category)
+expect tracks === undefined
+expect competitionClassModel.count === 1
+expect contestantsListModel.count === 1
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js var c = contestantsListModel.get(0); console.log("after evaluation: " + c.scorePoints)
+expect contestantsListModel.get(0).scorePoints === -1
