@@ -1,0 +1,15 @@
+# A copy of the crew log with 2 minutes of fixes missing in flight, for ui_gps_gaps:
+# cmake -DDATA_DIR=... -P igc-gap.cmake
+file(STRINGS ${DATA_DIR}/crew-1.igc LINES)
+set(OUT "")
+set(FIX 0)
+foreach(LINE IN LISTS LINES)
+    if(LINE MATCHES "^B")
+        math(EXPR FIX "${FIX} + 1")
+        if(FIX GREATER 2000 AND FIX LESS_EQUAL 2120)
+            continue()
+        endif()
+    endif()
+    string(APPEND OUT "${LINE}\n")
+endforeach()
+file(WRITE ${DATA_DIR}/gap.igc "${OUT}")

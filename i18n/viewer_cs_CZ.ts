@@ -419,6 +419,10 @@
         <source>No valid GPS position</source>
         <translation>Chybí platná poloha GPS</translation>
     </message>
+    <message id="alt-chart-gps-gap">
+        <source>No GPS %1 s</source>
+        <translation>Bez GPS %1 s</translation>
+    </message>
     <message id="flight-events-time">
         <source>Time</source>
         <translation>Čas</translation>

@@ -101,6 +101,8 @@ delete the corrected one and press `Enter`.
   gate name marks each gate crossing (red: crossed only in the opposite direction). Dashed lines show the altitude
   limits the scoring checks: blue minimum, orange maximum, short at a gate, long over an altitude section. Limits more
   than 200 m from the flown altitudes are left out.
+- A gap of 10 s or more in the GPS log (no position, e.g. poor signal) is a dark dashed line on the map and a gray band
+  with its length in the altitude profile.
 - **Window > Clip GPS log**: hides the part of the log earlier than five minutes before the start time. The
   evaluation always uses the clipped log.
 - **Ruler**: right-click the map, then drag. Right-click again to turn it off.

@@ -1,0 +1,17 @@
+# A gap of 10 s or more in the GPS log shows on the map track and in the altitude profile.
+# gap.igc: the crew log without its fixes 2001 to 2120: no fix from 07:21:07 to 07:23:08 UTC.
+js contestantsTable.selection.clear(); contestantsTable.currentRow = -1
+mouse click (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor igc.count > 100 && !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect map.gapIndexes.length === 0
+js contestantsListModel.setProperty(0, "filename", "gap.igc"); contestantsTable.selection.clear(); contestantsTable.currentRow = -1
+mouse click (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor igc.count > 100 && !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js mainViewMenuTables.trigger(); mainViewMenuAltChart.trigger()
+waitfor !contestantsTable.visible && altChart.visible && altChart.height > 100
+waitfor map.gapIndexes.length === 1 && altChart.gapIndexes.length === 1
+expect igc.fixes[map.gapIndexes[0] - 1].time.indexOf("07:21:07") === 0 && igc.fixes[map.gapIndexes[0]].time.indexOf("07:23:08") === 0
+expect altChart.gapIndexes[0] === map.gapIndexes[0]
+js map.setZoomLevel(13); map.setCenterLatLon(parseFloat(igc.fixes[map.gapIndexes[0]].lat), parseFloat(igc.fixes[map.gapIndexes[0]].lon))
+wait 500
+shot gps-gaps

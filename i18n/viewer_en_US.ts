@@ -421,6 +421,10 @@
         <source>No valid GPS position</source>
         <translation>No valid GPS position</translation>
     </message>
+    <message id="alt-chart-gps-gap">
+        <source>No GPS %1 s</source>
+        <translation>No GPS %1 s</translation>
+    </message>
     <message id="flight-events-time">
         <source>Time</source>
         <translation>Time</translation>

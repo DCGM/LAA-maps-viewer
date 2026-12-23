@@ -1,6 +1,7 @@
 import QtQuick
 import "functions.js" as F
 import "geom.js" as G
+import "flightevents.js" as FlightEvents
 import cz.mlich
 import "./components"
 
@@ -267,6 +268,10 @@ Rectangle {
             canvas.requestPaint()
         }
     }
+
+    // fixes after a gap in the GPS log (FlightEvents.gapIndexes), computed once per log
+    property var gapIndexes: []
+    property var gapIndexesOf: null
 
     // times of gpsModel.fixes in seconds, for the search of a time
     property var fixSeconds: []
@@ -1539,6 +1544,12 @@ Rectangle {
                 ctx.beginPath()
 
                 var fixes = gpsModel.fixes;
+                if (gapIndexesOf !== fixes) {
+                    gapIndexes = FlightEvents.gapIndexes(fixes, gpsModel.count);
+                    gapIndexesOf = fixes;
+                }
+                var gaps = gapIndexes;
+                var gap = 0;
                 var item = fixes[0];
                 screenPoint = getMappointFromCoord(item.lat, item.lon)
                 ctx.moveTo(screenPoint[0], screenPoint[1])
@@ -1546,9 +1557,29 @@ Rectangle {
                 for (i = 1; i < gpsModel.count; i++) {
                     item = fixes[i];
                     screenPoint = getMappointFromCoord(item.lat, item.lon)
+                    if (gap < gaps.length && gaps[gap] === i) {
+                        ctx.moveTo(screenPoint[0], screenPoint[1])
+                        gap++;
+                    } else {
+                        ctx.lineTo(screenPoint[0], screenPoint[1])
+                    }
+                }
+                ctx.stroke();
+
+                // no GPS data: a dark dashed line from the last fix before the gap to the first one after it
+                ctx.strokeStyle = "#333333"
+                ctx.setLineDash([6, 4]);
+                ctx.beginPath()
+                for (gap = 0; gap < gaps.length; gap++) {
+                    item = fixes[gaps[gap] - 1];
+                    screenPoint = getMappointFromCoord(item.lat, item.lon)
+                    ctx.moveTo(screenPoint[0], screenPoint[1])
+                    item = fixes[gaps[gap]];
+                    screenPoint = getMappointFromCoord(item.lat, item.lon)
                     ctx.lineTo(screenPoint[0], screenPoint[1])
                 }
                 ctx.stroke();
+                ctx.setLineDash([]);
             }
 
             ctx.restore();
