@@ -1,7 +1,10 @@
 
 # Window > Manual values in the crew table: type the photos and landing points of a crew into the table.
 expect contestantsTable.columns.length === 11
-js mainViewMenuManualColumns.trigger()
+# the shortcut turns the columns on (window shortcuts need the active window)
+js applicationWindow.requestActivate()
+waitfor applicationWindow.active 5000
+key Ctrl+M
 waitfor contestantsTable.columns.length === 18 5000
 # the rebuilt rows rescore the crew; the busy overlay would take the click
 waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000

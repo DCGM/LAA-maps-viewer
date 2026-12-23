@@ -506,6 +506,7 @@ ApplicationWindow {
                 //% "&Manual values in the crew table"
                 text: qsTrId("main-view-menu-manual-columns")
                 checkable: true;
+                shortcut: "Ctrl+M"
 
                 onTriggered: {
                     config.set("v2_mainViewMenuManualColumns_checked", checked ? "yes" : "no");
