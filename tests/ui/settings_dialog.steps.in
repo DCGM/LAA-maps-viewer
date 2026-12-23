@@ -1,0 +1,18 @@
+# Settings dialog. Cancel: a results folder picked in the dialog is not used.
+js pathConfiguration.show()
+waitfor pathConfiguration.visible
+js pathConfiguration.resultsFolder_user_defined = "file://@DATA_DIR@/other"
+expect pathConfiguration.resultsFolder === "file://@DATA_DIR@/other"
+mouse click (function() { var w = pathConfiguration; function find(o) { if (o.text === "Cancel" && o.clicked !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var b = find(w.contentItem); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y, w]; })()
+waitfor !pathConfiguration.visible
+expect pathConfiguration.resultsFolder === "file://@DATA_DIR@" && pathConfiguration.resultsFolder_user_defined === "file://@DATA_DIR@"
+
+# OK applies the round and the group name.
+js pathConfiguration.show()
+waitfor pathConfiguration.visible
+js var p = pathConfiguration; p.setCompetitionTabContent(p.competitionName, p.competitionType, p.competitionDirector, p.competitionArbitr.join(", "), p.competitionDate, "3", "Group B")
+mouse click (function() { var w = pathConfiguration; function find(o) { if (!o || (o !== w && o.visibility !== undefined)) return null; if (o.highlighted === true && o.text !== undefined) return o; var kids = []; var d = o.data || []; for (var j = 0; j < d.length; j++) kids.push(d[j]); if (o.contentItem) kids.push(o.contentItem); for (var i = 0; i < kids.length; i++) { var r = find(kids[i]); if (r) return r; } return null; }; var b = find(w.contentItem); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y, w]; })()
+waitfor !pathConfiguration.visible
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect pathConfiguration.competitionRound === "3" && pathConfiguration.competitionGroupName === "Group B"
+
