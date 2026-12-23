@@ -142,3 +142,7 @@ js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; 
 wait 1000
 shot summary
 js var kids = resultsDetailComponent.children; var list; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { list = kids[i].getTab(kids[i].currentIndex).summaryList; } } var rows = []; for (var j = 0; j < list.count; j++) { rows.push(list.get(j).detail + "=" + list.get(j).points); } console.log("summary: " + rows.join(", ")); var sum = 0; for (j = 0; j < list.count; j++) { sum += list.get(j).points; } var c = resultsDetailComponent.curentContestant; if (list.count < 2 || sum !== 1150 - 2 * c.marker_max_score) throw new Error("summary: " + rows.join(", "))
+
+# Category values stored as numbers in one category and as text in another (GitHub issue #7): a ListModel keeps the
+# type of its first row, so the results dialog read 0 and scored a hand-edited gate with 0 points.
+js var m = Qt.createQmlObject("import QtQuick; ListModel {}", map); m.append(F.parseGateScore('{"tg_category_max_score":200,"tg_category_penalty":6,"tg_category_time_tolerance":5,"category_alt_penalty":10}')); m.clear(); m.append(F.parseGateScore('{"tg_category_max_score":"100","tg_category_penalty":"3","tg_category_time_tolerance":"2","category_alt_penalty":"20"}')); var g = m.get(0); if (getTGScore(10, g.tg_category_max_score, g.tg_category_penalty, g.tg_category_time_tolerance) !== 76 || g.category_alt_penalty !== 20) throw new Error("category values of the second gate: " + JSON.stringify(g))

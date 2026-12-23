@@ -2944,7 +2944,7 @@ ApplicationWindow {
             var arr = contestant.wptScoreDetails.split("; ")
 
             for (i = 0; i < arr.length; i++) {
-                wptNewScoreListManualValuesCache.append(JSON.parse(arr[i]))
+                wptNewScoreListManualValuesCache.append(F.parseGateScore(arr[i]))
             }
 
             for (p = 0; p < wptNewScoreListManualValuesCache.count; p++) {
@@ -3412,7 +3412,7 @@ ApplicationWindow {
 
         var arr = srcString.split(srcStringDelimeter)
         for (var i = 0; i < arr.length; i++) {
-            dstListModel.append(JSON.parse(arr[i]))
+            dstListModel.append(F.parseGateScore(arr[i]))
         }
     }
 
