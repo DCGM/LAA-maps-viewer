@@ -96,11 +96,17 @@ add_test(NAME tst_filereader COMMAND tst_filereader)
 
 # UI tests: the steps tests/ui/setup.steps.in (load a copy of the 2026 scoring data, Evaluate all), then the steps
 # tests/ui/NAME.steps.in, with its own copy of the data and its own home folder. NO_SETUP: only the steps of the test.
+# ALL_DEBUG: all debug categories, also those of Qt, so that a crash of the log handler at exit fails the test; they
+# make a run with the setup 30 times slower. Not qt.text: it logs every character the app lays out.
 # A QML error, a failed step or a paint message fails the test.
 function(add_ui_test NAME)
     set(DATA_DIR ${CMAKE_CURRENT_BINARY_DIR}/ui-${NAME})
     set(HOME_DIR ${CMAKE_CURRENT_BINARY_DIR}/home-${NAME})
     set(SETUP "")
+    set(LOGGING_RULES "viewer.paint.debug=false")
+    if("ALL_DEBUG" IN_LIST ARGN)
+        set(LOGGING_RULES "*.debug=true\\;qt.text.*.debug=false\\;viewer.paint.debug=false")
+    endif()
     if(NOT "NO_SETUP" IN_LIST ARGN)
         file(READ ${CMAKE_CURRENT_SOURCE_DIR}/tests/ui/setup.steps.in SETUP)
     endif()
@@ -119,7 +125,7 @@ function(add_ui_test NAME)
     set_tests_properties(ui_${NAME} PROPERTIES
         FIXTURES_REQUIRED ui_${NAME}_data
         TIMEOUT 300
-        ENVIRONMENT "QT_LOGGING_RULES=*.debug=true\;viewer.paint.debug=false;QT_QPA_PLATFORM=offscreen;QSG_RENDER_LOOP=basic;LC_ALL=C.UTF-8;HOME=${HOME_DIR};XDG_DATA_HOME=${HOME_DIR}/.local/share;XDG_CONFIG_HOME=${HOME_DIR}/.config;VIEWER_SCREENSHOT_STEPS=${CMAKE_CURRENT_BINARY_DIR}/${NAME}.steps;VIEWER_SCREENSHOT_DIR=${CMAKE_CURRENT_BINARY_DIR}/screenshots"
+        ENVIRONMENT "QT_LOGGING_RULES=${LOGGING_RULES};QT_QPA_PLATFORM=offscreen;QSG_RENDER_LOOP=basic;LC_ALL=C.UTF-8;HOME=${HOME_DIR};XDG_DATA_HOME=${HOME_DIR}/.local/share;XDG_CONFIG_HOME=${HOME_DIR}/.config;VIEWER_SCREENSHOT_STEPS=${CMAKE_CURRENT_BINARY_DIR}/${NAME}.steps;VIEWER_SCREENSHOT_DIR=${CMAKE_CURRENT_BINARY_DIR}/screenshots"
         FAIL_REGULAR_EXPRESSION "is not installed;is not a type;unavailable;ReferenceError;TypeError;SyntaxError;Screenshot steps:;canvas-onPaint;canvas-print-onPaint;Update requested")
 endfunction()
 
@@ -132,7 +138,7 @@ add_ui_test(other_category)
 add_ui_test(flight_events)
 add_ui_test(missing_igc)
 add_ui_test(saved_points)
-add_ui_test(category_types NO_SETUP)
+add_ui_test(category_types NO_SETUP ALL_DEBUG)
 add_ui_test(screenshots)
 
 
