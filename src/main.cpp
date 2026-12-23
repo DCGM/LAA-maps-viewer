@@ -132,6 +132,8 @@ int main(int argc, char* argv[])
 
         if (translator.load(QLatin1String("viewer_en_US"), "./")) {
             app.installTranslator(&translator);
+        } else if (translator.load(QLatin1String("viewer_en_US"), QCoreApplication::applicationDirPath())) {
+            app.installTranslator(&translator);
         } else if (translator.load(QLatin1String("viewer_en_US"), QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
             app.installTranslator(&translator);
         }
