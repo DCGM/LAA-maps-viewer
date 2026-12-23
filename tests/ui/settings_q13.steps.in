@@ -1,0 +1,12 @@
+# Known bug Q13 (Agents/analysis/viewer-qt-review.md): OK in the settings stores the round and the group name, but the
+# results files keep the old values. Enable this test (CMakeLists.txt) with the fix.
+js pathConfiguration.show()
+waitfor pathConfiguration.visible
+js ["Name", "Competition", "Round"].forEach(function(t) { var r = null; (function f(o) { if (r) return; if (o.placeholderText === t && typeof o.selectAll === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); r.text = { "Name": "Test round", "Competition": "Test cup", "Round": "2" }[t]; })
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+waitfor !pathConfiguration.visible
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect pathConfiguration.competitionRound === "2" && pathConfiguration.competitionGroupName === "Test cup"
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect String(file_reader.read("file://@DATA_DIR@/Test round_results.html")).indexOf("Test cup") !== -1

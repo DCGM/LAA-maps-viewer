@@ -1,0 +1,52 @@
+# File > Settings: the competition details go into the results files and into the stored settings.
+mouse click (function() { var b = menuToolBar.itemAt(0); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(0).opened
+mouse click (function() { var it = menuToolBar.menuAt(0).itemAt(0); if (it.text !== "&Settings") throw new Error(it.text); var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; })()
+waitfor pathConfiguration.visible
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (String(o).indexOf("TabButton") === 0 && o.text === "Competition") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+# the fields of the Competition tab, found by their placeholder text (today for the date); keys go to the main window, so the text is set
+js ["Name", "Competition", "Round", "Director", "Referee", "Date"].forEach(function(t) { var r = null; (function f(o) { if (r) return; if (o.placeholderText === (t === "Date" ? Qt.formatDateTime(new Date(), "yyyy-MM-dd") : t) && typeof o.selectAll === "function" && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); if (!r) throw new Error("no field " + t); r.text = { "Name": "Test round", "Competition": "Test cup", "Round": "2", "Director": "Test Director", "Referee": "Referee A, Referee B", "Date": "2026-05-23" }[t]; })
+shotwindow settings-competition pathConfiguration
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+waitfor !pathConfiguration.visible
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect pathConfiguration.competitionName === "Test round" && pathConfiguration.competitionDirector === "Test Director"
+expect JSON.stringify(pathConfiguration.competitionArbitr) === JSON.stringify(["Referee A", "Referee B"])
+expect pathConfiguration.competitionDate === "2026-05-23"
+expect applicationWindow.utc_offset_sec === cppWorker.getOffsetFromUtcSec("2026-05-23", "yyyy-MM-dd")
+expect config.get("v2_competitionName", "") === "Test round" && config.get("v2_competitionRound", "") === "2"
+expect config.get("v2_competitionGroupName", "") === "Test cup" && config.get("v2_competitionDate", "") === "2026-05-23"
+expect JSON.parse(config.get("v2_competitionArbitr", "[]"))[1] === "Referee B"
+
+# Evaluate all writes the results files with the competition name in the file name and the details in the page.
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+waitfor file_reader.file_exists("file://@DATA_DIR@/Test round_results.html")
+expect file_reader.file_exists("file://@DATA_DIR@/Test round_results.csv") && file_reader.file_exists("file://@DATA_DIR@/Test round_start list.html")
+expect String(file_reader.read("file://@DATA_DIR@/Test round_results.html")).indexOf("Test Director") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/Test round_results.html")).indexOf("Referee B") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/Test round_results.html")).indexOf("2026-05-23") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/Crew 1_C-RAL1.html")).indexOf("Test round") !== -1
+js resultsMenu.aboutToShow()
+expect resultsMenu.resultsFileExist && resultsMenu.startListExist
+
+# The dialog opens again with the stored values; Cancel keeps them.
+js pathConfiguration.show()
+waitfor pathConfiguration.visible
+expect (function() { var r = null; (function f(o) { if (r) return; if (o.placeholderText === "Name" && typeof o.selectAll === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); return r.text; })() === "Test round"
+js (function() { var r = null; (function f(o) { if (r) return; if (o.placeholderText === "Name" && typeof o.selectAll === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); r.text = "Other round"; })()
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "Cancel" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+waitfor !pathConfiguration.visible
+expect pathConfiguration.competitionName === "Test round" && config.get("v2_competitionName", "") === "Test round"
+
+# Environment tab: circling detection is stored on OK.
+js pathConfiguration.show()
+waitfor pathConfiguration.visible
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (String(o).indexOf("TabButton") === 0 && o.text === "Environment") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (String(o).indexOf("CheckBox") === 0 && o.text.indexOf("Circling detection") === 0 && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, 10, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+waitfor pathConfiguration.enableSelfIntersectionDetector
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+waitfor !pathConfiguration.visible
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect parseInt(config.get("selfIntersectionDetection", 0), 10) === 1
+expect contestantsListModel.count === 1 && contestantsListModel.get(0).scorePoints === 2472

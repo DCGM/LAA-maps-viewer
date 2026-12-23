@@ -1,0 +1,9 @@
+# A new server URL on the User tab is stored on OK and used on the next start (api_base_url).
+js pathConfiguration.show()
+waitfor pathConfiguration.visible
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (String(o).indexOf("TabButton") === 0 && o.text === "User") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+# the server field: the first text field of the User tab
+js var r = null; (function f(o) { if (r) return; if (typeof o.selectAll === "function" && o.visible && o.width > 0) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); r.text = "http://127.0.0.1:8"
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+waitfor !pathConfiguration.visible
+expect config.get("api_base_url", "") === "http://127.0.0.1:8"
