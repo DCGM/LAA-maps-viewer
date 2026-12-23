@@ -1,0 +1,29 @@
+# A crew speed the field does not accept (below 10 km/h or empty) is not saved; the crew keeps its speed.
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js __steps.item("tabView").currentIndex = 0
+wait 500
+js function field(o) { if (o.validator !== undefined && o.validator !== null && o.validator.bottom === 10) return o; var kids = o.children || []; for (var i = 0; i < kids.length; i++) { var f = field(kids[i]); if (f) return f; } return null; }; var f = field(resultsDetailComponent); if (f.text !== "126") throw new Error("speed field: " + f.text); f.text = "5"
+js resultsDetailComponent.updateResultsData(); resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.get(0).speed === 126
+
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js __steps.item("tabView").currentIndex = 0
+wait 500
+js function field(o) { if (o.validator !== undefined && o.validator !== null && o.validator.bottom === 10) return o; var kids = o.children || []; for (var i = 0; i < kids.length; i++) { var f = field(kids[i]); if (f) return f; } return null; }; var f = field(resultsDetailComponent); f.text = ""
+js resultsDetailComponent.updateResultsData(); resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.get(0).speed === 126
+expect contestantsListModel.get(0).scorePoints === 2472
+
+# A good speed is saved.
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js __steps.item("tabView").currentIndex = 0
+wait 500
+js function field(o) { if (o.validator !== undefined && o.validator !== null && o.validator.bottom === 10) return o; var kids = o.children || []; for (var i = 0; i < kids.length; i++) { var f = field(kids[i]); if (f) return f; } return null; }; var f = field(resultsDetailComponent); f.text = "1"; f.text = "13"; f.text = "130"
+js resultsDetailComponent.updateResultsData(); resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.get(0).speed === 130

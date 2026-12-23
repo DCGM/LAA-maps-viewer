@@ -53,7 +53,7 @@ Double-click a crew to open its details:
 
 | Tab | Content |
 |---|---|
-| **Crew detail** | names, category, start time, speed, and aircraft |
+| **Crew detail** | names, category, start time, speed (10 km/h or more), and aircraft |
 | **Manual values** | what the logger doesn't know (see the next section) |
 | **Gates** | the calculated and the measured time, and the points of every gate. **Wrong direction** says when the crew crossed the gate against the track |
 | **Speed sections**, **Altitude sections**, **Space sections** | the sections and their penalties; a tab is off when the category has no such section |

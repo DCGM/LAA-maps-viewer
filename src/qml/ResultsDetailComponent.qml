@@ -442,7 +442,10 @@ Rectangle {
                     resultsHeaderCategory.value = category;
                 }
                 onSpeedChanged: {
-                    resultsHeaderSpeed.value = speed;
+                    // not a speed the field accepts (empty, below 10 km/h): keep the last good one
+                    if (speedAcceptable) {
+                        resultsHeaderSpeed.value = speed;
+                    }
                 }
                 onStartTimeChanged: {
                     resultsHeaderStartTime.value = startTime;
