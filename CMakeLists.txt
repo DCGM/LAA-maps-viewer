@@ -84,7 +84,7 @@ add_executable(tst_igc
   src/igcfiltered.cpp
 )
 target_include_directories(tst_igc PRIVATE src)
-target_link_libraries(tst_igc PRIVATE Qt6::Core Qt6::Test)
+target_link_libraries(tst_igc PRIVATE Qt6::Core Qt6::Qml Qt6::Test)
 add_test(NAME tst_igc COMMAND tst_igc)
 
 add_executable(tst_filereader
@@ -187,6 +187,7 @@ add_ui_test(map_view)
 add_ui_test(flight_events)
 add_ui_test(settings_dialog)
 add_ui_test(missing_igc)
+add_ui_test(position_search)
 add_ui_test(speed_section_edit)
 add_ui_test(saved_points)
 add_ui_test(manual_hit_html)

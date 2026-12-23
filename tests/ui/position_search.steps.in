@@ -1,0 +1,9 @@
+# A time clicked on the chart or a gate searches all fixes of the crew: forty searches take less than 1.5 s.
+js mainViewMenuAltChart.checked = true
+js contestantsTable.selection.clear(); contestantsTable.selection.select(0)
+wait 1000
+js map.currentPositionIndex = 100
+js var base = F.timeToUnix(map.currentPositionTime); var start = Date.now(); for (var i = 0; i < 40; i++) map.currentPositionTimeUnix = base + i; var ms = Date.now() - start; console.log("forty position searches: " + ms + " ms"); if (ms > 1500) throw new Error("forty position searches: " + ms + " ms")
+expect map.currentPositionIndex === 139
+wait 500
+shot position_search

@@ -1878,7 +1878,10 @@ ApplicationWindow {
 
     IgcFile {
         id: igc
+        // all fixes, read once per load: get() of each fix on every paint was slow
+        property var fixes: []
         onCountChanged: {
+            fixes = getFixes();
             if (count === 0) {
                 return;
             }

@@ -1,6 +1,7 @@
 #include "igcfiltered.h"
 #include "igc.h"
 #include <QDebug>
+#include <QJSEngine>
 
 IgcFiltered::IgcFiltered(QObject* parent)
     : QAbstractListModel(parent)
@@ -190,6 +191,25 @@ QVariant IgcFiltered::get(int row)
     // DO NOT delete item... otherwise you remove the item from the ListModel
     // delete item;
     return QVariant(itemData);
+}
+
+// get() of all rows as one JavaScript array of plain objects: reading them is fast
+QJSValue IgcFiltered::getFixes()
+{
+    QJSEngine* engine = qjsEngine(this);
+    QJSValue fixes = engine->newArray(filtered_events.count());
+    QHash<int, QByteArray> roles = roleNames();
+    for (int row = 0; row < filtered_events.count(); row++) {
+        QModelIndex rowIndex = index(row);
+        QJSValue fix = engine->newObject();
+        QHashIterator<int, QByteArray> role(roles);
+        while (role.hasNext()) {
+            role.next();
+            fix.setProperty(QString::fromLatin1(role.value()), rowIndex.data(role.key()).toString());
+        }
+        fixes.setProperty(row, fix);
+    }
+    return fixes;
 }
 
 QHash<int, QByteArray> IgcFiltered::roleNames() const

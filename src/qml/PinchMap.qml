@@ -166,8 +166,9 @@ Rectangle {
         }
         var minDist = G.earth_radius;
         var minIndex = 0;
+        var fixes = gpsModel.fixes;
         for (var i = 0; i < gpsModel.count; i++) {
-            var item = gpsModel.get(i);
+            var item = fixes[i];
             var dist = igc.getDistanceTo(lat, lon, item.lat, item.lon);
             if (dist < minDist) {
                 minDist = dist;
@@ -267,14 +268,26 @@ Rectangle {
         }
     }
 
+    // times of gpsModel.fixes in seconds, for the search of a time
+    property var fixSeconds: []
+    property var fixSecondsOf: null
+
     onCurrentPositionTimeUnixChanged: {
         if ((gpsModel !== undefined) && (gpsModel.count < 2)) {
             return;
         }
-        var i = 0;
+        var fixes = gpsModel.fixes;
+        if (fixSecondsOf !== fixes) {
+            var seconds = [];
+            for (var j = 0; j < gpsModel.count; j++) {
+                seconds.push(F.timeToUnix(fixes[j].time));
+            }
+            fixSeconds = seconds;
+            fixSecondsOf = fixes;
+        }
+        var fixSecondsLocal = fixSeconds;
         for (var i = 0; i < gpsModel.count; i++) {
-            var item = gpsModel.get(i);
-            var ut= F.timeToUnix(item.time);
+            var ut = fixSecondsLocal[i];
             if (currentPositionTimeUnix === ut) {
                 currentPositionIndex = i;
             }
@@ -1525,12 +1538,13 @@ Rectangle {
                 ctx.strokeStyle="#ff0000"
                 ctx.beginPath()
 
-                var item = gpsModel.get(0);
+                var fixes = gpsModel.fixes;
+                var item = fixes[0];
                 screenPoint = getMappointFromCoord(item.lat, item.lon)
                 ctx.moveTo(screenPoint[0], screenPoint[1])
 
                 for (i = 1; i < gpsModel.count; i++) {
-                    item = gpsModel.get(i);
+                    item = fixes[i];
                     screenPoint = getMappointFromCoord(item.lat, item.lon)
                     ctx.lineTo(screenPoint[0], screenPoint[1])
                 }
