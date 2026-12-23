@@ -13,6 +13,7 @@ GridLayout {
         property alias category: categoryCombo.currentIndex;
         property alias startTime: startTimeTextField.value;
         property alias speed: speedTextField.text;
+        property alias speedAcceptable: speedTextField.acceptableInput
         property alias registration: registrationTextField.text
         property alias planeType: planeTypeTextField.text;
         property alias classify: classifyCombo.currentIndex;
