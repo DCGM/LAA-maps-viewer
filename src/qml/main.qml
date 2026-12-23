@@ -1868,6 +1868,9 @@ ApplicationWindow {
 
 
         function makeImage() {
+            if (printMapWindow.visible) {
+                printMap.requestUpdate(); // no change of visible: paint again for this picture
+            }
             printMapWindow.visible = true;
         }
 
@@ -1883,12 +1886,14 @@ ApplicationWindow {
 
             onImageReady: {
                 if (polygonCache === undefined) {
+                    printMapWindow.visible = false;
                     return;
                 }
 
                 var current = -1;
                 contestantsTable.selection.forEach( function(rowIndex) { current = rowIndex; } )
                 if (current < 0) {
+                    printMapWindow.visible = false;
                     return;
                 }
 
