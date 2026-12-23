@@ -100,6 +100,9 @@ Rectangle {
     property var selectedPoints
 
     signal pannedManually
+
+    // the map stays centered on the airplane until the user drags the map
+    property bool followPosition: false
     signal trackRendered();
     signal trackInBounds();
     signal selectPosition( int gpsindex, real lat, real lon, string time, real alt, real azimuth);
@@ -316,6 +319,9 @@ Rectangle {
             currentPositionTime = item.time;
             currentPositionAltitude = item.alt;
             currentPositionAzimuth = igc.getBearingTo(item.lat, item.lon, nextItem.lat, nextItem.lon)
+            if (followPosition) {
+                setCenterLatLon(currentPositionLat, currentPositionLon);
+            }
         }
     }
 
@@ -1810,6 +1816,9 @@ Rectangle {
                 if (__isPanning) {
                     var dx = Math.round(mouse.x - __lastX);
                     var dy = Math.round(mouse.y - __lastY);
+                    if (dx !== 0 || dy !== 0) {
+                        followPosition = false;
+                    }
                     pan(-dx, -dy);
                     __lastX += dx;
                     __lastY += dy;

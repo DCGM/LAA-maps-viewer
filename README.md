@@ -96,8 +96,9 @@ delete the corrected one and press `Enter`.
 - **Map** menu: choose the map. For work without internet, use **Local** (`Ctrl+2`): tiles in `Maps/OSM` next to the program
   or in your home folder.
 - **Window > Zoom to track** (`Ctrl+0`): fits the track on the map.
-- The position button above the **+** and **-** buttons zooms in and centers the map on the airplane. With no GPS log
-  loaded, it fits the track.
+- The position button above the **+** and **-** buttons zooms in and keeps the map centered on the airplane: it stays
+  on (highlighted) while you move the position with the arrow keys or pick a gate in a table. Dragging the map or a
+  second click turns it off. With no GPS log loaded, it fits the track.
 - **Window > Altitude profile** (`Ctrl+A`): shows the altitude of the crew under the map. A gray vertical line with the
   gate name marks each gate crossing (red: crossed only in the opposite direction). Dashed lines show the altitude
   limits the scoring checks: blue minimum, orange maximum, short at a gate, long over an altitude section. Limits more
