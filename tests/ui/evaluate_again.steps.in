@@ -1,0 +1,7 @@
+# The crew has a score and a result image now: Evaluate all scores it again.
+js contestantsListModel.setProperty(0, "tgScoreSum", 1)
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (evaluateTimer.running) throw new Error("second evaluation has not finished")
+js if (contestantsListModel.get(0).tgScoreSum !== 572) throw new Error("not scored again: " + contestantsListModel.get(0).tgScoreSum)
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)

@@ -1,0 +1,10 @@
+# The logger has the flight of another crew before the start time. "Clip GPS log" off shows it, but does not score it.
+js var f = "file://@DATA_DIR@/crew-1.igc"; var lines = String(file_reader.read(f)).split("\n"); var first = lines.findIndex((l) => l[0] === "B"); var earlier = lines.filter((l) => l[0] === "B").map((l) => "B0" + (Number(l.substr(1, 2)) - 4) + l.substr(3)); file_reader.writeUTF8(f, lines.slice(0, first).concat(earlier, lines.slice(first)).join("\n"))
+js mainViewMenuClipIgc.checked = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (igc.trimmedCount !== 0) throw new Error("the whole log is not shown: " + igc.trimmedCount)
+js if (mainViewMenuClipIgc.checked) throw new Error("clipped, although the crew has a score")
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (igc.trimmedCount === 0) throw new Error("scored with the flight before the start time")
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points with two flights in the log: " + contestantsListModel.get(0).scorePoints)

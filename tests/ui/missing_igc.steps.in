@@ -1,0 +1,7 @@
+# Without the IGC file the stored score is kept.
+js contestantsListModel.setProperty(0, "filename", "missing.igc")
+js contestantsListModel.setProperty(0, "tgScoreSum", 1)
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (evaluateTimer.running) throw new Error("third evaluation has not finished")
+js if (contestantsListModel.get(0).tgScoreSum !== 1) throw new Error("scored without the IGC file: " + contestantsListModel.get(0).tgScoreSum)

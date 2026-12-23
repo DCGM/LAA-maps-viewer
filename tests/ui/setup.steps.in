@@ -1,0 +1,22 @@
+# Setup of every ui_* evaluation test, see src/screenshotsteps.h; the steps of the test follow it.
+# Load a copy of the 2026 scoring test data (DATA_DIR), evaluate all crews and check the points.
+size 1280 800
+js mapNone.trigger()
+wait 500
+js startUpMessage.noClicked(); startUpMessage.close()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js pathConfiguration.trackFile_user_defined = "file://@DATA_DIR@/track.json"
+js pathConfiguration.igcDirectory_user_defined = "file://@DATA_DIR@"
+js pathConfiguration.resultsFolder_user_defined = "file://@DATA_DIR@"
+js pathConfiguration.setFilesTabContent("", 1, 1, 1, 0, pathConfiguration.enableSelfIntersectionDetector)
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+# click the default (Ok) button of the path configuration window
+mouse click (function() { var w = pathConfiguration; function find(o) { if (!o || (o !== w && o.visibility !== undefined)) return null; if (o.highlighted === true && o.text !== undefined) return o; var kids = []; var d = o.data || []; for (var j = 0; j < d.length; j++) kids.push(d[j]); if (o.contentItem) kids.push(o.contentItem); for (var i = 0; i < kids.length; i++) { var r = find(kids[i]); if (r) return r; } return null; }; var b = find(w.contentItem); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y, w]; })()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (contestantsListModel.count !== 1) throw new Error("crews loaded: " + contestantsListModel.count)
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (evaluateTimer.running) throw new Error("evaluation has not finished")
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
+js if (contestantsListModel.get(0).scorePoints1000 !== 1000) throw new Error("points to 1000: " + contestantsListModel.get(0).scorePoints1000)
+

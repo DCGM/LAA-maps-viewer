@@ -1,0 +1,17 @@
+# Save the crew without an IGC file and load the results again: the hand-entered points stay (markers, photos, landing).
+js var c = contestantsListModel; c.setProperty(0, "filename", ""); c.setProperty(0, "wptScoreDetails", ""); c.setProperty(0, "speedSectionsScoreDetails", ""); c.setProperty(0, "spaceSectionsScoreDetails", ""); c.setProperty(0, "altitudeSectionsScoreDetails", ""); c.setProperty(0, "score", ""); c.setProperty(0, "scorePoints", 1150)
+js writeAllNow()
+js contestantsListModel.clear()
+js workingTimer.action = "pathOnOk"; workingTimer.running = true
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js if (contestantsListModel.get(0).filename !== "") throw new Error("the crew has an IGC file: " + contestantsListModel.get(0).filename)
+js if (contestantsListModel.get(0).scorePoints !== 1150) throw new Error("hand-entered points: " + contestantsListModel.get(0).scorePoints)
+
+# The Summary tab of the crew detail lists the points and the penalties.
+js contestantsListModel.setProperty(0, "markersNok", 2)
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js var kids = resultsDetailComponent.children; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { for (var j = 0; j < kids[i].count; j++) { if (kids[i].getTab(j).summaryList !== undefined) { kids[i].currentIndex = j; } } } }
+wait 300
+shot summary
+js var kids = resultsDetailComponent.children; var list; for (var i = 0; i < kids.length; i++) { if (kids[i].getTab !== undefined) { list = kids[i].getTab(kids[i].currentIndex).summaryList; } } var rows = []; for (var j = 0; j < list.count; j++) { rows.push(list.get(j).detail + "=" + list.get(j).points); } console.log("summary: " + rows.join(", ")); var sum = 0; for (j = 0; j < list.count; j++) { sum += list.get(j).points; } var c = resultsDetailComponent.curentContestant; if (list.count < 2 || sum !== 1150 - 2 * c.marker_max_score) throw new Error("summary: " + rows.join(", "))

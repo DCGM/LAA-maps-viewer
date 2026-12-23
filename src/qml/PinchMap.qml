@@ -34,6 +34,7 @@ Rectangle {
 
     property alias currentPositionShow: positionIndicator.visible
     property int currentPositionIndex: 0
+    property int paintCount: 0 // for tests: complete paints of the track
     property int currentPositionTimeUnix: 0;
     property double currentPositionLat: 0
     property double currentPositionLon: 0
@@ -1520,6 +1521,7 @@ Rectangle {
 
             ctx.restore();
             tpiComputedData(tpinfos, tpipoly);
+            paintCount++;
 
             console.debug(paintLog, "canvas-onPaint: " + (Date.now() - paintStart) + "ms")
         }
