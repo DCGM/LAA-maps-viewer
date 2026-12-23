@@ -131,6 +131,29 @@ private slots:
         IgcFile igc;
         QVERIFY(!igc.load(QString("does-not-exist.igc")));
     }
+
+    void missingFileAfterGoodFile()
+    {
+        // the next crew must not get the fixes of the previous crew
+        IgcFile igc;
+        QVERIFY(igc.load(QFINDTESTDATA("data/green-logger.igc")));
+        QCOMPARE(fixes(igc).size(), 8);
+        QVERIFY(!igc.load(QString("does-not-exist.igc")));
+        QCOMPARE(fixes(igc).size(), 0);
+    }
+
+    void pathWithUrlCharacters()
+    {
+        // a local path, not a URL: "#" and "?" are part of the folder name
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        QString folder = dir.path() + "/Race #2?";
+        QVERIFY(QDir().mkpath(folder));
+        QVERIFY(QFile::copy(QFINDTESTDATA("data/green-logger.igc"), folder + "/a.igc"));
+        IgcFile igc;
+        QVERIFY(igc.load(folder + "/a.igc"));
+        QCOMPARE(fixes(igc).size(), 8);
+    }
 };
 
 QTEST_GUILESS_MAIN(TestIgc)
