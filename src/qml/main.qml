@@ -2503,6 +2503,9 @@ ApplicationWindow {
             }
         }
 
+        // stored results that match no crew; the next save drops them
+        var unmatched = [];
+
         // Iterate through old results
         for (var j = 1; j < resultsCSV.length; j++) {
 
@@ -2529,6 +2532,10 @@ ApplicationWindow {
                         break;
                     }
                 }
+            }
+
+            if (index === -1 && resultsCSV[j].length > 1) {
+                unmatched.push(pilotName_resCSV + (pilotID_resCSV !== -1 ? " (" + pilotID_resCSV + ")" : ""));
             }
 
             // contestant found?
@@ -2619,6 +2626,15 @@ ApplicationWindow {
                 // save changes
                 contestantsListModel.set(i, curCnt);
             }
+        }
+
+        if (unmatched.length > 0) {
+            console.warn("stored results without a crew: " + unmatched.join(", "));
+            //% "Stored results"
+            errorMessage.title = qsTrId("unmatched-results-dialog-title");
+            //% "The stored results of these crews match no crew in the list (pilot ID or name): %1. Their photos, markers and landing points are not used. The old file stays in %2 until the next save."
+            errorMessage.text = qsTrId("unmatched-results-dialog-text").arg(unmatched.join(", ")).arg(file_reader.toLocal(Qt.resolvedUrl(pathConfiguration.csvResultsFile + "~")));
+            errorMessage.open();
         }
     }
 

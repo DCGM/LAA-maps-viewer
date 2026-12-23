@@ -1,0 +1,10 @@
+
+# Stored results that match no crew in the list: a warning names them.
+expect !errorMessage.visible
+js writeAllNow()
+js contestantsListModel.setProperty(0, "pilot_id", "999")
+js loadPrevResults()
+waitfor errorMessage.visible 5000
+expect errorMessage.text.indexOf("Crew 1 (1)") !== -1
+shot unmatched-results
+js errorMessage.close()
