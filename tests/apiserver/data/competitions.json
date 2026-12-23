@@ -1,0 +1,14 @@
+[
+    {
+        "id": 101, "name": "Test round", "round": "1", "date": "2026-05-23", "type": "0", "group_name": "Test cup",
+        "readonly": 0,
+        "manager": {"user": 13, "firstname": "Test", "surname": "Director", "avatar_thumb": ""},
+        "referees": [{"user": 11, "firstname": "Test", "surname": "Referee", "avatar_thumb": ""}]
+    },
+    {
+        "id": 102, "name": "Published round", "round": "2", "date": "2026-06-20", "type": "0", "group_name": "Test cup",
+        "readonly": 1,
+        "manager": null,
+        "referees": [{"user": 11, "firstname": "Test", "surname": "Referee", "avatar_thumb": ""}]
+    }
+]

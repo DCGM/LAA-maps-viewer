@@ -127,6 +127,20 @@ function(add_ui_test NAME)
         FAIL_REGULAR_EXPRESSION "is not installed;is not a type;unavailable;ReferenceError;TypeError;SyntaxError;Screenshot steps:;canvas-onPaint;canvas-print-onPaint;Update requested")
 endfunction()
 
+# A test server of the results API (tests/apiserver/), started for the tests that need it.
+find_package(Python3 COMPONENTS Interpreter)
+set(API_WORK_DIR ${CMAKE_CURRENT_BINARY_DIR}/apiserver)
+if(Python3_Interpreter_FOUND)
+    add_test(NAME tst_apiserver COMMAND Python3::Interpreter -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/apiserver/tst_apiserver.py
+             ${CMAKE_CURRENT_BINARY_DIR}/apiserver-selftest)
+    add_test(NAME apiserver_start COMMAND Python3::Interpreter -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/apiserver/apiserver.py
+             --background --timeout 600 --work ${API_WORK_DIR} --port-file ${API_WORK_DIR}/port)
+    add_test(NAME apiserver_stop COMMAND Python3::Interpreter -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/apiserver/apiserver.py
+             --stop --work ${API_WORK_DIR})
+    set_tests_properties(apiserver_start PROPERTIES FIXTURES_SETUP apiserver)
+    set_tests_properties(apiserver_stop PROPERTIES FIXTURES_CLEANUP apiserver)
+endif()
+
 add_ui_test(evaluate_again)
 add_ui_test(start_window)
 add_ui_test(clip_igc)
@@ -143,6 +157,10 @@ add_ui_test(unmatched_results)
 add_ui_test(section_tabs)
 add_ui_test(manual_columns)
 add_ui_test(center_button)
+if(Python3_Interpreter_FOUND)
+    add_ui_test(api_download NO_SETUP)
+    set_property(TEST ui_api_download APPEND PROPERTY FIXTURES_REQUIRED apiserver)
+endif()
 add_ui_test(screenshots)
 
 

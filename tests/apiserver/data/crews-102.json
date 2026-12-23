@@ -1,0 +1,11 @@
+[
+    {
+        "id": "1", "round": "101", "category": "5", "category_name": "C-RAL1", "starttime": "07:05:00",
+        "igc": "crew-1.igc", "speed": "126", "aircraft": "1", "aircraft_type": "EV-97",
+        "aircraft_registration": "OK AAA 01",
+        "pilot": "1", "pilot_firstname": "1", "pilot_surname": "Crew", "pilot_csv_name": "Crew 1",
+        "pilot_avatar_thumb": "",
+        "copilot": "-1", "copilot_firstname": null, "copilot_surname": null, "copilot_csv_name": null,
+        "copilot_avatar_thumb": ""
+    }
+]
