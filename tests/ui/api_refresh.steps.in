@@ -1,0 +1,23 @@
+# File > Reload registrations reads the crews of the round from the test server (tests/apiserver/, fixture apiserver).
+# The registration of the crew was changed here; a second crew exists only here.
+js pathConfiguration.base_url = "http://127.0.0.1:" + String(file_reader.read("file://@API_WORK_DIR@/port")).trim()
+js config.set("api_key", "referee-key")
+js pathConfiguration.selectedCompetition = "Test round"; selectCompetitionOnlineDialog.selectedCompetitionId = 101
+js contestantsListModel.setProperty(0, "aircraft_registration", "OK XXX 99")
+js var c = contestantsListModel.get(0); var copy = {}; for (var k in c) copy[k] = c[k]; copy.name = "Local crew"; copy.crew_id = "99"; copy.filename = ""; contestantsListModel.append(copy)
+mouse click (function() { var b = menuToolBar.itemAt(0); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(0).opened
+mouse click (function() { var it = menuToolBar.menuAt(0).itemAt(1); if (it.text !== "&Reload registrations" || !it.enabled) throw new Error(it.text); var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; })()
+waitfor refreshContestantsDialog.visible 10000
+expect String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).indexOf("\"path\": \"/exportCrewsApi.php\", \"params\": {\"id\": \"101\"") !== -1
+js console.log("refresh: updated " + updatedContestants.count + " unmodified " + unmodifiedContestants.count + " local only " + addedContestants.count + " server only " + removedContestants.count)
+expect updatedContestants.count === 1 && unmodifiedContestants.count === 0 && addedContestants.count === 1 && removedContestants.count === 0
+expect updatedContestants.get(0).newAircraft_registration === "OK AAA 01"
+shotwindow refresh-crews refreshContestantsDialog
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(refreshContestantsDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, refreshContestantsDialog]; })()
+waitfor !refreshContestantsDialog.visible
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js var s = []; for (var i = 0; i < contestantsListModel.count; i++) s.push(contestantsListModel.get(i).name + "/" + contestantsListModel.get(i).aircraft_registration); console.log("crews: " + s.join(", "))
+expect contestantsListModel.count === 2
+expect (function() { for (var i = 0; i < contestantsListModel.count; i++) { var c = contestantsListModel.get(i); if (c.name === "Crew 1") return c.aircraft_registration === "OK AAA 01" && c.scorePoints === 2472; } return false; })()
+expect (function() { for (var i = 0; i < contestantsListModel.count; i++) if (contestantsListModel.get(i).name === "Local crew") return true; return false; })()

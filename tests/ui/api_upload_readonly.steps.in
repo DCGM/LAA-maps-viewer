@@ -1,0 +1,16 @@
+# Upload results to a published (read-only) round of the test server: an error message, no file is sent.
+js pathConfiguration.base_url = "http://127.0.0.1:" + String(file_reader.read("file://@API_WORK_DIR@/port")).trim()
+js config.set("api_key", "referee-key")
+js exportFinalResults()
+waitfor selectCompetitionOnlineDialog.visible && selectCompetitionOnlineDialog.exportResultsMode
+waitfor (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().model.count === 2 10000
+mouse click (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var t = find(selectCompetitionOnlineDialog.contentItem); var p = t.mapToItem(null, 300, t.headerHeight + 45); return [p.x, p.y, selectCompetitionOnlineDialog]; })()
+waitfor selectCompetitionOnlineDialog.selectedCompetitionId === 102
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(selectCompetitionOnlineDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, selectCompetitionOnlineDialog]; })()
+waitfor String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).indexOf("\"path\": \"/competitionFilesInit.php\", \"params\": {\"id\": \"102\"") !== -1 10000
+# the error dialog of the uploader
+waitfor (function() { var r = resultsUploaderComponent.resources; for (var i = 0; i < r.length; i++) if (r[i].buttons !== undefined && r[i].visible) return r[i].text.indexOf("read-only") !== -1; return false; })() 10000
+shot upload-readonly
+expect !uploaderDialog.visible && !file_reader.file_exists("file://@API_WORK_DIR@/102")
+expect String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).indexOf("\"path\": \"/competitionFilesFinish.php\", \"params\": {\"id\": \"102\"") === -1
+js var r = resultsUploaderComponent.resources; for (var i = 0; i < r.length; i++) if (r[i].buttons !== undefined && r[i].visible) r[i].close()

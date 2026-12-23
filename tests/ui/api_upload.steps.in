@@ -1,0 +1,22 @@
+# Results > Upload results uploads the results files to the test server (tests/apiserver/, CTest fixture apiserver).
+js pathConfiguration.base_url = "http://127.0.0.1:" + String(file_reader.read("file://@API_WORK_DIR@/port")).trim()
+js config.set("api_key", "referee-key")
+mouse click (function() { var b = menuToolBar.itemAt(1); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(1).opened
+js var m = menuToolBar.menuAt(1); var s = []; for (var i = 0; i < m.count; i++) s.push(m.itemAt(i).text); console.log("results menu: " + s.join(" | "))
+mouse click (function() { var m = menuToolBar.menuAt(1); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it.text.replace("&", "") === "Upload results") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor selectCompetitionOnlineDialog.visible && selectCompetitionOnlineDialog.exportResultsMode
+waitfor (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().model.count === 2 10000
+expect selectCompetitionOnlineDialog.selectedCompetitionId === 101
+shotwindow upload-select-competition selectCompetitionOnlineDialog
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(selectCompetitionOnlineDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, selectCompetitionOnlineDialog]; })()
+waitfor uploaderDialog.visible 10000
+waitfor uploaderDialog.filesCount > 0 && uploaderDialog.processedFiles === uploaderDialog.filesCount && !uploaderDialog.finishRunning 30000
+waitfor String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).indexOf("\"path\": \"/competitionFilesFinish.php\", \"params\": {\"id\": \"101\"") !== -1 10000
+shotwindow upload-done uploaderDialog
+js var m = uploaderDialog.filesListModelAlias; var s = []; for (var i = 0; i < m.count; i++) s.push(m.get(i).fileName + "=" + m.get(i).uploadState); console.log("uploaded: " + s.join(", "))
+expect (function() { var m = uploaderDialog.filesListModelAlias; for (var i = 0; i < m.count; i++) if (m.get(i).uploadState !== 0) return false; return m.count === uploaderDialog.filesCount; })()
+expect ["track.json", "results.csv", "tucek-settings.csv", "posadky.csv", "crew-1.igc", "Crew 1_C-RAL1.html"].every(function(n) { return file_reader.file_exists("file://@API_WORK_DIR@/101/" + n); })
+expect String(file_reader.read("file://@API_WORK_DIR@/101/posadky.csv")).indexOf("\"Crew 1\";\"C-RAL1\"") === 0
+expect String(file_reader.read("file://@API_WORK_DIR@/101/Crew 1_C-RAL1.html")).indexOf("2472") !== -1
+js uploaderDialog.close()
