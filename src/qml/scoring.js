@@ -695,8 +695,8 @@ function scoreCrew(trItem, flight, crew, manual) {
             "sg_category_max_score": trItem.sg_max_score,
             "wrong_direction_time": (ti.sg_hit || ti.wrong_direction_time === undefined)
                                     ? -1 : F.timeToUnix(ti.wrong_direction_time),
-            "alt_max": trItem.conn[i].alt_max,
-            "alt_min": trItem.conn[i].alt_min,
+            "alt_max": Number(ti.alt_max),
+            "alt_min": Number(ti.alt_min),
             "alt_measured": isNaN(altMeasured) ? -1 : altMeasured,
             "alt_manual": manualGateValue(manual.gates, "alt_manual", ti.tid),
             "category_alt_penalty": trItem.alt_penalty

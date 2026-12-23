@@ -1,0 +1,7 @@
+
+# A gate with an altitude limit "category default" (-1) uses the limit of the category, as the editor shows it.
+js var t = tracks.tracks[0]; var c = t.conn[1]; c.flags = ((c.flags >= 0) ? c.flags : t.default_flags) | 8 | 16; c.alt_min = -1; c.alt_max = -1; t.default_alt_min = 0; t.default_alt_max = 8000
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js var g = JSON.parse(contestantsListModel.get(0).wptScoreDetails.split("; ")[1]); if (g.alt_max !== 8000 || g.alt_min !== 0 || g.alt_score !== 0) throw new Error("gate limits: " + JSON.stringify(g))
+js if (contestantsListModel.get(0).scorePoints !== 2472) throw new Error("points: " + contestantsListModel.get(0).scorePoints)
