@@ -1,0 +1,6 @@
+# The print map (track picture) hides also when no crew is selected; the next picture is written.
+js file_reader.delete_file("file://@DATA_DIR@/Crew 1_C-RAL1.png")
+js contestantsTable.selection.clear(); printMapWindow.makeImage()
+waitfor !printMapWindow.visible
+js contestantsTable.selection.select(0); printMapWindow.makeImage()
+waitfor file_reader.file_exists("file://@DATA_DIR@/Crew 1_C-RAL1.png") && !printMapWindow.visible
