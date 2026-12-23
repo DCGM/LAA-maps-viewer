@@ -82,6 +82,12 @@ ApplicationWindow {
     property string prevUserNameValidity: "";
     property string prevUserKeyValidity: "";
 
+    // paths when the dialog was opened, for Cancel
+    property string prevTrackFile_user_defined: "";
+    property string prevIgcDirectory_user_defined: "";
+    property string prevResultsFolder_user_defined: "";
+    property bool prevEnableSelfIntersectionDetector: false;
+
     property bool contestantFileExist: false
     property bool trackFileExist: false
 
@@ -121,6 +127,11 @@ ApplicationWindow {
             prevApi_key = config.get("api_key", "");
             prevUserNameValidity = config.get("userNameValidity", "");
             prevUserKeyValidity = config.get("userKeyValidity", "");
+
+            prevTrackFile_user_defined = trackFile_user_defined;
+            prevIgcDirectory_user_defined = igcDirectory_user_defined;
+            prevResultsFolder_user_defined = resultsFolder_user_defined;
+            prevEnableSelfIntersectionDetector = enableSelfIntersectionDetector;
 
             // set previous api key
             setLoginTabValues(prev_api_base_url, prevApi_key, prevUserNameValidity, prevUserKeyValidity);
@@ -1249,6 +1260,8 @@ ApplicationWindow {
                     pathConfiguration.competitionArbitr = arr;
                     pathConfiguration.competitionArbitrAvatar = online ? competitionArbitrAvatar : arrAvatar; // online - field already set/offline set array of empty strings
                     pathConfiguration.competitionDate = competitionTabValues[5];
+                    pathConfiguration.competitionRound = competitionTabValues[6];
+                    pathConfiguration.competitionGroupName = competitionTabValues[7];
 
                     // get current values from enviroment tab
                     var enviromentTabValues = getEnviromentTabContent();
@@ -1299,6 +1312,18 @@ ApplicationWindow {
                     config.set("api_key", prevApi_key); // restore
                     config.set("userNameValidity", prevUserNameValidity);
                     config.set("userKeyValidity", prevUserKeyValidity);
+                    pathConfiguration.base_url = prev_api_base_url;
+
+                    // the text fields set the paths in use when they change
+                    pathConfiguration.trackFile_user_defined = prevTrackFile_user_defined;
+                    pathConfiguration.igcDirectory_user_defined = prevIgcDirectory_user_defined;
+                    pathConfiguration.resultsFolder_user_defined = prevResultsFolder_user_defined;
+                    setFilesTabContent(pathConfiguration.selectedCompetition,
+                                       pathConfiguration.trackCheckBox,
+                                       pathConfiguration.igcFolderCheckBox,
+                                       pathConfiguration.resultsFolderCheckBox,
+                                       pathConfiguration.onlineOfflineCheckBox,
+                                       prevEnableSelfIntersectionDetector);
 
                     cancel();
                     pathConfiguration.close()
