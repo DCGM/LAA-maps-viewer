@@ -3764,13 +3764,25 @@ ApplicationWindow {
 
         if (igc.count > 0) {
 
-            igcnext = igc.get(0);
+            // each value of a fix is converted once: the loop runs for thousands of fixes
+            var fixes = igc.fixes;
+            igcnext = fixes[0];
+            var next_seconds = F.timeToUnix(igcnext.time);
             for (i = 1; i < igc.count; i++) {
                 igcthis = igcnext
-                igcnext = igc.get(i);
-                var fix_seconds = F.fixSeconds(igcthis.time, igcnext.time);
+                igcnext = fixes[i];
+                var this_seconds = next_seconds;
+                next_seconds = F.timeToUnix(igcnext.time);
+                var fix_seconds = next_seconds - this_seconds; // F.fixSeconds(), also over midnight
+                if (fix_seconds < 0) {
+                    fix_seconds = fix_seconds + 86400;
+                }
                 var next_lat = parseFloat(igcnext.lat);
-                var this_position = { "lat": parseFloat(igcthis.lat), "lon": parseFloat(igcthis.lon) };
+                var next_lon = parseFloat(igcnext.lon);
+                var this_lat = parseFloat(igcthis.lat);
+                var this_lon = parseFloat(igcthis.lon);
+                var this_alt = parseFloat(igcthis.alt);
+                var this_position = { "lat": this_lat, "lon": this_lon };
                 var near_gates = [];
 
                 for (j = 0; j < tpiData.length; j++) {
@@ -3790,19 +3802,19 @@ ApplicationWindow {
                     // the rules count a position in the circle, or a line between two positions that crosses it
                     if ((!ti.hit) && ((distance <= ti.radius)
                                       || G.isLineNearPoint(this_position.lat, this_position.lon,
-                                                           next_lat, parseFloat(igcnext.lon),
+                                                           next_lat, next_lon,
                                                            ti.lat, ti.lon, ti.radius))) {
                         tpiData[j].hit = true;
                     }
 
 
-                    var gate_inter = G.lineIntersection(parseFloat(igcthis.lat), parseFloat(igcthis.lon), parseFloat(igcnext.lat), parseFloat(igcnext.lon), ti.gateALat, ti.gateALon, ti.gateBLat, ti.gateBLon);
+                    var gate_inter = G.lineIntersection(this_lat, this_lon, next_lat, next_lon, ti.gateALat, ti.gateALon, ti.gateBLat, ti.gateBLon);
 
                     if (gate_inter !== false) {
 
                         var angle_low = ti.angle + 180;
                         var angle_high = angle_low + 180;
-                        var flight_angle = igc.getBearingTo(parseFloat(igcthis.lat), parseFloat(igcthis.lon), parseFloat(igcnext.lat), parseFloat(igcnext.lon))
+                        var flight_angle = igc.getBearingTo(this_lat, this_lon, next_lat, next_lon)
                         var flight_angle2 = flight_angle + 360;
 
                         var angle_ok = (((angle_low < flight_angle) && (flight_angle < angle_high)) || ((angle_low < flight_angle2) && (flight_angle2 < angle_high)))
@@ -3812,16 +3824,16 @@ ApplicationWindow {
                         if (angle_ok && !already_intersected) {
                             tpiData[j].time = igcthis.time
                             tpiData[j].sg_hit = true
-                            tpiData[j].alt = parseFloat(igcthis.alt)
+                            tpiData[j].alt = this_alt
 
                             for (k = 0; k < section_speed_array_length; k++) {
                                 section = section_speed_array[k]
                                 if (section.start === ti.tid) {
-                                    section_speed_array[k].time_start = F.timeToUnix(igcthis.time);
+                                    section_speed_array[k].time_start = this_seconds;
                                 }
                                 if (section.end === ti.tid) {
                                     var timeStart = section_speed_array[k].time_start;
-                                    var timeEnd = F.timeToUnix(igcthis.time);
+                                    var timeEnd = this_seconds;
                                     var timeDiff = Math.abs(timeEnd - timeStart);
                                     var distance = section_speed_array[k].distance;
                                     var speed = distance / timeDiff;
@@ -3857,16 +3869,16 @@ ApplicationWindow {
                 for (j = 0; j < section_alt_array_length; j++) {
                     section = section_alt_array[j]
                     if (section.measure) {
-                        if (parseFloat(igcthis.alt) > section.alt_max) {
-                            section_alt_array[j].alt_max = parseFloat(igcthis.alt);
+                        if (this_alt > section.alt_max) {
+                            section_alt_array[j].alt_max = this_alt;
                             section_alt_array[j].alt_max_time = igcthis.time;
                         }
-                        if (parseFloat(igcthis.alt) < section.alt_min) {
-                            section_alt_array[j].alt_min = parseFloat(igcthis.alt);
+                        if (this_alt < section.alt_min) {
+                            section_alt_array[j].alt_min = this_alt;
                             section_alt_array[j].alt_min_time = igcthis.time;
                         }
 
-                        if (parseFloat(igcthis.alt) > section.threshold_max) { // is above
+                        if (this_alt > section.threshold_max) { // is above
                             section_alt_array[j].time_spent_above = section.time_spent_above + fix_seconds;
 
                             if (!section.alt_is_above) { // entering space above
@@ -3876,11 +3888,11 @@ ApplicationWindow {
                             }
                         }
 
-                        if (parseFloat(igcthis.alt) < (section.threshold_max - F.alt_hysteresis)) { // leaving space above
+                        if (this_alt < (section.threshold_max - F.alt_hysteresis)) { // leaving space above
                             section_alt_array[j].alt_is_above = false;
                         }
 
-                        if (parseFloat(igcthis.alt) < section.threshold_min) { // is below
+                        if (this_alt < section.threshold_min) { // is below
                             section_alt_array[j].time_spent_below = section.time_spent_below + fix_seconds;
 
                             if (!section.alt_is_below) {
@@ -3889,11 +3901,11 @@ ApplicationWindow {
                             }
                         }
 
-                        if (parseFloat(igcthis.alt) > (section.threshold_min + F.alt_hysteresis)) { // leaving space below
+                        if (this_alt > (section.threshold_min + F.alt_hysteresis)) { // leaving space below
                             section_alt_array[j].alt_is_below = false;
                         }
 
-                        section_alt_array[j].alt_cumul = parseFloat(igcthis.alt) + section.alt_cumul
+                        section_alt_array[j].alt_cumul = this_alt + section.alt_cumul
                         section_alt_array[j].alt_count = section.alt_count + 1
                     }
                 }
@@ -3918,8 +3930,8 @@ ApplicationWindow {
                                             continue;
                                         }
 
-                                        var proj = G.projectionPointToLineLatLon(point.lat, point.lon, prevPoint.lat, prevPoint.lon, parseFloat(igcthis.lat), parseFloat(igcthis.lon))
-                                        var distance = igc.getDistanceTo(proj[0], proj[1], parseFloat(igcthis.lat), parseFloat(igcthis.lon));
+                                        var proj = G.projectionPointToLineLatLon(point.lat, point.lon, prevPoint.lat, prevPoint.lon, this_lat, this_lon)
+                                        var distance = igc.getDistanceTo(proj[0], proj[1], this_lat, this_lon);
 
                                         mindistance = Math.min(distance, mindistance);
                                         prevPoint = point;
@@ -3939,15 +3951,15 @@ ApplicationWindow {
                                     }
                                 }
 
-                                if ((parseFloat(igcthis.alt) > section.alt_max_threshold) && (!section.is_out_alt_max)) {
+                                if ((this_alt > section.alt_max_threshold) && (!section.is_out_alt_max)) {
                                     section_space_array[j].is_out_alt_max = true;
                                 }
 
-                                if ((parseFloat(igcthis.alt) < section.alt_min_threshold) && (!section.is_out_alt_min)) {
+                                if ((this_alt < section.alt_min_threshold) && (!section.is_out_alt_min)) {
                                     section_space_array[j].is_out_alt_min = true;
                                 }
 
-                                if ((parseFloat(igcthis.alt) > section.alt_max_threshold) || (parseFloat(igcthis.alt) < section.alt_min_threshold) || (mindistance > section.threshold)) {
+                                if ((this_alt > section.alt_max_threshold) || (this_alt < section.alt_min_threshold) || (mindistance > section.threshold)) {
                                     section_space_array[j].time_spent_out_bi = section.time_spent_out_bi + fix_seconds
                                 }
 
@@ -3960,10 +3972,10 @@ ApplicationWindow {
                                     section_space_array[j].is_out_bi = false;
                                 }
 
-                                if (parseFloat(igcthis.alt) < (section.alt_max_threshold - F.alt_hysteresis)) {
+                                if (this_alt < (section.alt_max_threshold - F.alt_hysteresis)) {
                                     section_space_array[j].is_out_alt_max = false;
                                 }
-                                if (parseFloat(igcthis.alt) > (section.alt_min_threshold + F.alt_hysteresis)) {
+                                if (this_alt > (section.alt_min_threshold + F.alt_hysteresis)) {
                                     section_space_array[j].is_out_alt_min = false;
                                 }
 
@@ -3982,7 +3994,7 @@ ApplicationWindow {
 
                 for (j = 0; j < near_gates.length; j++) {
                     var ti = near_gates[j]
-                    var gate_inter = G.lineIntersection(parseFloat(igcthis.lat), parseFloat(igcthis.lon), parseFloat(igcnext.lat), parseFloat(igcnext.lon), ti.gateALat, ti.gateALon, ti.gateBLat, ti.gateBLon);
+                    var gate_inter = G.lineIntersection(this_lat, this_lon, next_lat, next_lon, ti.gateALat, ti.gateALon, ti.gateBLat, ti.gateBLon);
 
                     if (gate_inter !== false) {
                         for (k = 0; k < section_alt_array_length; k++) {
@@ -4015,7 +4027,7 @@ ApplicationWindow {
                         poly_result.inside_alt_min = Math.min(poly_result.inside_alt_min, igcthis.alt)
                         poly_result.inside_alt_max = Math.max(poly_result.inside_alt_max, igcthis.alt)
                         poly_result.inside_count = poly_result.inside_count + 1;
-                        poly_result.inside_seconds = F.timeToUnix(igcthis.time) - F.timeToUnix(poly_result.inside_time_start)
+                        poly_result.inside_seconds = this_seconds - F.timeToUnix(poly_result.inside_time_start)
                     } else {
                         if (poly_result.outside_count=== 0) {
                             poly_result.outside_time_start = igcthis.time;
@@ -4024,7 +4036,7 @@ ApplicationWindow {
                         poly_result.outside_alt_min = Math.min(poly_result.outside_alt_min, igcthis.alt)
                         poly_result.outside_alt_max = Math.max(poly_result.outside_alt_max, igcthis.alt)
                         poly_result.outside_count = poly_result.outside_count + 1;
-                        poly_result.outside_seconds = F.timeToUnix(igcthis.time) - F.timeToUnix(poly_result.outside_time_start)
+                        poly_result.outside_seconds = this_seconds - F.timeToUnix(poly_result.outside_time_start)
                     }
                     poly_results[j] = poly_result;
                 }
