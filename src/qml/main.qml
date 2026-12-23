@@ -4859,8 +4859,8 @@ ApplicationWindow {
                     +"\";\""+ F.addSlashes(isNaN(parseInt(item.crew_id)) ? "-1" : item.crew_id)
                     +"\";\""+ F.addSlashes(isNaN(parseInt(item.pilot_id)) ? "-1" : item.pilot_id)
                     +"\";\""+ F.addSlashes(isNaN(parseInt(item.copilot_id)) ? "-1" : item.copilot_id)
-                    +"\";\""+ F.addSlashes(""/*item.pilotAvatarBase64*/)
-                    +"\";\""+ F.addSlashes(""/*item.copilotAvatarBase64*/) + "\""
+                    +"\";\""+ F.addSlashes(item.pilotAvatarBase64)
+                    +"\";\""+ F.addSlashes(item.copilotAvatarBase64) + "\""
 
             str += line + "\n";
         }
