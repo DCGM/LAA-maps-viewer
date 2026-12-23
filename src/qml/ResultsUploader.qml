@@ -73,7 +73,7 @@ Item {
         // igc files
         for (i = 0; i < igcFolderModel.count; i++) {
 
-            filesToUpload.push({"fileUrl": Qt.resolvedUrl(igcFolderModel.get(i, "fileURL")), "fileName": igcFolderModel.get(i, "fileName")});
+            filesToUpload.push({"fileUrl": Qt.resolvedUrl(igcFolderModel.get(i, "fileUrl")), "fileName": igcFolderModel.get(i, "fileName")});
         }
 
         // html files
