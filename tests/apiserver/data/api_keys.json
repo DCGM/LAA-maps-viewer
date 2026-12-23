@@ -1,0 +1,8 @@
+{
+    "referee-key": {"user": 11, "created": "2026-01-01 08:00:00", "valid_until": "2027-01-01 08:00:00",
+                    "last_used": null, "remote_addr": "127.0.0.1", "permissions": "user",
+                    "firstname": "Test", "surname": "Referee", "avatar_thumb": ""},
+    "other-key": {"user": 12, "created": "2026-01-01 08:00:00", "valid_until": "2027-01-01 08:00:00",
+                  "last_used": null, "remote_addr": "127.0.0.1", "permissions": "user",
+                  "firstname": "Other", "surname": "User", "avatar_thumb": ""}
+}

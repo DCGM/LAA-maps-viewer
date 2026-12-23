@@ -1,0 +1,10 @@
+# The competition list and the crews come from the test server (tests/apiserver/apiserver.py, CTest fixture apiserver).
+js pathConfiguration.base_url = "http://127.0.0.1:" + String(file_reader.read("file://@API_WORK_DIR@/port")).trim()
+js selectCompetitionOnlineDialog.getCompetitionsData(pathConfiguration.base_url + "/competitionListApi.php", "GET", null, "referee-key")
+waitfor (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().model.count === 2 10000
+expect (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().model.get(0).name === "Test round"
+js selectCompetitionOnlineDialog.refresh = false; pathConfiguration.contestantsDownloadedString = ""
+js selectCompetitionOnlineDialog.getContestants(pathConfiguration.base_url + "/exportCrewsApi.php", 101, "GET", "referee-key")
+waitfor pathConfiguration.contestantsDownloadedString !== "" 10000
+expect pathConfiguration.contestantsDownloadedString.indexOf("\"Crew 1\";\"C-RAL1\";\"Crew 1_C-RAL1\";\"07:05:00\";\"crew-1.igc\";\"126\"") === 0
+expect String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).indexOf("\"path\": \"/exportCrewsApi.php\", \"params\": {\"id\": \"101\"") !== -1
