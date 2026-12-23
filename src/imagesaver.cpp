@@ -43,14 +43,18 @@ void ImageSaver::save(QQuickItem* item, const QUrl& url)
             return;
         }
         QImage grabbed = window->grabWindow();
+        // the grab has device pixels, the item logical pixels (display scaling)
+        qreal ratio = window->effectiveDevicePixelRatio();
         QPointF poi = item->mapToScene(QPointF(0, 0));
-        QRectF rf(poi.x(), poi.y(), item->width(), item->height());
+        QRectF rf(poi.x() * ratio, poi.y() * ratio, item->width() * ratio, item->height() * ratio);
         rf = rf.intersected(QRectF(0, 0, grabbed.width(), grabbed.height()));
 
         QImage result = grabbed.copy(rf.toAlignedRect());
 
         qDebug() << "saving image into: " << filename;
-        result.save(filename);
+        if (!result.save(filename)) {
+            qWarning() << "ImageSaver::save() cannot write" << filename;
+        }
     } else {
         qDebug() << "ImageSaver::save Item == NULL";
     }
