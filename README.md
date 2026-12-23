@@ -56,7 +56,7 @@ Double-click a crew to open its details:
 | **Crew detail** | names, category, start time, speed, and aircraft |
 | **Manual values** | what the logger doesn't know (see the next section) |
 | **Gates** | the calculated and the measured time, and the points of every gate. **Wrong direction** says when the crew crossed the gate against the track |
-| **Speed sections**, **Altitude sections**, **Space sections** | the sections and their penalties |
+| **Speed sections**, **Altitude sections**, **Space sections** | the sections and their penalties; a tab is off when the category has no such section |
 | **Polygons** | when the crew was in an area |
 | **Circling** | places where the track of the crew crosses itself; turn on **Circling detection** in the settings |
 | **Selected positions** | the positions you marked on the map with `Space` |

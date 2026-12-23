@@ -1337,6 +1337,7 @@ Rectangle {
 
             //% "Results window speed sections tab"
             title: qsTrId("results-window-dialog-speed-sections-table")
+            enabled: (currentSpeedSectionsScoreList.count > 0);
 
             DataTable {
 
@@ -1444,6 +1445,7 @@ Rectangle {
 
             //% "Results window altitude sections tab"
             title: qsTrId("results-window-dialog-altitude-sections-table")
+            enabled: (currentAltitudeSectionsScoreList.count > 0);
 
             DataTable {
 
@@ -1518,6 +1520,7 @@ Rectangle {
 
             //% "Results window space sections tab"
             title: qsTrId("results-window-dialog-space-sections-table")
+            enabled: (currentSpaceSectionsScoreList.count > 0);
 
             DataTable {
 

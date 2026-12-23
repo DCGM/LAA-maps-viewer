@@ -1,0 +1,17 @@
+
+# The speed, altitude and space section tabs are disabled when the category has no such section.
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js var t = __steps.item("tabView"); var s = []; for (var i = 0; i < t.count; i++) { s.push(i + " " + t.getTab(i).title + " " + t.getTab(i).enabled); } console.log("tabs: " + s.join(", "))
+expect !__steps.item("tabView").getTab(3).enabled && !__steps.item("tabView").getTab(4).enabled && !__steps.item("tabView").getTab(5).enabled
+expect __steps.item("tabView").getTab(2).enabled
+js resultsDetailComponent.visible = false
+
+# A speed section from the 4th to the 7th gate (flag bits 7 and 8, with the default flags 3) enables its tab.
+js tracks.tracks[0].conn[3].flags = 3 | 128; tracks.tracks[0].conn[6].flags = 3 | 256
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+waitfor __steps.item("tabView").getTab(3).enabled 10000
+expect !__steps.item("tabView").getTab(4).enabled && !__steps.item("tabView").getTab(5).enabled

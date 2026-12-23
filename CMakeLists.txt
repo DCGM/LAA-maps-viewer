@@ -140,6 +140,7 @@ add_ui_test(category_types NO_SETUP ALL_DEBUG)
 add_ui_test(table_keys)
 add_ui_test(summary_gates)
 add_ui_test(unmatched_results)
+add_ui_test(section_tabs)
 add_ui_test(screenshots)
 
 
