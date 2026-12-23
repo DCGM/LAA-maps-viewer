@@ -86,6 +86,14 @@ target_include_directories(tst_igc PRIVATE src)
 target_link_libraries(tst_igc PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME tst_igc COMMAND tst_igc)
 
+add_executable(tst_filereader
+  tests/tst_filereader.cpp
+  src/filereader.cpp
+)
+target_include_directories(tst_filereader PRIVATE src)
+target_link_libraries(tst_filereader PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME tst_filereader COMMAND tst_filereader)
+
 configure_file(tests/ui/evaluate.steps.in evaluate.steps @ONLY)
 add_test(NAME ui_evaluate_clean COMMAND ${CMAKE_COMMAND} -E remove_directory ${CMAKE_CURRENT_BINARY_DIR}/ui-evaluate)
 add_test(NAME ui_evaluate_copy COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026
