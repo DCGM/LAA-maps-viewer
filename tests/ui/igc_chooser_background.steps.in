@@ -1,0 +1,18 @@
+# The IGC chooser reads the files only while it is open (task 80): loading a competition, choosing a file
+# and closing the chooser do not read all files of the folder. The open chooser reads them in parts.
+js Qt.createQmlObject('import QtQuick; Item { objectName: "readCounter"; width: 1; height: 1; property int rows: 0 }', applicationWindow.contentItem)
+js var c = __steps.item("readCounter"); var t = (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(igcChooseDialog.contentItem); })(); t.model.rowsInserted.connect(function() { c.rows++; })
+# a hidden chooser does not read the files when the folder or the crew changes
+js igcChooseDialog.crow = 0; igcFolderModel.folder = ""; igcFolderModel.folder = pathConfiguration.igcDirectory
+waitfor igcFolderModel.count === 1
+wait 200
+expect __steps.item("readCounter").rows === 0
+js igcChooseDialog.crow = 0; igcChooseDialog.show()
+waitfor igcChooseDialog.visible && igcChooseDialog.nextFile === igcFolderModel.count
+expect __steps.item("readCounter").rows === 1
+expect (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var t = find(igcChooseDialog.contentItem); return t.model.get(0).filename === "crew-1.igc" && t.model.get(0).fixCount > 100 && t.currentRow === 0; })()
+# None closes the chooser without reading the folder again
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "None" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(igcChooseDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, igcChooseDialog]; })()
+waitfor !igcChooseDialog.visible && contestantsListModel.get(0).filename === ""
+wait 200
+expect __steps.item("readCounter").rows === 1

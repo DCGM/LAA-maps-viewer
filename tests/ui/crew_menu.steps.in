@@ -49,13 +49,14 @@ waitfor String(file_reader.read("file://@DATA_DIR@/posadky.csv")).indexOf("Crew 
 # the busy overlay of the scoring would take the click
 waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
 mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "crew-1.igc" && typeof o.clicked === "function" && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(contestantsTable); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y]; })()
-waitfor igcChooseDialog.visible
+waitfor igcChooseDialog.visible && igcChooseDialog.nextFile === igcFolderModel.count
 shotwindow crew-menu-igc-chooser igcChooseDialog
 mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "None" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(igcChooseDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, igcChooseDialog]; })()
 waitfor !igcChooseDialog.visible && contestantsListModel.get(0).filename === ""
 waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
 mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "" && typeof o.clicked === "function" && o.visible && o.width > 100) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(contestantsTable); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y]; })()
-waitfor igcChooseDialog.visible
+# the chooser reads the files after it opens
+waitfor igcChooseDialog.visible && igcChooseDialog.nextFile === igcFolderModel.count
 mouse click (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var t = find(igcChooseDialog.contentItem); var p = t.mapToItem(null, 100, t.headerHeight + 15); return [p.x, p.y, igcChooseDialog]; })()
 mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(igcChooseDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, igcChooseDialog]; })()
 waitfor !igcChooseDialog.visible && contestantsListModel.get(0).filename === "crew-1.igc"
