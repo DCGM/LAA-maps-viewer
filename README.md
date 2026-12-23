@@ -125,8 +125,9 @@ An error or **Close** stops the upload before the server reads the results: uplo
 - If all times are one hour off, check the **Date** in the settings.
 - If a crew has no gates, check its **Category** and its logger file.
 - **Stored results** warning: the stored photos, markers and landing points of these crews match no crew in the
-  list (by pilot ID, or by name for a crew added in the viewer), usually because the crew list changed. Fix the
-  crew list, or enter the values again; the old values stay in `results.csv~` until the next save.
+  list (by pilot ID, or by name for a crew added in the viewer; a pilot in two crews by the category too), usually
+  because the crew list changed. Fix the crew list, or enter the values again; the old values stay in
+  `results.csv~` until the next save.
 
 ## Video tutorials (older version)
 

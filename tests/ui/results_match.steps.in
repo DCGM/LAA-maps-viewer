@@ -1,0 +1,12 @@
+
+# A pilot in two crews (morning and afternoon): each crew gets its own stored results back.
+js var c = contestantsListModel.get(0); var copy = {}; for (var k in c) copy[k] = c[k]; copy.name = "Crew 1 afternoon"; copy.category = "B-RAL2"; copy.filename = "missing.igc"; contestantsListModel.append(copy)
+js contestantsListModel.setProperty(0, "photosOk", 3)
+js contestantsListModel.setProperty(1, "photosOk", 5)
+js writeAllNow()
+js contestantsListModel.setProperty(0, "prevResultsPhotosOk", 0)
+js contestantsListModel.setProperty(1, "prevResultsPhotosOk", 0)
+js loadPrevResults()
+expect contestantsListModel.get(0).prevResultsPhotosOk === 3
+expect contestantsListModel.get(1).prevResultsPhotosOk === 5
+expect !errorMessage.visible
