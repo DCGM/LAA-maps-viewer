@@ -35,16 +35,11 @@ ApplicationWindow {
 
         competitionsTable.selection.clear();
 
-        var competitionId = 0;
-
         // select first
         if (competitions.count !== 0) {
 
             competitionsTable.selection.select(0);
             competitionsTable.currentRow = 0;
-
-            // get competition id
-            competitionId  = competitions.get(competitionsTable.currentRow).id;
         }
 
 
@@ -59,14 +54,9 @@ ApplicationWindow {
                 competitionsTable.selection.select(i);
                 competitionsTable.currentRow = i;
 
-                // get competition id
-                competitionId  = competitions.get(competitionsTable.currentRow).id;
-
                 break;
             }
         }
-
-        competitionListWindow.selectedCompetitionId = competitionId;
     }
 
     ListModel {
@@ -144,12 +134,6 @@ ApplicationWindow {
 
         property bool loading: false
 
-        onCurrentRowChanged: {
-            if (currentRow >= 0 && currentRow < competitions.count) {
-                selectedCompetitionId = competitions.get(currentRow).id;
-            }
-        }
-
         Rectangle {
 
             color: "#ffffff";
@@ -219,9 +203,6 @@ ApplicationWindow {
                     if (styleData.row !== undefined) {
                         competitionsTable.selection.select(styleData.row);
                         competitionsTable.currentRow = styleData.row;
-
-                        // get competition id
-                        selectedCompetitionId  = competitions.get(competitionsTable.currentRow).id;
                     }
                 }
 
@@ -306,6 +287,7 @@ ApplicationWindow {
                 if (competitionsTable.currentRow !== -1) {
 
                     selectedCompetition = competitions.get(competitionsTable.currentRow).name;
+                    selectedCompetitionId = competitions.get(competitionsTable.currentRow).id;
 
                     // select destination competition - upload results
                     if (exportResultsMode) {

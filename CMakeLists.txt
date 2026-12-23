@@ -162,6 +162,10 @@ if(Python3_Interpreter_FOUND)
     set_property(TEST ui_api_download APPEND PROPERTY FIXTURES_REQUIRED apiserver)
 endif()
 add_ui_test(screenshots)
+if(Python3_Interpreter_FOUND)
+    add_ui_test(competition_browse NO_SETUP)
+    set_property(TEST ui_competition_browse APPEND PROPERTY FIXTURES_REQUIRED apiserver)
+endif()
 
 
 option(DEPLOY_QT_LIBRARIES "Deploy Qt libraries to executable path" OFF)

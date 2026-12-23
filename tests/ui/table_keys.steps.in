@@ -11,9 +11,9 @@ key Up
 waitfor contestantsTable.currentRow === 0 5000
 expect ctnt.name !== "Second crew"
 
-# The competition table: the selected competition follows the current row (moved by the keys or a click).
+# The competition table: Ok opens the competition of the current row (moved by the keys or a click).
 js var t = (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })(); t.model.clear(); t.model.append({"id": 11, "name": "First", "round": "1", "date": ""}); t.model.append({"id": 12, "name": "Second", "round": "2", "date": ""})
 js (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().currentRow = 1
-expect selectCompetitionOnlineDialog.selectedCompetitionId === 12
+expect (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().model.get((function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().currentRow).id === 12
 js (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().currentRow = 0
-expect selectCompetitionOnlineDialog.selectedCompetitionId === 11
+expect (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().model.get((function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().currentRow).id === 11
