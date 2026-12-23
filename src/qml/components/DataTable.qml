@@ -96,7 +96,8 @@ FocusScope {
             var object = resources[i];
             if (object.isTableColumn === true) {
                 found.push(object);
-                object.visibleChanged.connect(updateColumns);
+                // several columns change together (e.g. the manual values): rebuild the rows once
+                object.visibleChanged.connect(function() { Qt.callLater(updateColumns); });
             }
         }
         allColumns = found;

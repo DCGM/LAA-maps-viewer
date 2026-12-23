@@ -1,0 +1,5 @@
+# Window > Manual values in the crew table shows 7 columns: the table rebuilds its rows once, not once per column.
+js if (mainViewMenuManualColumns.checked) throw new Error("manual columns already on")
+js var before = contestantsTable.columns.length; var n = 0; var count = function() { n++; }; contestantsTable.columnsChanged.connect(count); mainViewMenuManualColumns.checked = true; contestantsTable.columnsChanged.disconnect(count); if (n > 1) throw new Error("columns rebuilt " + n + " times"); console.log("columns before " + before)
+waitfor contestantsTable.columns.length === contestantsTable.allColumns.length 5000
+expect contestantsTable.columns.map(function(c) { return c.role; }).indexOf("landingScore") !== -1
