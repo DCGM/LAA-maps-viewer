@@ -1,0 +1,5 @@
+# A quote in a crew name does not shift the columns of the continuous results.
+js file_reader.delete_file("file://@DATA_DIR@/_results.html")
+js contestantsListModel.setProperty(0, "name", "Crew \"One\""); generateContinuousResults()
+waitfor file_reader.file_exists("file://@DATA_DIR@/_results.html") 10000
+js var html = String(file_reader.read("file://@DATA_DIR@/_results.html")); var start = html.lastIndexOf("<tr", html.indexOf("One")); var row = html.substring(start, html.indexOf("</tr>", start)); var cells = row.split("</td>").map(c => c.replace(/<[^>]*>/g, " ").trim()).filter(c => c !== ""); console.log("crew row: " + cells.join(" | ")); if (cells[cells.length - 2] !== "2472" || cells[cells.length - 1] !== "1000") throw new Error("crew row: " + cells.join(" | "))
