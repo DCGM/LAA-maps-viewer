@@ -63,8 +63,13 @@ function replaceSingleQuotes(input) {
 
 
 
+// characters that a file name on Windows or in a file URL cannot have
+function fileName(text) {
+    return String(text).replace(/[\/\\:*?"<>|#%]/g, "_");
+}
+
 function getContestantResultFileName(name, category) {
-    return name + "_" + category;
+    return fileName(name + "_" + category);
 }
 
 function nameValidator(string) {
