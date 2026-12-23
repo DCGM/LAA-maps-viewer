@@ -2928,7 +2928,7 @@ ApplicationWindow {
                 csvString += "\"" + i + "\";"
 
                 for(var j = 0; j < item.length; j++) {
-                    csvString += "\"" + F.addSlashes(item[j]) + "\";"
+                    csvString += "\"" + F.csvEscape(item[j]) + "\";"
                 }
                 csvString += "\n";
 
@@ -4607,7 +4607,7 @@ ApplicationWindow {
             // contestant item
             ct = contestantsListModel.get(j);
 
-            str += "\"" + F.addSlashes(ct.name) + "\";"
+            str += "\"" + F.csvEscape(ct.name) + "\";"
 
             str += "\"" + ct.markersOk + "\";"
             str += "\"" + ct.markersNok + "\";"
@@ -4646,8 +4646,8 @@ ApplicationWindow {
             str += "\"" + classify + "\";"   //index 20
 
 
-            //str += "\"" + F.addSlashes(ct.otherPointsNote) + "/&/" + F.addSlashes(ct.otherPenaltyNote) + "\";" //note delimeter
-            str += "\"" + F.addSlashes(ct.pointNote) + "\";"
+            //str += "\"" + F.csvEscape(ct.otherPointsNote) + "/&/" + F.csvEscape(ct.otherPenaltyNote) + "\";" //note delimeter
+            str += "\"" + F.csvEscape(ct.pointNote) + "\";"
 
             str += "\"" + ct.tgScoreSum + "\";"
             str += "\"" + ct.tpScoreSum + "\";"
@@ -4658,7 +4658,7 @@ ApplicationWindow {
             str += "\"" + ct.spaceSecScoreSum + "\";"
             str += "\"" + (isNaN(parseInt(ct.pilot_id)) ? "-1" : ct.pilot_id) + "\";"
             str += "\"" + (isNaN(parseInt(ct.copilot_id)) ? "-1" : ct.copilot_id) + "\";"
-            str += "\"" + F.addSlashes(ct.trackHash) + "\";"
+            str += "\"" + F.csvEscape(ct.trackHash) + "\";"
             str += "\"" + ct.speed + "\";"
             str += "\"" + ct.startTime + "\";"
             str += "\"" + ct.category + "\";"
@@ -4666,7 +4666,7 @@ ApplicationWindow {
             str += "\"" + F.replaceDoubleQuotes(ct.speedSectionsScoreDetails) + "\";"
             str += "\"" + F.replaceDoubleQuotes(ct.spaceSectionsScoreDetails) + "\";"
             str += "\"" + F.replaceDoubleQuotes(ct.altitudeSectionsScoreDetails) + "\";"
-            str += "\"" + F.addSlashes(ct.filename) + "\";"
+            str += "\"" + F.csvEscape(ct.filename) + "\";"
             str += "\"" + F.replaceDoubleQuotes(ct.score) + "\";"
             str += "\"" + F.replaceDoubleQuotes(ct.score_json) + "\";" // 40
             str += "\"" + ct.markersScore + "\";"
@@ -4855,19 +4855,19 @@ ApplicationWindow {
         for (var i = 0; i < contestantsListModel.count; i++) {
             var item = contestantsListModel.get(i);
 
-            var line = "\"" + F.addSlashes(item.name)
-                    +"\";\""+ F.addSlashes(item.category)
-                    +"\";\""+ F.addSlashes(item.name + "_" + item.category)//F.addSlashes(item.fullName)
-                    +"\";\""+ F.addSlashes(item.startTime)
-                    +"\";\""+ F.addSlashes(item.filename)
-                    +"\";\""+ F.addSlashes(item.speed)
-                    +"\";\""+ F.addSlashes(item.aircraft_type)
-                    +"\";\""+ F.addSlashes(item.aircraft_registration)
-                    +"\";\""+ F.addSlashes(isNaN(parseInt(item.crew_id)) ? "-1" : item.crew_id)
-                    +"\";\""+ F.addSlashes(isNaN(parseInt(item.pilot_id)) ? "-1" : item.pilot_id)
-                    +"\";\""+ F.addSlashes(isNaN(parseInt(item.copilot_id)) ? "-1" : item.copilot_id)
-                    +"\";\""+ F.addSlashes(item.pilotAvatarBase64)
-                    +"\";\""+ F.addSlashes(item.copilotAvatarBase64) + "\""
+            var line = "\"" + F.csvEscape(item.name)
+                    +"\";\""+ F.csvEscape(item.category)
+                    +"\";\""+ F.csvEscape(item.name + "_" + item.category)//F.csvEscape(item.fullName)
+                    +"\";\""+ F.csvEscape(item.startTime)
+                    +"\";\""+ F.csvEscape(item.filename)
+                    +"\";\""+ F.csvEscape(item.speed)
+                    +"\";\""+ F.csvEscape(item.aircraft_type)
+                    +"\";\""+ F.csvEscape(item.aircraft_registration)
+                    +"\";\""+ F.csvEscape(isNaN(parseInt(item.crew_id)) ? "-1" : item.crew_id)
+                    +"\";\""+ F.csvEscape(isNaN(parseInt(item.pilot_id)) ? "-1" : item.pilot_id)
+                    +"\";\""+ F.csvEscape(isNaN(parseInt(item.copilot_id)) ? "-1" : item.copilot_id)
+                    +"\";\""+ F.csvEscape(item.pilotAvatarBase64)
+                    +"\";\""+ F.csvEscape(item.copilotAvatarBase64) + "\""
 
             str += line + "\n";
         }
@@ -4911,7 +4911,7 @@ ApplicationWindow {
         var polys = tracks.poly;
         for (var i = 0; i < trks.length; i++) {
             var trk = trks[i]
-            var category_name = F.addSlashes(trk.name)
+            var category_name = F.csvEscape(trk.name)
             str += "\"" + category_name + "\";";
             str += "\"" + trk.alt_penalty + "\";";
             str += "\"" + trk.gyre_penalty + "\";";
@@ -4952,7 +4952,7 @@ ApplicationWindow {
                 str += "\"" + ((c.alt_min < 0) ? trk.default_alt_min : c.alt_min) + "\";";
                 str += "\"" + ((c.speed_max < 0) ? trk.default_speed_max : c.speed_max) + "\";";
                 str += "\"" + ((c.speed_min < 0) ? trk.default_speed_min : c.speed_min) + "\";";
-                str += "\"" + F.addSlashes(pt.name) + "\";";
+                str += "\"" + F.csvEscape(pt.name) + "\";";
             }
 
 
@@ -5031,7 +5031,7 @@ ApplicationWindow {
                 var pt_start = getPtByPid(section.start, points)
                 var pt_end = getPtByPid(section.end, points)
 
-                str += "\"" + section.type + "\";\"" + section.start + "\";\"" + F.addSlashes(pt_start.name) + "\";\"" + section.end + "\";\"" + F.addSlashes(pt_end.name) + "\";"
+                str += "\"" + section.type + "\";\"" + section.start + "\";\"" + F.csvEscape(pt_start.name) + "\";\"" + section.end + "\";\"" + F.csvEscape(pt_end.name) + "\";"
             }
 
 

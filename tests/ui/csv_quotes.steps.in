@@ -1,0 +1,10 @@
+
+# A quote in a note or a name survives a save and a load of results.csv.
+js contestantsListModel.setProperty(0, "pointNote", "landing 5\" short, wheel \"left\"")
+js contestantsListModel.setProperty(0, "photosOk", 7)
+js writeAllNow()
+js contestantsListModel.setProperty(0, "prevResultsPointNote", "")
+js contestantsListModel.setProperty(0, "prevResultsPhotosOk", 0)
+js loadPrevResults()
+expect contestantsListModel.get(0).prevResultsPointNote === "landing 5\" short, wheel \"left\""
+expect contestantsListModel.get(0).prevResultsPhotosOk === 7
