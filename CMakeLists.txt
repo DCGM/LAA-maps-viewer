@@ -103,7 +103,7 @@ set_tests_properties(ui_evaluate_clean PROPERTIES FIXTURES_SETUP ui_evaluate_dat
 set_tests_properties(ui_evaluate_copy PROPERTIES FIXTURES_SETUP ui_evaluate_data DEPENDS ui_evaluate_clean)
 set_tests_properties(ui_evaluate PROPERTIES
     FIXTURES_REQUIRED ui_evaluate_data
-    ENVIRONMENT "QT_LOGGING_RULES=*.debug=true\;viewer.paint.debug=false;QT_QPA_PLATFORM=offscreen;QSG_RENDER_LOOP=basic;LC_ALL=C.UTF-8;HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate;XDG_DATA_HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate/.local/share;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate/.config;VIEWER_SCREENSHOT_STEPS=${CMAKE_CURRENT_BINARY_DIR}/evaluate.steps"
+    ENVIRONMENT "QT_LOGGING_RULES=*.debug=true\;viewer.paint.debug=false;QT_QPA_PLATFORM=offscreen;QSG_RENDER_LOOP=basic;LC_ALL=C.UTF-8;HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate;XDG_DATA_HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate/.local/share;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/home-evaluate/.config;VIEWER_SCREENSHOT_STEPS=${CMAKE_CURRENT_BINARY_DIR}/evaluate.steps;VIEWER_SCREENSHOT_DIR=${CMAKE_CURRENT_BINARY_DIR}/screenshots"
     FAIL_REGULAR_EXPRESSION "is not installed;is not a type;unavailable;ReferenceError;TypeError;SyntaxError;Screenshot steps:;canvas-onPaint;canvas-print-onPaint;Update requested")
 
 
