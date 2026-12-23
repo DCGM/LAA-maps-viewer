@@ -1,0 +1,11 @@
+# The IGC file chooser of a crew without a file has no file selected, not the file of the crew opened before.
+js var c = JSON.parse(JSON.stringify(contestantsListModel.get(0))); c.name = "Second crew"; c.filename = ""; contestantsListModel.append(c)
+js igcChooseDialog.crow = 0; igcChooseDialog.show()
+wait 500
+js igcChooseDialog.close(); igcChooseDialog.crow = 1; igcChooseDialog.show()
+wait 500
+# click the default (Ok) button of the chooser
+mouse click (function() { var w = igcChooseDialog; function find(o) { if (!o || (o !== w && o.visibility !== undefined)) return null; if (o.highlighted === true && o.text !== undefined) return o; var kids = []; var d = o.data || []; for (var j = 0; j < d.length; j++) kids.push(d[j]); if (o.contentItem) kids.push(o.contentItem); for (var i = 0; i < kids.length; i++) { var r = find(kids[i]); if (r) return r; } return null; }; var b = find(w.contentItem); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y, w]; })()
+waitfor !igcChooseDialog.visible 5000
+expect contestantsListModel.get(0).filename === "crew-1.igc"
+expect contestantsListModel.get(1).filename === ""

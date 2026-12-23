@@ -104,6 +104,8 @@ ApplicationWindow {
     function doLateSelect() {
 
         if (lateSelect === -1) {
+            selectionTableView.selection.clear();
+            selectionTableView.currentRow = -1;
             selectionTableView.positionViewAtRow(0, ListView.Contain)
             return;
         }
