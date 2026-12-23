@@ -359,7 +359,7 @@ ApplicationWindow {
 
         http.open(method, baseUrl + "?id=" + id + "&errors=text" + "&api_key=" + api_key, true);
 
-        console.log("getContestants: " + baseUrl + "?id=" + id + "&errors=text" + "&api_key=" + api_key)
+        console.log("getContestants: " + baseUrl + "?id=" + id + "&errors=text")
 
         // set timeout
         var timer = Qt.createQmlObject("import QtQuick 2.9; Timer {interval: 5000; repeat: false; running: true;}", competitionListWindow, "MyTimer");
@@ -504,7 +504,7 @@ ApplicationWindow {
 
         http.open(method, url + "?api_key=" + api_key, true);
 
-        console.log("getCompetitionsData: " + url + "?api_key=" + api_key)
+        console.log("getCompetitionsData: " + url)
 
         // set timeout
         var timer = Qt.createQmlObject("import QtQuick 2.9; Timer {interval: 5000; repeat: false; running: true;}", competitionListWindow, "MyTimer");

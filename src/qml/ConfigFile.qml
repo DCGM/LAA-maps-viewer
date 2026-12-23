@@ -9,7 +9,11 @@ Item {
     property int dbEstimatedSize: 100
 
     function set(key, value) {
-        console.log("config.set: " + key + " = " + value)
+        if (key === "api_key") { // a secret: not in the log
+            console.log("config.set: " + key)
+        } else {
+            console.log("config.set: " + key + " = " + value)
+        }
 
         var db = LocalStorage.openDatabaseSync(dbName, dbVersion, dbDisplayName, dbEstimatedSize);
         try {
@@ -65,7 +69,11 @@ Item {
         if (typeof result === "string") {
             result = result.trim();
         }
-        console.log("config.get: " + key + " : " + result)
+        if (key === "api_key") { // a secret: not in the log
+            console.log("config.get: " + key)
+        } else {
+            console.log("config.get: " + key + " : " + result)
+        }
         return result;
     }
 
