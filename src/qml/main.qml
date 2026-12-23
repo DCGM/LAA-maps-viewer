@@ -1777,6 +1777,8 @@ ApplicationWindow {
                     anchors.margins: 10;
                     anchors.fill: parent;
                     gpsModel: igc;
+                    trackModel: tracks;
+                    categoryIndex: (map.filterCupData === 2) ? map.filterCupCategory : -1
                     currentPositionIndex: map.currentPositionIndex;
                     onXClicked: (pos) => {
                         map.currentPositionIndex = pos;
