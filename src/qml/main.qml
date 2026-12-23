@@ -681,12 +681,19 @@ ApplicationWindow {
 
             if (item.selected) {
 
+                var oldName = item.name;
+                var oldCategory = item.category;
                 if(item.nameSelector) item.name = item.newName;
                 if(item.speedSelector) item.speed = item.newSpeed;
                 if(item.categorySelector) item.category = item.newCategory;
                 if(item.startTimeSelector) item.startTime = item.newStartTime;
                 if(item.planeTypeSelector) item.aircraft_type = item.newAircraft_type;
                 if(item.planeRegSelector) item.aircraft_registration = item.newAircraft_registration;
+
+                // the result files (HTML, PNG) are named after the name and category
+                if (item.name !== oldName || item.category !== oldCategory) {
+                    item.fullName = F.getContestantResultFileName(item.name, item.category);
+                }
 
                 contestantsListModel.append(item);
                 console.log("updatedContestants contestantsListModel.append")
@@ -2529,6 +2536,14 @@ ApplicationWindow {
                     currentCrew.newAircraft_registration = item[7];
                     currentCrew.pilot_id = item[9];
                     currentCrew.copilot_id = item[10];
+
+                    // the dialog starts with the new values, not with the choice of the last refresh
+                    currentCrew.nameSelector = 1;
+                    currentCrew.speedSelector = 1;
+                    currentCrew.categorySelector = 1;
+                    currentCrew.startTimeSelector = 1;
+                    currentCrew.planeTypeSelector = 1;
+                    currentCrew.planeRegSelector = 1;
 
                     // add modified crew into updated list model
                     if (currentCrew.name !== currentCrew.newName ||

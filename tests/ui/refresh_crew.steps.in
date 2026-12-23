@@ -1,0 +1,16 @@
+# Refresh of the crews from the server: the name switch of a renamed crew keeps the old name.
+js var csv = String(file_reader.read("file://@DATA_DIR@/posadky.csv")).replace("\"Crew 1\";\"C-RAL1\";\"Crew 1_C-RAL1\"", "\"Crew One\";\"C-RAL1\";\"Crew One_C-RAL1\""); reloadContestants(csv); refreshContestantsDialog.show()
+waitfor updatedContestants.count === 1 && refreshContestantsDialog.visible
+wait 500
+mouse click (function() { var w = refreshContestantsDialog; function find(o) { if (o.objectName === "nameSwitch") return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var s = find(w.contentItem); if (!s.enabled || !s.checked) throw new Error("name switch: " + s.enabled + " " + s.checked); var p = s.mapToItem(null, s.width / 2, s.height / 2); return [p.x, p.y, w]; })()
+expect updatedContestants.get(0).nameSelector === 0
+js refreshContestantsDialog.ok(); refreshContestantsDialog.close()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.count === 1 && contestantsListModel.get(0).name === "Crew 1"
+
+# Without the switch, the crew takes the new name and its result files (fullName) follow it.
+js var csv = String(file_reader.read("file://@DATA_DIR@/posadky.csv")).replace("\"Crew 1\";\"C-RAL1\";\"Crew 1_C-RAL1\"", "\"Crew One\";\"C-RAL1\";\"Crew One_C-RAL1\""); reloadContestants(csv); refreshContestantsDialog.show()
+waitfor updatedContestants.count === 1 && refreshContestantsDialog.visible
+js refreshContestantsDialog.ok(); refreshContestantsDialog.close()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.get(0).name === "Crew One" && contestantsListModel.get(0).fullName === "Crew One_C-RAL1"
