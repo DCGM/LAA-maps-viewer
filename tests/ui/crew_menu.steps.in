@@ -46,6 +46,8 @@ waitfor contestantsListModel.count === 1 && contestantsListModel.get(0).name ===
 waitfor String(file_reader.read("file://@DATA_DIR@/posadky.csv")).indexOf("Crew 1") === 1 && String(file_reader.read("file://@DATA_DIR@/posadky.csv")).indexOf("New crew") === -1 15000
 
 # The file name button of the crew opens the IGC chooser: None takes the file away, OK on a file gives it back.
+# the busy overlay of the scoring would take the click
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
 mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "crew-1.igc" && typeof o.clicked === "function" && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(contestantsTable); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y]; })()
 waitfor igcChooseDialog.visible
 shotwindow crew-menu-igc-chooser igcChooseDialog
