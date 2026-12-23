@@ -1,0 +1,16 @@
+# Confirm without Enter in the take-off time field: the take-off penalty is from the new take-off time.
+# A crew with an IGC file is scored again by the main window; a crew without one keeps the penalty of the dialog.
+js contestantsListModel.setProperty(0, "filename", "")
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+js var c = resultsDetailComponent.curentContestant; console.log("take-off before: " + c.startTime + " " + c.startTimeMeasured + " " + c.startTimeDifference + " " + c.startTimeScore + " offset " + utc_offset_sec)
+expect resultsDetailComponent.curentContestant.startTimeScore === 0
+js __steps.item("tabView").currentIndex = 1
+wait 500
+# 10 minutes after the start time, the time window is 60 s
+js var p = resultsDetailComponent.curentContestant.startTime.split(":"); var s = p[0] * 3600 + p[1] * 60 + p[2] * 1 + 600 + utc_offset_sec; function two(n) { return (n < 10 ? "0" : "") + n; }; __steps.item("tabView").scrollView.startTimeText = two(Math.floor(s / 3600)) + ":" + two(Math.floor(s / 60) % 60) + ":" + two(s % 60)
+js resultsDetailComponent.updateResultsData(); resultsDetailComponent.ok(); resultsDetailComponent.visible = false
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js var c = contestantsListModel.get(0); console.log("take-off after: " + c.startTimeMeasured + " " + c.startTimeDifference + " " + c.startTimeScore)
+expect contestantsListModel.get(0).startTimeDifference === "00:10:00"
+expect contestantsListModel.get(0).startTimeScore < 0
