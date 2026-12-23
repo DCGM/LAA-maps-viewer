@@ -72,6 +72,24 @@ function getContestantResultFileName(name, category) {
     return fileName(name + "_" + category);
 }
 
+// The selected positions of a crew are a JSON array. Older versions stored the objects joined by "; ".
+function parseSelectedPositions(text) {
+    if (text === undefined || text === "" || text === "undefined") {
+        return [];
+    }
+    try {
+        var positions = JSON.parse(text);
+        return Array.isArray(positions) ? positions : [positions];
+    } catch (e) {
+    }
+    try {
+        return text.split("; ").map(function(item) { return JSON.parse(item); });
+    } catch (e2) {
+        console.warn("selected positions: " + e2 + " " + text.substring(0, 20));
+        return [];
+    }
+}
+
 function nameValidator(string) {
 
     var nameRegexp = /^.+ .+$/; // two words with space

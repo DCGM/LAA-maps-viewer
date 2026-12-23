@@ -1664,14 +1664,7 @@ ApplicationWindow {
 
                     var con = contestantsListModel.get(current);
 
-                    var positions = [];
-                    if ((con.selectedPositions !== undefined) && (con.selectedPositions !== "undefined") && (con.selectedPositions !== "")) {
-                        try {
-                            positions = JSON.parse(con.selectedPositions);
-                        } catch(err) {
-                            console.error(err)
-                        }
-                    }
+                    var positions = F.parseSelectedPositions(con.selectedPositions);
 
                     var item = {}
                     var pos_index = -1;
@@ -4786,16 +4779,7 @@ ApplicationWindow {
                 }
             }
 
-            if (item.selectedPositions === "") {
-                js_item.selectedPositions = [];
-            } else {
-                try {
-                    js_item.selectedPositions = JSON.parse(item.selectedPositions);
-                } catch (e5) {
-                    js_item.selectedPositions = [];
-                    console.warn(e5 + " selectedPositions["+i+"]:" + item.selectedPositions.substring(0, 20))
-                }
-            }
+            js_item.selectedPositions = F.parseSelectedPositions(item.selectedPositions);
 
             datamodel.push(js_item);
         }

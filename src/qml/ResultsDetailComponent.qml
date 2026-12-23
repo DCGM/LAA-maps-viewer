@@ -63,6 +63,7 @@ Rectangle {
             console.log("recomputing distances " + count);
             selectedPointsChaged();
             if (count <= 1) {
+                curentContestant.selectedPositions = selectedPositionsToString();
                 return;
             }
 
@@ -78,13 +79,21 @@ Rectangle {
                 setProperty(i, "timetoprev_str", F.addTimeStrFormat(Math.abs(F.timeToUnix(item.time) - F.timeToUnix(previtem.time))));
                 previtem = item;
             }
-            curentContestant.selectedPositions = listModelToString(currentSelectedPositionsList);
+            curentContestant.selectedPositions = selectedPositionsToString();
 
         }
     }
 
     Component.onCompleted: {
         curentContestant = createBlankUserObject();
+    }
+
+    function selectedPositionsToString() {
+        var arr = [];
+        for (var i = 0; i < currentSelectedPositionsList.count; i++) {
+            arr.push(JSON.stringify(currentSelectedPositionsList.get(i)));
+        }
+        return "[" + arr.join(",") + "]";
     }
 
     function listModelToString(model) {
@@ -178,13 +187,10 @@ Rectangle {
 
             }
 
+            arr = F.parseSelectedPositions(curentContestant.selectedPositions);
             currentSelectedPositionsList.clear();
-            if (curentContestant.selectedPositions !== "") {
-                arr = curentContestant.selectedPositions.split("; ")
-                for (i = 0; i < arr.length; i++) {
-                    currentSelectedPositionsList.append(JSON.parse(arr[i]))
-                }
-
+            for (i = 0; i < arr.length; i++) {
+                currentSelectedPositionsList.append(arr[i])
             }
 
 
