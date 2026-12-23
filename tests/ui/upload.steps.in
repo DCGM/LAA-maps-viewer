@@ -1,0 +1,11 @@
+
+
+# Upload of the results to the test server (tests/apiserver/apiserver.py): all files, then the "finish" call.
+js config.set("api_key", "referee-key")
+js pathConfiguration.base_url = "http://127.0.0.1:" + String(file_reader.read("file://@API_WORK_DIR@/port")).trim()
+js resultsUploaderComponent.uploadResults(101)
+waitfor uploaderDialog.visible && uploaderDialog.filesCount > 0 && uploaderDialog.filesListModelAlias.count === uploaderDialog.filesCount && !uploaderDialog.finishRunning 20000
+expect file_reader.file_exists("file://@API_WORK_DIR@/101/crew-1.igc")
+expect file_reader.file_exists("file://@API_WORK_DIR@/101/results.csv")
+expect String(file_reader.read("file://@API_WORK_DIR@/requests.jsonl")).indexOf("\"path\": \"/competitionFilesFinish.php\", \"params\": {\"id\": \"101\"") !== -1
+js uploaderDialog.close()

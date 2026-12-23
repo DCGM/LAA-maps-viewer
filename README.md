@@ -114,6 +114,7 @@ To open the results, click **Results > Show results** (`Ctrl+P`).
 
 To send them to the website, click **Results > Upload results** (`Ctrl+X`). The upload first deletes the files of the round
 on the server. It also sends the track file and the logger files, so upload after the last crew lands.
+An error or **Close** stops the upload before the server reads the results: upload again.
 
 ## Problems
 

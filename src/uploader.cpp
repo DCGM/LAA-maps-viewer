@@ -7,6 +7,8 @@
 
 Uploader::Uploader(QObject* parent)
     : QObject(parent)
+    , m_lastErrorCode(QNetworkReply::NoError)
+    , lastReply(nullptr)
 {
     manager = new QNetworkAccessManager(this);
     connect(manager, SIGNAL(finished(QNetworkReply*)), this, SLOT(finished(QNetworkReply*)));
@@ -43,10 +45,12 @@ void Uploader::sendFile(QUrl api_url, QString fileName, int compId, QString api_
     QNetworkRequest request(url);
 
     QNetworkReply* reply = manager->post(request, multiPart);
+    multiPart->setParent(reply); // delete the multiPart and the file with the reply
     lastReply = reply;
-    reply->ignoreSslErrors();
+    m_lastError = "";
+    m_lastErrorCode = QNetworkReply::NoError;
 
-    connect(reply, SIGNAL(error(QNetworkReply::NetworkError)), this, SLOT(slotError(QNetworkReply::NetworkError)));
+    connect(reply, &QNetworkReply::errorOccurred, this, &Uploader::slotError);
 }
 
 void Uploader::abortLastReply()
@@ -66,6 +70,7 @@ void Uploader::finished(QNetworkReply* reply)
     }
 
     m_response = reply->readAll();
+    reply->deleteLater();
     emit uploadFinished();
 }
 

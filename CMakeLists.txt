@@ -77,7 +77,7 @@ target_link_libraries(viewer
   PRIVATE Qt6::Core Qt6::Gui Qt6::Quick Qt6::Widgets Qt6::Xml)
 
 enable_testing()
-find_package(Qt6 COMPONENTS Test REQUIRED)
+find_package(Qt6 COMPONENTS Test Network REQUIRED)
 add_executable(tst_igc
   tests/tst_igc.cpp
   src/igc.cpp
@@ -93,6 +93,14 @@ add_executable(tst_filereader
 target_include_directories(tst_filereader PRIVATE src)
 target_link_libraries(tst_filereader PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME tst_filereader COMMAND tst_filereader)
+
+add_executable(tst_uploader
+  tests/tst_uploader.cpp
+  src/uploader.cpp
+)
+target_include_directories(tst_uploader PRIVATE src)
+target_link_libraries(tst_uploader PRIVATE Qt6::Core Qt6::Network Qt6::Test)
+add_test(NAME tst_uploader COMMAND tst_uploader)
 
 # UI tests: the steps tests/ui/setup.steps.in (load a copy of the 2026 scoring data, Evaluate all), then the steps
 # tests/ui/NAME.steps.in, with its own copy of the data and its own home folder. NO_SETUP: only the steps of the test.
@@ -130,6 +138,7 @@ endfunction()
 # A test server of the results API (tests/apiserver/), started for the tests that need it.
 find_package(Python3 COMPONENTS Interpreter)
 set(API_WORK_DIR ${CMAKE_CURRENT_BINARY_DIR}/apiserver)
+set(API_FAIL_WORK_DIR ${CMAKE_CURRENT_BINARY_DIR}/apiserver-fail)
 if(Python3_Interpreter_FOUND)
     add_test(NAME tst_apiserver COMMAND Python3::Interpreter -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/apiserver/tst_apiserver.py
              ${CMAKE_CURRENT_BINARY_DIR}/apiserver-selftest)
@@ -139,6 +148,14 @@ if(Python3_Interpreter_FOUND)
              --stop --work ${API_WORK_DIR})
     set_tests_properties(apiserver_start PROPERTIES FIXTURES_SETUP apiserver)
     set_tests_properties(apiserver_stop PROPERTIES FIXTURES_CLEANUP apiserver)
+    # a second server whose upload of a file fails
+    add_test(NAME apiserver_fail_start COMMAND Python3::Interpreter -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/apiserver/apiserver.py
+             --background --timeout 600 --work ${API_FAIL_WORK_DIR} --port-file ${API_FAIL_WORK_DIR}/port
+             --fail /competitionFilesAjax.php=7)
+    add_test(NAME apiserver_fail_stop COMMAND Python3::Interpreter -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/apiserver/apiserver.py
+             --stop --work ${API_FAIL_WORK_DIR})
+    set_tests_properties(apiserver_fail_start PROPERTIES FIXTURES_SETUP apiserver_fail)
+    set_tests_properties(apiserver_fail_stop PROPERTIES FIXTURES_CLEANUP apiserver_fail)
 endif()
 
 add_ui_test(evaluate_again)
@@ -168,6 +185,11 @@ add_ui_test(refresh_crews)
 if(Python3_Interpreter_FOUND)
     add_ui_test(api_download NO_SETUP)
     set_property(TEST ui_api_download APPEND PROPERTY FIXTURES_REQUIRED apiserver)
+    add_ui_test(upload)
+    set_property(TEST ui_upload APPEND PROPERTY FIXTURES_REQUIRED apiserver)
+    add_ui_test(upload_error)
+    set_property(TEST ui_upload_error APPEND PROPERTY FIXTURES_REQUIRED apiserver_fail)
+    set_property(TEST ui_upload_error APPEND PROPERTY FAIL_REGULAR_EXPRESSION "callUploadFinish")
 endif()
 add_ui_test(screenshots)
 
