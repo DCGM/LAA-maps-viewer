@@ -1,0 +1,4 @@
+# A save requested while a computation runs is not dropped: the timer saves when the computation has finished.
+js writeAllTimer.shoot = true; computingTimer.running = true; writeAllTimer.triggered(); computingTimer.running = false
+expect writeAllTimer.shoot
+waitfor !writeAllTimer.shoot 15000
