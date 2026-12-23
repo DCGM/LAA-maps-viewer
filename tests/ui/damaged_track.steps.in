@@ -1,0 +1,8 @@
+# A damaged track file: settings OK shows a message and still loads the crews.
+js var text = String(file_reader.read("file://@DATA_DIR@/track.json")); file_reader.write("file://@DATA_DIR@/damaged-track.json", text.substring(0, text.length / 2))
+js errorMessage.text = ""; pathConfiguration.trackFile_user_defined = "file://@DATA_DIR@/damaged-track.json"
+expect pathConfiguration.trackFile === "file://@DATA_DIR@/damaged-track.json"
+js contestantsListModel.clear(); workingTimer.action = "pathOnOk"; workingTimer.running = true
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect errorMessage.text.indexOf("damaged") !== -1
+expect contestantsListModel.count === 1

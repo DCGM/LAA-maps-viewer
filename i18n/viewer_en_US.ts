@@ -190,6 +190,10 @@
         <oldsource>File %1 not found.</oldsource>
         <translation>File %1 not found!</translation>
     </message>
+    <message id="trackFile-damaged-dialog-text">
+        <source>File %1 is damaged: it is not a track file.</source>
+        <translation>File %1 is damaged: it is not a track file.</translation>
+    </message>
     <message id="unmatched-results-dialog-title">
         <source>Stored results</source>
         <translation>Stored results</translation>

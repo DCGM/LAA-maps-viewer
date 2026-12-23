@@ -5487,8 +5487,16 @@ ApplicationWindow {
                 contestantsListModel.clear(); // avoid damaging of model by clearing list of classes
 
                 // clear contestant in categories counters
+                var trackFileTracks = undefined;
                 if (file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.trackFile ))) {
-                    tracks = JSON.parse(file_reader.read(Qt.resolvedUrl(pathConfiguration.trackFile )))
+                    try {
+                        trackFileTracks = JSON.parse(file_reader.read(Qt.resolvedUrl(pathConfiguration.trackFile )));
+                    } catch (err) {
+                        console.warn("track file: " + err.message);
+                    }
+                }
+                if (trackFileTracks !== undefined && Array.isArray(trackFileTracks.tracks)) {
+                    tracks = trackFileTracks;
 
                     competitionClassModel.clear();
                     competitionClassModel.append({text:"-"})
@@ -5520,8 +5528,13 @@ ApplicationWindow {
 
                     //% "Track file"
                     errorMessage.title = qsTrId("trackFile-not-found-dialog-title");
-                    //% "File %1 not found!"
-                    errorMessage.text = qsTrId("trackFile-not-found-dialog-text").arg(pathConfiguration.trackFile);
+                    if (file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.trackFile))) {
+                        //% "File %1 is damaged: it is not a track file."
+                        errorMessage.text = qsTrId("trackFile-damaged-dialog-text").arg(pathConfiguration.trackFile);
+                    } else {
+                        //% "File %1 not found!"
+                        errorMessage.text = qsTrId("trackFile-not-found-dialog-text").arg(pathConfiguration.trackFile);
+                    }
                     errorMessage.open();
                 }
 
