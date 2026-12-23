@@ -159,6 +159,24 @@ Rectangle {
         }
     }
 
+    // moves the airplane to the fix of the GPS log nearest to the coordinate
+    function positionNearestTo(lat, lon) {
+        if ((gpsModel === undefined) || (gpsModel.count <= 2)) {
+            return;
+        }
+        var minDist = G.earth_radius;
+        var minIndex = 0;
+        for (var i = 0; i < gpsModel.count; i++) {
+            var item = gpsModel.get(i);
+            var dist = igc.getDistanceTo(lat, lon, item.lat, item.lon);
+            if (dist < minDist) {
+                minDist = dist;
+                minIndex = i;
+            }
+        }
+        currentPositionIndex = minIndex;
+    }
+
     function pointsInBounds() {
 
         if ((trackModel === undefined) || (trackModel.points === undefined)) {
@@ -1718,24 +1736,7 @@ Rectangle {
                     // pri kliknuti do mapy
 
                     var click_coord = getCoordFromScreenpoint(mouse.x,mouse.y)
-                    var minDist = G.earth_radius;
-                    var minIndex = 0;
-                    var item, i, nextItem;
-
-                    // najde souradnici nejblizsiho bodu v datech gps loggeru
-                    if ((gpsModel !== undefined) && (gpsModel.count > 2)) {
-                        for (i = 0; i < gpsModel.count; i++) {
-                            item = gpsModel.get(i);
-                            var dist = igc.getDistanceTo(click_coord[0], click_coord[1], item.lat, item.lon);
-                            if (dist < minDist) {
-                                minDist = dist;
-                                minIndex = i;
-                            }
-
-                        }
-
-                        currentPositionIndex = minIndex;
-                    }
+                    positionNearestTo(click_coord[0], click_coord[1]);
                 }
                 __isPanning = false;
                 __isDragingPoint = false;

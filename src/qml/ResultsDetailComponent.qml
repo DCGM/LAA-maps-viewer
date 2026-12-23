@@ -21,6 +21,7 @@ Rectangle {
     signal okAndView();
     signal cancel();
     signal clickedMeasuredTime(int time)
+    signal clickedNotCrossedGate(int tid)
     signal selectedPointsChaged();
 
     // recalculate percent points
@@ -1335,7 +1336,11 @@ Rectangle {
                     }
 
                     var item = currentWptScoreList.get(current);
-                    clickedMeasuredTime(item.tg_time_measured)
+                    if (item.tg_time_measured > 0) {
+                        clickedMeasuredTime(item.tg_time_measured)
+                    } else {
+                        clickedNotCrossedGate(item.tid)
+                    }
                 }
             }
         }

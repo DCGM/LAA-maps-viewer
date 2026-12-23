@@ -1522,6 +1522,26 @@ ApplicationWindow {
                 onClickedMeasuredTime: (time) => {
                     map.currentPositionTimeUnix = time;
                 }
+                // no crossing time: the airplane goes to the fix nearest to the gate's point
+                onClickedNotCrossedGate: (tid) => {
+                    var pid = -1;
+                    for (var t = 0; t < tracks.tracks.length; t++) {
+                        if (tracks.tracks[t].name !== curentContestant.category) {
+                            continue;
+                        }
+                        var conn = tracks.tracks[t].conn;
+                        for (var c = 0; c < conn.length; c++) {
+                            if (conn[c].tid === tid) {
+                                pid = conn[c].pid;
+                            }
+                        }
+                    }
+                    for (var p = 0; p < tracks.points.length; p++) {
+                        if (tracks.points[p].pid === pid) {
+                            map.positionNearestTo(parseFloat(tracks.points[p].lat), parseFloat(tracks.points[p].lon));
+                        }
+                    }
+                }
                 onSelectedPointsChaged: {
                     map.requestUpdate();
                 }
