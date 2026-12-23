@@ -126,7 +126,7 @@ Item {
         var http = new XMLHttpRequest();
 
         http.open("POST", url + "?id=" + compId + "&api_key=" + api_key, true);
-        console.log("http request: " + url + "?id=" + compId + "&api_key=" + api_key)
+        console.log("http request: " + url + "?id=" + compId)
 
         // set timeout
         var timer = Qt.createQmlObject("import QtQuick; Timer {interval: 5000; repeat: false; running: true;}", resultsUploader, "MyTimer");
@@ -230,7 +230,7 @@ Item {
 
         http.open("GET", url + "?id=" + compId + "&api_key=" + api_key, true);
 
-        console.log("callUploadFinish: " + url + "?id=" + compId + "&api_key=" + api_key)
+        console.log("callUploadFinish: " + url + "?id=" + compId)
 
         // set timeout
         var timer = Qt.createQmlObject("import QtQuick; Timer {interval: 60000; repeat: false; running: true;}", resultsUploader, "MyTimer");
