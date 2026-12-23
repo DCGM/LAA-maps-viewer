@@ -1721,7 +1721,14 @@ ApplicationWindow {
                     anchors.bottom: parent.bottom;
                     onZoomIn: map.zoomIn();
                     onZoomOut: map.zoomOut();
-                    onPanToMyPosition: map.pointsInBounds()
+                    onPanToMyPosition: {
+                        if (igc.count === 0) {
+                            map.pointsInBounds();
+                            return;
+                        }
+                        map.setZoomLevel(14);
+                        map.setCenterLatLon(map.currentPositionLat, map.currentPositionLon);
+                    }
                 }
 
             }

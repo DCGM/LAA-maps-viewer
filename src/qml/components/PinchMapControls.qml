@@ -24,6 +24,7 @@ ColumnLayout {
 
         Rectangle {
             id: centerButton
+            objectName: "centerButton"
 
             anchors.fill: parent
             radius: 3
