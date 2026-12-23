@@ -197,6 +197,7 @@ if(Python3_Interpreter_FOUND)
     set_property(TEST ui_upload_error APPEND PROPERTY FIXTURES_REQUIRED apiserver_fail)
     set_property(TEST ui_upload_error APPEND PROPERTY FAIL_REGULAR_EXPRESSION "callUploadFinish")
 endif()
+add_ui_test(gate_edit_rounding)
 add_ui_test(screenshots)
 
 

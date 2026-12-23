@@ -1200,7 +1200,7 @@ Rectangle {
                             case "tg_time_manual":
 
                                 var tg_time_difference = it.tg_time_manual === -1 ? Math.abs(it.tg_time_calculated - it.tg_time_measured) : Math.abs(it.tg_time_calculated - it.tg_time_manual);
-                                calc_val = Math.round(((it.type & (0x1 << 1)) ?  getTGScore(tg_time_difference, it.tg_category_max_score, it.tg_category_penalty, it.tg_category_time_tolerance)  : -1));
+                                calc_val = (it.type & (0x1 << 1)) ?  getTGScore(tg_time_difference, it.tg_category_max_score, it.tg_category_penalty, it.tg_category_time_tolerance)  : -1;
                                 currentWptScoreList.setProperty(row, "tg_score", calc_val);
                                 currentWptScoreList.setProperty(row, "tg_time_difference", tg_time_difference);
                                 break;
