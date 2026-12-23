@@ -1,0 +1,18 @@
+# Drawing or scrolling the crew table does not write the classify choice ("in the season", GitHub issue #5).
+js var c = contestantsListModel.get(0); for (var n = 1; n < 60; n++) { var copy = {}; for (var k in c) copy[k] = c[k]; copy.name = "Crew copy " + n; copy.filename = "missing.igc"; copy.classify = n % 2; contestantsListModel.append(copy) }
+js contestantsListModel.setProperty(0, "prevResultsClassify", 1); contestantsListModel.setProperty(0, "classify", 1)
+wait 200
+js contestantsListModel.setProperty(0, "classify", -1)
+wait 500
+js for (var r = 0; r < 60; r += 5) contestantsTable.positionViewAtRow(r, ListView.Beginning); contestantsTable.positionViewAtRow(0, ListView.Beginning)
+wait 500
+js if (contestantsListModel.get(0).classify !== -1) throw new Error("classify of a drawn row written: " + contestantsListModel.get(0).classify)
+js for (var n = 1; n < 60; n++) if (contestantsListModel.get(n).classify !== n % 2) throw new Error("classify of row " + n + " changed to " + contestantsListModel.get(n).classify)
+# a choice of the user is written
+js contestantsListModel.setProperty(0, "classify", 0)
+mouse click (function() { var w = contestantsTable; var p = w.mapToItem(null, w.width - 75, w.headerHeight + 15); return [p.x, p.y]; })()
+wait 500
+shot classify_popup
+key Down
+key Return
+waitfor contestantsListModel.get(0).classify === 1 5000

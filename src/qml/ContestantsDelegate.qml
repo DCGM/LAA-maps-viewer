@@ -124,9 +124,9 @@ Item {
                 textRole: "classify"
                 currentIndex: styleData.value === -1 ? 0 : styleData.value
 
-                onCurrentIndexChanged: {
-                    console.log("classifyChanged(currentIndex) " + currentIndex)
-                    classifyChanged(currentIndex);
+                // only a choice of the user: a new or reused row must not write its value
+                onActivated: (index) => {
+                    classifyChanged(index);
                 }
             }
         }
