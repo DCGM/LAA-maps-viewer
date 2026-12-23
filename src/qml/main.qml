@@ -1553,10 +1553,12 @@ ApplicationWindow {
             Rectangle { // disable
                 id: workingStatusRectangle
                 color: "#ffffff";
-                opacity: 0.7;
+                opacity: dimmed ? 0.7 : 0;
                 anchors.fill: parent;
-                visible: evaluateTimer.running ||
-                         computingTimer.running ||
+                // a crew with a stored score is not scored again: the clicks wait, the table is not dimmed
+                visible: dimmed || computingTimer.running
+                property bool dimmed: evaluateTimer.running ||
+                         (computingTimer.running && !computingTimer.nothingToScore) ||
                          workingTimer.running ||
                          resultsExporterTimer.running  ||
                          pathConfiguration.visible ||
@@ -1672,6 +1674,12 @@ ApplicationWindow {
                         computingTimer.polys = polys;
                         computingTimer.filterCupCategory = map.filterCupCategory;
                         computingTimer.filterCupData = map.filterCupData;
+
+                        var current = -1;
+                        contestantsTable.selection.forEach(function(rowIndex) { current = rowIndex; });
+                        var contestant = (current < 0) ? null : contestantsListModel.get(current);
+                        computingTimer.nothingToScore = (contestant === null) || (contestant.filename === undefined)
+                                || (contestant.filename === "") || scoreIsStored(contestant);
 
                         computingTimer.running = true;
                     }
@@ -3594,6 +3602,12 @@ ApplicationWindow {
     }
 
 
+    // the crew has a score and its picture: computeScore() does not score it again
+    function scoreIsStored(contestant) {
+        var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + F.fileName(contestant.fullName) + ".png");
+        return (contestant.score !== undefined) && (contestant.score !== "") && file_reader.file_exists(imagePath);
+    }
+
     function computeScore(tpiData, polys) {
 
         console.log("computing score")
@@ -3609,9 +3623,7 @@ ApplicationWindow {
 
         var contestant = contestantsListModel.get(current)
 
-        var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+F.fileName(contestant.fullName)+".png");
-
-        if ((contestant.score !== undefined) && (contestant.score !== "") && file_reader.file_exists(imagePath)) { // pokud je vypocitane, tak nepocitame znovu
+        if (scoreIsStored(contestant)) {
             console.log("contestant.score is defined and imagePath exists");
             return;
         }
@@ -5415,6 +5427,7 @@ ApplicationWindow {
         property variant polys;
         property int filterCupCategory;
         property int filterCupData;
+        property bool nothingToScore: false
 
         onTriggered: {
             // a crew of another category was selected since the gates were painted, wait for its own gates
