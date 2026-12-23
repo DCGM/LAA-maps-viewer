@@ -45,7 +45,8 @@ To add a crew by hand, right-click the crew table and click **Create crew**.
 
 The viewer doesn't count a gate that the crew crossed more than five minutes before the start time.
 
-A crew without a logger file keeps its stored score. A crew with **No** in **Classified** gets no order.
+A crew without a logger file (none assigned, or the file is missing or cannot be read) is evaluated as a flight that
+crossed no gate: only its manual values count. A crew with **No** in **Classified** gets no order.
 
 ## Check a crew
 

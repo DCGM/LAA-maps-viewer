@@ -1933,11 +1933,6 @@ ApplicationWindow {
                 }
 
                 var con = contestantsListModel.get(current);
-                if (con.filename === "") {
-                    printMapWindow.visible = false;
-                    return;
-                }
-
                 imageSaver.save(printMap, Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+F.fileName(con.fullName)+".png"))
                 printMapWindow.visible = false;
             }
@@ -3613,12 +3608,6 @@ ApplicationWindow {
         }
 
         var contestant = contestantsListModel.get(current)
-
-        // no igc assigned
-        if ((contestant.filename === undefined) || (contestant.filename === "")) {
-            console.log("contestant.filename not assigned")
-            return;
-        }
 
         var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+F.fileName(contestant.fullName)+".png");
 
@@ -5331,12 +5320,9 @@ ApplicationWindow {
         }
         contestantsTable.currentRow = -1;
         contestantsTable.selection.clear();
+        // a crew without its IGC file is scored with an empty log: only its manual values count
         for (var i = 0; i < contestantsListModel.count; i++) {
-            // keep the stored score of a crew whose IGC file is missing
-            var filePath = pathConfiguration.igcDirectory + "/" + contestantsListModel.get(i).filename;
-            if (file_reader.file_exists(Qt.resolvedUrl(filePath))) {
-                contestantsListModel.setProperty(i, "score", "");
-            }
+            contestantsListModel.setProperty(i, "score", "");
         }
         evaluateTimer.running = true;
     }
@@ -5709,7 +5695,7 @@ ApplicationWindow {
 
             var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+F.fileName(item.fullName)+".png");
 
-            if ((item.filename === "") || ( (item.score !== "") && file_reader.file_exists(imagePath)))  { // if ((no contestent selected) or (already computed))
+            if ((item.score !== "") && file_reader.file_exists(imagePath)) { // already computed
                 if (current + 1 == contestantsListModel.count) { // finsihed
                     running = false;
 

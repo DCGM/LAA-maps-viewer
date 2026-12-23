@@ -1,7 +1,12 @@
-# Without the IGC file the stored score is kept.
-js contestantsListModel.setProperty(0, "filename", "missing.igc")
-js contestantsListModel.setProperty(0, "tgScoreSum", 1)
+# A crew without its IGC file (no file name, or a file that does not exist) is scored with an empty log:
+# no gate is crossed, only the manual values count; its result picture and its result page are made.
+js var c = JSON.parse(JSON.stringify(contestantsListModel.get(0))); c.name = "No log"; c.fullName = "No log_C-RAL1"; c.filename = ""; c.score = ""; contestantsListModel.append(c)
+js var c = JSON.parse(JSON.stringify(contestantsListModel.get(0))); c.name = "Lost log"; c.fullName = "Lost log_C-RAL1"; c.filename = "missing.igc"; c.score = ""; contestantsListModel.append(c)
+js contestantsListModel.setProperty(1, "tgScoreSum", 1); contestantsListModel.setProperty(2, "tgScoreSum", 1)
 js evaluate_all_data()
 waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
-js if (evaluateTimer.running) throw new Error("third evaluation has not finished")
-js if (contestantsListModel.get(0).tgScoreSum !== 1) throw new Error("scored without the IGC file: " + contestantsListModel.get(0).tgScoreSum)
+js if (evaluateTimer.running) throw new Error("second evaluation has not finished")
+expect contestantsListModel.get(0).scorePoints === 2472
+js for (var i = 1; i < 3; i++) { var c = contestantsListModel.get(i); if (c.score === "" || c.tgScoreSum !== 0 || c.tpScoreSum !== 0 || c.sgScoreSum !== 0) throw new Error(c.name + " gates: " + c.tgScoreSum + " " + c.tpScoreSum + " " + c.sgScoreSum + " score '" + c.score + "'") }
+js for (var i = 1; i < 3; i++) { var c = contestantsListModel.get(i); if (c.scorePoints !== 1150) throw new Error(c.name + " points: " + c.scorePoints) }
+expect ["png", "html"].every(function(e) { return file_reader.file_exists("file://@DATA_DIR@/No log_C-RAL1." + e) && file_reader.file_exists("file://@DATA_DIR@/Lost log_C-RAL1." + e); })
