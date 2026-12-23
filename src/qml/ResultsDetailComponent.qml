@@ -1370,9 +1370,21 @@ Rectangle {
 
                             case "manualSpeed":
 
-                                var diff = (value === -1 ? Math.abs(parseInt(resultsMainWindow.speed) - currentSpeedSectionsScoreList.get(row).calculatedSpeed) : Math.abs(parseInt(resultsMainWindow.speed) - value));
+                                var diff = (value === -1 ? Math.abs(curentContestant.speed - it.calculatedSpeed) : Math.abs(curentContestant.speed - value));
                                 currentSpeedSectionsScoreList.setProperty(row, "speedDifference", diff);
-                                currentSpeedSectionsScoreList.setProperty(row, "speedSecScore", getSpeedSectionScore(diff, it.speedTolerance, it.maxScore, it.speedPenaly));
+
+                                // the values of the category: not all section items have them
+                                var category = undefined;
+                                for (var t = 0; t < tracks.tracks.length; t++) {
+                                    if (tracks.tracks[t].name === curentContestant.category) {
+                                        category = tracks.tracks[t];
+                                    }
+                                }
+                                var maxScore = (category.speed_max_score !== undefined) ? category.speed_max_score
+                                                                                        : category.tg_max_score;
+                                var score = getSpeedSectionScore(diff, category.speed_tolerance, maxScore,
+                                                                 category.speed_penalty);
+                                currentSpeedSectionsScoreList.setProperty(row, "speedSecScore", score);
                                 break
 
                             default:

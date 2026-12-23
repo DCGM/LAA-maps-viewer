@@ -1,0 +1,13 @@
+# A speed typed by hand into a speed section is scored with the crew speed and the category values.
+# A speed section from the 4th to the 7th gate (flag bits 7 and 8, with the default flags 3).
+js tracks.tracks[0].conn[3].flags = 3 | 128; tracks.tracks[0].conn[6].flags = 3 | 256
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js contestantsTableShowResultsDialog(0)
+waitfor __steps.item("tabView") !== null
+waitfor __steps.item("tabView").getTab(3).enabled 10000
+js __steps.item("tabView").currentIndex = 3
+wait 500
+# crew speed 126 km/h, 100 km/h typed: 200 - (26 - 2 tolerance) x 6 = 56 points
+js function table(o) { if (o.changeModel === undefined && o.itemDelegate !== undefined && o.visible) return o; for (var i = 0; i < o.children.length; i++) { var t = table(o.children[i]); if (t) return t; } return null; }; function cell(o) { if (o.changeModel !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var c = cell(o.children[i]); if (c) return c; } return null; }; var t = table(resultsDetailComponent); cell(t).changeModel(0, "manualSpeed", 100); var it = t.model.get(0); console.log("speed section: " + JSON.stringify(it)); if (it.speedDifference !== 26 || it.speedSecScore !== 56) throw new Error("speed section: " + it.speedDifference + " " + it.speedSecScore)
+js resultsDetailComponent.visible = false
