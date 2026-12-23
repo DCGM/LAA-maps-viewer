@@ -3,6 +3,8 @@
 expect contestantsTable.columns.length === 11
 js mainViewMenuManualColumns.trigger()
 waitfor contestantsTable.columns.length === 18 5000
+# the rebuilt rows rescore the crew; the busy overlay would take the click
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
 expect contestantsListModel.get(0).photosOk === 8 && contestantsListModel.get(0).landingScore === 150
 # click the cell of a column: [x, y] of its middle in the first row
 mouse click (function() { var x = 0; for (var i = 0; i < contestantsTable.columns.length && contestantsTable.columns[i].role !== "photosOk"; i++) x += contestantsTable.columnWidths[i]; var p = contestantsTable.mapToItem(null, x + 20, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
