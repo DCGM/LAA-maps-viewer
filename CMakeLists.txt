@@ -197,6 +197,7 @@ if(Python3_Interpreter_FOUND)
     set_property(TEST ui_upload_error APPEND PROPERTY FIXTURES_REQUIRED apiserver_fail)
     set_property(TEST ui_upload_error APPEND PROPERTY FAIL_REGULAR_EXPRESSION "callUploadFinish")
 endif()
+add_ui_test(wrong_photos)
 add_ui_test(screenshots)
 
 
@@ -251,6 +252,7 @@ if(NODE_EXECUTABLE)
     add_test(NAME scoring_turn_point COMMAND ${NODE_EXECUTABLE}
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/turn-point.js
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/data/2026 C-RAL1)
+    add_test(NAME scoring_wrong_photos COMMAND ${NODE_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/wrong-photos.js)
     add_test(NAME scoring_flight_events COMMAND ${NODE_EXECUTABLE}
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/scoring/flight-events.js)
     foreach(DATA_SET 2016 2026)

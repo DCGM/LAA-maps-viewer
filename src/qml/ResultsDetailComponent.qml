@@ -212,13 +212,13 @@ Rectangle {
             tabView.scrollView.markersOkValue = curentContestant.markersOk;
             tabView.scrollView.markersNokValue = curentContestant.markersNok;
             tabView.scrollView.markersFalseValue = curentContestant.markersFalse;
-            curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score);
+            curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score, curentContestant.category);
             tabView.scrollView.markersScoreText = curentContestant.markersScore;
 
             tabView.scrollView.photosOkValue = curentContestant.photosOk;
             tabView.scrollView.photosNokValue = curentContestant.photosNok;
             tabView.scrollView.photosFalseValue = curentContestant.photosFalse;
-            curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score);
+            curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score, curentContestant.category);
             tabView.scrollView.photosScoreText = curentContestant.photosScore;
 
             tabView.scrollView.otherPointsText = String(curentContestant.otherPoints);
@@ -737,7 +737,7 @@ Rectangle {
 
                                 onValueChanged: {
                                     curentContestant.markersOk = value;
-                                    curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score)
+                                    curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score, curentContestant.category)
                                     markersScoreTextField.text = curentContestant.markersScore;
 
                                     var res = getScorePointsSum(curentContestant)
@@ -761,7 +761,7 @@ Rectangle {
 
                                 onValueChanged: {
                                     curentContestant.markersNok = value;
-                                    curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score);
+                                    curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score, curentContestant.category);
                                     markersScoreTextField.text = curentContestant.markersScore;
 
                                     var res = getScorePointsSum(curentContestant)
@@ -783,7 +783,7 @@ Rectangle {
 
                                 onValueChanged: {
                                     curentContestant.markersFalse = value;
-                                    curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score);
+                                    curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score, curentContestant.category);
                                     markersScoreTextField.text = curentContestant.markersScore;
 
                                     var res = getScorePointsSum(curentContestant)
@@ -845,7 +845,7 @@ Rectangle {
 
                                 onValueChanged: {
                                     curentContestant.photosOk = value;
-                                    curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score);
+                                    curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score, curentContestant.category);
                                     photosScoreTextField.text = curentContestant.photosScore;
 
                                     var res = getScorePointsSum(curentContestant)
@@ -867,7 +867,7 @@ Rectangle {
 
                                 onValueChanged: {
                                     curentContestant.photosNok = value;
-                                    curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score);
+                                    curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score, curentContestant.category);
                                     photosScoreTextField.text = curentContestant.photosScore;
 
                                     var res = getScorePointsSum(curentContestant)
@@ -889,7 +889,7 @@ Rectangle {
 
                                 onValueChanged: {
                                     curentContestant.photosFalse = value;
-                                    curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score);
+                                    curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score, curentContestant.category);
                                     photosScoreTextField.text = curentContestant.photosScore;
 
                                     var res = getScorePointsSum(curentContestant)
@@ -1928,8 +1928,8 @@ Rectangle {
                 };
 
                 summaryList.clear();
-                appendRow("markersOk", countDetail(c.markersOk, c.marker_max_score), getMarkersScore(c.markersOk, 0, 0, c.marker_max_score));
-                appendRow("photosOk", countDetail(c.photosOk, c.photos_max_score), getPhotosScore(c.photosOk, 0, 0, c.photos_max_score));
+                appendRow("markersOk", countDetail(c.markersOk, c.marker_max_score), getMarkersScore(c.markersOk, 0, 0, c.marker_max_score, c.category));
+                appendRow("photosOk", countDetail(c.photosOk, c.photos_max_score), getPhotosScore(c.photosOk, 0, 0, c.photos_max_score, c.category));
                 appendRow("landing", "", c.landingScore);
                 appendRow("otherPoints", "", c.otherPoints);
                 appendRow("tg", gateDetail("tg_score", "tg_category_max_score", c.tgScoreSum), c.tgScoreSum);
@@ -1940,10 +1940,10 @@ Rectangle {
 
                 appendRow("takeOfF", c.startTimeDifference + " " + c.time_window_penalty + "%", c.startTimeScore);
                 appendRow("opposite", (c.oppositeCount * c.oposite_direction_penalty) + "%", c.oppositeScore);
-                appendRow("markersNok", countDetail(c.markersNok, c.marker_max_score), getMarkersScore(0, c.markersNok, 0, c.marker_max_score));
-                appendRow("markersFalse", countDetail(c.markersFalse, c.marker_max_score), getMarkersScore(0, 0, c.markersFalse, c.marker_max_score));
-                appendRow("photosNok", countDetail(c.photosNok, c.photos_max_score), getPhotosScore(0, c.photosNok, 0, c.photos_max_score));
-                appendRow("photosFalse", countDetail(c.photosFalse, c.photos_max_score), getPhotosScore(0, 0, c.photosFalse, c.photos_max_score));
+                appendRow("markersNok", countDetail(c.markersNok, c.marker_max_score), getMarkersScore(0, c.markersNok, 0, c.marker_max_score, c.category));
+                appendRow("markersFalse", countDetail(c.markersFalse, c.marker_max_score), getMarkersScore(0, 0, c.markersFalse, c.marker_max_score, c.category));
+                appendRow("photosNok", countDetail(c.photosNok, c.photos_max_score), getPhotosScore(0, c.photosNok, 0, c.photos_max_score, c.category));
+                appendRow("photosFalse", countDetail(c.photosFalse, c.photos_max_score), getPhotosScore(0, 0, c.photosFalse, c.photos_max_score, c.category));
                 appendRow("otherPenalty", "", c.otherPenalty);
                 appendRow("spaceSec", "", c.spaceSecScoreSum);
                 appendRow("altSec", "", c.altSecScoreSum);
@@ -1999,12 +1999,12 @@ Rectangle {
         curentContestant.markersOk = tabView.scrollView.markersOkValue;
         curentContestant.markersNok = tabView.scrollView.markersNokValue;
         curentContestant.markersFalse = tabView.scrollView.markersFalseValue;
-        curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score);
+        curentContestant.markersScore = getMarkersScore(curentContestant.markersOk, curentContestant.markersNok, curentContestant.markersFalse, curentContestant.marker_max_score, curentContestant.category);
 
         curentContestant.photosOk = tabView.scrollView.photosOkValue;
         curentContestant.photosNok = tabView.scrollView.photosNokValue;
         curentContestant.photosFalse = tabView.scrollView.photosFalseValue;
-        curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score);
+        curentContestant.photosScore = getPhotosScore(curentContestant.photosOk, curentContestant.photosNok, curentContestant.photosFalse, curentContestant.photos_max_score, curentContestant.category);
 
         curentContestant.otherPoints = parseInt(tabView.scrollView.otherPointsText) || 0;
         curentContestant.otherPenalty = parseInt(tabView.scrollView.otherPenaltyText) || 0;

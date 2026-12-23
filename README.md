@@ -69,7 +69,8 @@ On the **Manual values** tab, enter:
 
 - **Takeoff window**: the measured take-off time.
 - **Landing accuracy**: the points for the landings.
-- **Markers** and **Photos**: how many are **OK**, **Wrong**, and **False**.
+- **Markers** and **Photos**: how many are **OK**, **Wrong** (drawn more than 5 mm off), and **False**. Wrong and
+  False cost their value in class A only; a drawing 2-5 mm off is neither OK nor Wrong.
 - **Circling on the track, opposite direction flight**: how many times. The viewer doesn't count them for you.
 - **Other score** and **Other penalty**: points, with a note that says why.
 

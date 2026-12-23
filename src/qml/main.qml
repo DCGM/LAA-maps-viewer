@@ -3191,8 +3191,8 @@ ApplicationWindow {
         var ctnt = contestantsListModel.get(row);
 
         //calc contestant manual values score - markers, photos,..
-        ctnt.markersScore = getMarkersScore(ctnt.markersOk, ctnt.markersNok, ctnt.markersFalse, trItem.marker_max_score);
-        ctnt.photosScore = getPhotosScore(ctnt.photosOk, ctnt.photosNok, ctnt.photosFalse, trItem.photos_max_score);
+        ctnt.markersScore = getMarkersScore(ctnt.markersOk, ctnt.markersNok, ctnt.markersFalse, trItem.marker_max_score, ctnt.category);
+        ctnt.photosScore = getPhotosScore(ctnt.photosOk, ctnt.photosNok, ctnt.photosFalse, trItem.photos_max_score, ctnt.category);
 
         var res = getScorePointsSum(ctnt)
 
@@ -3421,14 +3421,17 @@ ApplicationWindow {
         return parseFloat(Math.max(speedDiff > speedTolerance ? (speedMaxScore - (speedDiff - speedTolerance) * speedPenalty) : speedMaxScore, 0));
     }
 
-    function getMarkersScore(markersOk, markersNok, markersFalse, marker_max_score) {
+    function getMarkersScore(markersOk, markersNok, markersFalse, marker_max_score, category) {
 
-        return markersOk * marker_max_score - (markersNok + markersFalse) * marker_max_score;
+        // wrong (over 5 mm) and false: minus only in class A (SŘ 2.8.7(g)); class C has the rules of class B
+        var minus = /^[BC]-/.test(category) ? 0 : (markersNok + markersFalse) * marker_max_score;
+        return markersOk * marker_max_score - minus;
     }
 
-    function getPhotosScore(photosOk, photosNok, photosFalse, photos_max_score) {
+    function getPhotosScore(photosOk, photosNok, photosFalse, photos_max_score, category) {
 
-        return photosOk * photos_max_score - (photosNok + photosFalse) * photos_max_score;
+        var minus = /^[BC]-/.test(category) ? 0 : (photosNok + photosFalse) * photos_max_score;
+        return photosOk * photos_max_score - minus;
     }
 
     function getTakeOffScore(startTimeDifferenceText, time_window_size, time_window_penalty, totalPointsScore) {
@@ -5333,12 +5336,12 @@ ApplicationWindow {
                              String(contestant.speedSecScoreSum),
                              String(contestant.altSecScoreSum),
                              String(contestant.spaceSecScoreSum),
-                             String(getMarkersScore(contestant.markersOk, 0, 0, contestant.marker_max_score)),
-                             String(getMarkersScore(0, contestant.markersNok, 0, contestant.marker_max_score)),
-                             String(getMarkersScore(0, 0, contestant.markersFalse, contestant.marker_max_score)),
-                             String(getPhotosScore(contestant.photosOk, 0, 0, contestant.photos_max_score)),
-                             String(getPhotosScore(0, contestant.photosNok, 0, contestant.photos_max_score)),
-                             String(getPhotosScore(0, 0, contestant.photosFalse, contestant.photos_max_score)),
+                             String(getMarkersScore(contestant.markersOk, 0, 0, contestant.marker_max_score, contestant.category)),
+                             String(getMarkersScore(0, contestant.markersNok, 0, contestant.marker_max_score, contestant.category)),
+                             String(getMarkersScore(0, 0, contestant.markersFalse, contestant.marker_max_score, contestant.category)),
+                             String(getPhotosScore(contestant.photosOk, 0, 0, contestant.photos_max_score, contestant.category)),
+                             String(getPhotosScore(0, contestant.photosNok, 0, contestant.photos_max_score, contestant.category)),
+                             String(getPhotosScore(0, 0, contestant.photosFalse, contestant.photos_max_score, contestant.category)),
                              String(contestant.landingScore),
                              String(contestant.startTimeScore),
                              //String(contestant.circlingScore),
