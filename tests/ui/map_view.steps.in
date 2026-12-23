@@ -1,0 +1,101 @@
+# The Window menu: zoom, zoom to track, center on position, ruler, and the parts of the window it shows or hides.
+# A menu item is clicked as a user does: the menu bar item, then the item with this text.
+js contestantsTable.selection.clear(); contestantsTable.currentRow = -1
+mouse click (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor igc.count > 100 && !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+mouse click (function() { var b = menuToolBar.itemAt(3); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(3).opened
+mouse click (function() { var m = menuToolBar.menuAt(3); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it && it.text === "&Zoom to track") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor !menuToolBar.menuAt(3).visible
+# the zoom level of the whole track, kept in the settings store of the test home
+js config.set("test_track_zoom", map.zoomLevel); console.log("zoom to track: " + map.zoomLevel)
+mouse click (function() { var b = menuToolBar.itemAt(3); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(3).opened
+mouse click (function() { var m = menuToolBar.menuAt(3); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it && it.text === "Zoom &in") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor map.zoomLevel === Number(config.get("test_track_zoom", 0)) + 1
+# the + and - buttons of the map
+mouse click (function() { var b = __steps.item("add_img"); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor map.zoomLevel === Number(config.get("test_track_zoom", 0)) + 2
+mouse click (function() { var b = __steps.item("add_img"); var p = b.mapToItem(null, b.width / 2, b.height / 2 + 30); return [p.x, p.y]; })()
+waitfor map.zoomLevel === Number(config.get("test_track_zoom", 0)) + 1
+mouse click (function() { var b = menuToolBar.itemAt(3); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(3).opened
+mouse click (function() { var m = menuToolBar.menuAt(3); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it && it.text === "Zoom &out") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor map.zoomLevel === Number(config.get("test_track_zoom", 0))
+
+# Center on position: the map moves to the airplane.
+js map.currentPositionIndex = Math.floor(igc.count / 2); map.setCenterLatLon(map.currentPositionLat + 0.2, map.currentPositionLon + 0.2)
+mouse click (function() { var b = menuToolBar.itemAt(3); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(3).opened
+mouse click (function() { var m = menuToolBar.menuAt(3); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it && it.text === "Center on position") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+# the map was 0.2 degrees away; it is centered to a few pixels at the zoom of the whole track
+waitfor Math.abs(map.latitude - map.currentPositionLat) < 0.01 && Math.abs(map.longitude - map.currentPositionLon) < 0.01
+
+# Ruler on and off.
+mouse click (function() { var b = menuToolBar.itemAt(3); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(3).opened
+mouse click (function() { var m = menuToolBar.menuAt(3); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it && it.text === "&Ruler") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor map.showRuler && mainViewMenuRuler.checked
+js mainViewMenuRuler.trigger()
+waitfor !map.showRuler
+
+# Contestants hides the crew table; the choice is stored.
+mouse click (function() { var b = menuToolBar.itemAt(3); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(3).opened
+mouse click (function() { var m = menuToolBar.menuAt(3); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it && it.text === "&Contestants") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor !contestantsTable.visible
+expect config.get("v2_mainViewMenuTables_checked", "") === "no"
+js mainViewMenuTables.trigger()
+waitfor contestantsTable.visible
+expect config.get("v2_mainViewMenuTables_checked", "") === "yes"
+
+# Altitude profile: a click on the chart moves the current position.
+mouse click (function() { var b = menuToolBar.itemAt(3); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(3).opened
+mouse click (function() { var m = menuToolBar.menuAt(3); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it && it.text === "&Altitude profile") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor __steps.item("altChart") !== null && __steps.item("altChart").height > 100
+expect config.get("v2_mainViewMenuAltChart_checked", "") === "yes"
+js map.currentPositionIndex = 0
+mouse click (function() { var b = __steps.item("altChart"); var p = b.mapToItem(null, b.width * 0.6, b.height / 2); return [p.x, p.y]; })()
+waitfor map.currentPositionIndex > 0
+js console.log("position after the chart click: " + map.currentPositionIndex + " of " + igc.count)
+shot map-view-altitude-profile
+js mainViewMenuAltChart.trigger()
+waitfor __steps.item("altChart") === null
+
+# Status bar: competition details and crew counters per category.
+js mainViewMenuCompetitionPropertyStatusBar.trigger(); mainViewMenuCategoryCountersStatusBar.trigger()
+waitfor __steps.item("statusBarCompetitionProperty") !== null && __steps.item("statusBarCategoryCounters") !== null
+expect statusBarCategoryCountersModel.count === 1 && statusBarCategoryCountersModel.get(0).name === "C-RAL1" && statusBarCategoryCountersModel.get(0).number_of_contestants === 1
+expect config.get("v2_mainViewMenuCompetitionPropertyStatusBar_checked", "") === "yes" && config.get("v2_mainViewMenuCategoryCountersStatusBar_checked", "") === "yes"
+shot map-view-status-bar
+js mainViewMenuCompetitionPropertyStatusBar.trigger(); mainViewMenuCategoryCountersStatusBar.trigger()
+waitfor __steps.item("statusBarCompetitionProperty") === null && __steps.item("statusBarCategoryCounters") === null
+
+# Map menu: no map; a custom tile layer (a local folder, no network); the choice is stored.
+mouse click (function() { var b = menuToolBar.itemAt(2); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(2).opened
+mouse click (function() { var m = menuToolBar.menuAt(2); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it && it.text === "Custom tile layer") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor mapurl_dialog.opened
+js mapurl_dialog.text = "file://@DATA_DIR@/tiles/%(zoom)d/%(x)d/%(y)d.png"; mapurl_dialog.accept()
+waitfor map.url === "file://@DATA_DIR@/tiles/%(zoom)d/%(x)d/%(y)d.png"
+expect mapCustom.checked && config.get("v2_mapTypeExclusive", "") === "main-map-menu-custom-tile-layer"
+mouse click (function() { var b = menuToolBar.itemAt(2); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(2).opened
+mouse click (function() { var m = menuToolBar.menuAt(2); for (var i = 0; i < m.count; i++) { var it = m.itemAt(i); if (it && it.text === "&None") { var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; } } throw new Error("no menu item"); })()
+waitfor map.url === "" && mapNone.checked
+expect config.get("v2_mapTypeExclusive", "") === "main-map-menu-none"
+# Airspace (local) without local tiles: no airspace layer
+js airspaceLocal.trigger()
+waitfor airspaceLocal.checked
+expect map.airspaceUrl === "" && !map.mapAirspaceVisible && config.get("v2_mapTypeSecondaryExclusive", "") === "main-map-menu-airspace-local"
+js airspaceOff.trigger()
+waitfor airspaceOff.checked && config.get("v2_mapTypeSecondaryExclusive", "") === "main-map-menu-airspace-off"
+
+# Help > About.
+mouse click (function() { var b = menuToolBar.itemAt(4); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(4).opened
+mouse click (function() { var it = menuToolBar.menuAt(4).itemAt(0); var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; })()
+waitfor aboutDialog.visible
+shotwindow map-view-about aboutDialog
+js aboutDialog.close()
