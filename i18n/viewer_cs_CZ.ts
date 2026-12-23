@@ -106,6 +106,38 @@
         <oldsource>Ruler</oldsource>
         <translation>P&amp;ravítko</translation>
     </message>
+    <message id="filelist-table-markersOk">
+        <source>Mark. OK</source>
+        <translation>Zn. dobře</translation>
+    </message>
+    <message id="filelist-table-markersNok">
+        <source>Mark. wrong</source>
+        <translation>Zn. špatně</translation>
+    </message>
+    <message id="filelist-table-markersFalse">
+        <source>Mark. false</source>
+        <translation>Zn. falešné</translation>
+    </message>
+    <message id="filelist-table-photosOk">
+        <source>Photo OK</source>
+        <translation>Fot. dobře</translation>
+    </message>
+    <message id="filelist-table-photosNok">
+        <source>Photo wrong</source>
+        <translation>Fot. špatně</translation>
+    </message>
+    <message id="filelist-table-photosFalse">
+        <source>Photo false</source>
+        <translation>Fot. falešné</translation>
+    </message>
+    <message id="filelist-table-landingScore">
+        <source>Landing</source>
+        <translation>Přistání</translation>
+    </message>
+    <message id="main-view-menu-manual-columns">
+        <source>&amp;Manual values in the crew table</source>
+        <translation>&amp;Ruční hodnoty v tabulce posádek</translation>
+    </message>
     <message id="main-view-menu-altchart">
         <source>&amp;Altitude profile</source>
         <oldsource>Altitude profile</oldsource>

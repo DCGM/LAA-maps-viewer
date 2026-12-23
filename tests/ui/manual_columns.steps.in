@@ -1,0 +1,28 @@
+
+# Window > Manual values in the crew table: type the photos and landing points of a crew into the table.
+expect contestantsTable.columns.length === 11
+js mainViewMenuManualColumns.trigger()
+waitfor contestantsTable.columns.length === 18 5000
+expect contestantsListModel.get(0).photosOk === 8 && contestantsListModel.get(0).landingScore === 150
+# click the cell of a column: [x, y] of its middle in the first row
+mouse click (function() { var x = 0; for (var i = 0; i < contestantsTable.columns.length && contestantsTable.columns[i].role !== "photosOk"; i++) x += contestantsTable.columnWidths[i]; var p = contestantsTable.mapToItem(null, x + 20, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+type 5
+key Return
+waitfor contestantsListModel.get(0).photosOk === 5 5000
+# the crew is not scored again, the table stays usable
+expect !workingStatusRectangle.visible
+mouse click (function() { var x = 0; for (var i = 0; i < contestantsTable.columns.length && contestantsTable.columns[i].role !== "landingScore"; i++) x += contestantsTable.columnWidths[i]; var p = contestantsTable.mapToItem(null, x + 20, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+type 100
+key Return
+waitfor contestantsListModel.get(0).landingScore === 100 5000
+# 2472 points - 3 photos x 100 - 50 landing points
+waitfor contestantsListModel.get(0).scorePoints === 2122 5000
+expect contestantsListModel.get(0).prevResultsPhotosOk === 5 && contestantsListModel.get(0).prevResultsLandingScore === 100
+shot manual-columns
+
+# The values stay after an evaluation.
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.get(0).scorePoints === 2122
+js mainViewMenuManualColumns.trigger()
+waitfor contestantsTable.columns.length === 11 5000

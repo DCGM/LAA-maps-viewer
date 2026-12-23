@@ -108,6 +108,38 @@
         <oldsource>Ruler</oldsource>
         <translation>&amp;Ruler</translation>
     </message>
+    <message id="filelist-table-markersOk">
+        <source>Mark. OK</source>
+        <translation>Mark. OK</translation>
+    </message>
+    <message id="filelist-table-markersNok">
+        <source>Mark. wrong</source>
+        <translation>Mark. wrong</translation>
+    </message>
+    <message id="filelist-table-markersFalse">
+        <source>Mark. false</source>
+        <translation>Mark. false</translation>
+    </message>
+    <message id="filelist-table-photosOk">
+        <source>Photo OK</source>
+        <translation>Photo OK</translation>
+    </message>
+    <message id="filelist-table-photosNok">
+        <source>Photo wrong</source>
+        <translation>Photo wrong</translation>
+    </message>
+    <message id="filelist-table-photosFalse">
+        <source>Photo false</source>
+        <translation>Photo false</translation>
+    </message>
+    <message id="filelist-table-landingScore">
+        <source>Landing</source>
+        <translation>Landing</translation>
+    </message>
+    <message id="main-view-menu-manual-columns">
+        <source>&amp;Manual values in the crew table</source>
+        <translation>&amp;Manual values in the crew table</translation>
+    </message>
     <message id="main-view-menu-altchart">
         <source>&amp;Altitude profile</source>
         <oldsource>Altitude profile</oldsource>
