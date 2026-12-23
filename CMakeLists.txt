@@ -138,6 +138,7 @@ add_ui_test(missing_igc)
 add_ui_test(saved_points)
 add_ui_test(category_types NO_SETUP ALL_DEBUG)
 add_ui_test(table_keys)
+add_ui_test(summary_gates)
 add_ui_test(screenshots)
 
 

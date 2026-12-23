@@ -61,7 +61,7 @@ Double-click a crew to open its details:
 | **Circling** | places where the track of the crew crosses itself; turn on **Circling detection** in the settings |
 | **Selected positions** | the positions you marked on the map with `Space` |
 | **Flight events** | take-off, landing, gates crossed in the opposite direction, flight against the track, and gaps in the log. Information for the referee, it doesn't change the score |
-| **Summary** | where the points come from |
+| **Summary** | where the points come from; for the gates: (max points x number of gates) - penalty |
 
 ### Enter the manual values
 

@@ -1892,14 +1892,31 @@ Rectangle {
                 var c = curentContestant;
                 var countDetail = (count, score) => count + " x " + score + qmlTranslator.myTranslate("html-points-shortcut");
 
+                // (max points x number of gates) - penalty; a gate without the flag has the score -1
+                var gateDetail = function(scoreRole, maxRole, points) {
+                    var gates = 0;
+                    var maxScore = 0;
+                    for (var i = 0; i < currentWptScoreList.count; i++) {
+                        var gate = currentWptScoreList.get(i);
+                        if (gate[scoreRole] !== -1) {
+                            gates++;
+                            maxScore = gate[maxRole];
+                        }
+                    }
+                    if (gates === 0) {
+                        return "";
+                    }
+                    return "(" + maxScore + " x " + gates + ") - " + (maxScore * gates - points);
+                };
+
                 summaryList.clear();
                 appendRow("markersOk", countDetail(c.markersOk, c.marker_max_score), getMarkersScore(c.markersOk, 0, 0, c.marker_max_score));
                 appendRow("photosOk", countDetail(c.photosOk, c.photos_max_score), getPhotosScore(c.photosOk, 0, 0, c.photos_max_score));
                 appendRow("landing", "", c.landingScore);
                 appendRow("otherPoints", "", c.otherPoints);
-                appendRow("tg", "", c.tgScoreSum);
-                appendRow("tp", "", c.tpScoreSum);
-                appendRow("sg", "", c.sgScoreSum);
+                appendRow("tg", gateDetail("tg_score", "tg_category_max_score", c.tgScoreSum), c.tgScoreSum);
+                appendRow("tp", gateDetail("tp_score", "tp_category_max_score", c.tpScoreSum), c.tpScoreSum);
+                appendRow("sg", gateDetail("sg_score", "sg_category_max_score", c.sgScoreSum), c.sgScoreSum);
                 appendRow("altLimits", "", c.altLimitsScoreSum);
                 appendRow("speedSec", "", c.speedSecScoreSum);
 
