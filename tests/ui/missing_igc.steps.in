@@ -2,6 +2,8 @@
 # no gate is crossed, only the manual values count; its result picture and its result page are made.
 js var c = JSON.parse(JSON.stringify(contestantsListModel.get(0))); c.name = "No log"; c.fullName = "No log_C-RAL1"; c.filename = ""; c.score = ""; contestantsListModel.append(c)
 js var c = JSON.parse(JSON.stringify(contestantsListModel.get(0))); c.name = "Lost log"; c.fullName = "Lost log_C-RAL1"; c.filename = "missing.igc"; c.score = ""; contestantsListModel.append(c)
+# a crew whose category is not in the track gets no picture: Evaluate all must not wait for it
+js var c = JSON.parse(JSON.stringify(contestantsListModel.get(0))); c.name = "Other category"; c.fullName = "Other category_X-NONE"; c.category = "X-NONE"; c.score = ""; contestantsListModel.append(c)
 js contestantsListModel.setProperty(1, "tgScoreSum", 1); contestantsListModel.setProperty(2, "tgScoreSum", 1)
 js evaluate_all_data()
 waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000

@@ -5695,7 +5695,15 @@ ApplicationWindow {
 
             var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+F.fileName(item.fullName)+".png");
 
-            if ((item.score !== "") && file_reader.file_exists(imagePath)) { // already computed
+            // a category that is not in the track gets no score and no picture: do not wait for them
+            var inTrack = false;
+            for (var t = 0; t < tracks.tracks.length; t++) {
+                if (tracks.tracks[t].name === item.category) {
+                    inTrack = true;
+                }
+            }
+
+            if (!inTrack || ((item.score !== "") && file_reader.file_exists(imagePath))) { // already computed
                 if (current + 1 == contestantsListModel.count) { // finsihed
                     running = false;
 
