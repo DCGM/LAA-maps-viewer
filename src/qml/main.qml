@@ -2598,32 +2598,43 @@ ApplicationWindow {
         // stored results that match no crew; the next save drops them
         var unmatched = [];
 
+        // Find the crew of each result: the same pilot (by ID, or by name for a crew added by hand, ID -1).
+        // A pilot can fly in two crews: a crew of the same category first, then any crew of the pilot.
+        // Each crew takes one result.
+        var crewOfResult = [];
+        var crewTaken = [];
+        var j;
+        for (var pass = 0; pass < 2; pass++) {
+            for (j = 1; j < resultsCSV.length; j++) {
+                if (crewOfResult[j] !== undefined) {
+                    continue;
+                }
+                var pilotID = isNaN(parseInt(resultsCSV[j][28])) ? -1 : parseInt(resultsCSV[j][28]);
+                for (i = 0; i < contestantsListModel.count; i++) {
+                    var crew = contestantsListModel.get(i);
+                    var samePilot = (pilotID !== -1) ? (pilotID === parseInt(crew.pilot_id, 10))
+                                                     : (resultsCSV[j][0] === crew.name);
+                    if (!crewTaken[i] && samePilot && (pass === 1 || resultsCSV[j][33] === crew.category)) {
+                        crewOfResult[j] = i;
+                        crewTaken[i] = true;
+                        break;
+                    }
+                }
+            }
+        }
+
         // Iterate through old results
-        for (var j = 1; j < resultsCSV.length; j++) {
+        for (j = 1; j < resultsCSV.length; j++) {
 
             var pilotID_resCSV = isNaN(parseInt(resultsCSV[j][28])) ? -1 : parseInt(resultsCSV[j][28]);
             var pilotName_resCSV = resultsCSV[j][0];
             var curCnt;
 
             index = -1;
-
-            // Find contestant for this result
-            for (i = 0; i < contestantsListModel.count; i++) {
-
+            if (crewOfResult[j] !== undefined) {
+                index = j;
+                i = crewOfResult[j];
                 curCnt = contestantsListModel.get(i);
-
-                if (pilotID_resCSV !== -1) { // search by id
-                    if (pilotID_resCSV === parseInt(curCnt.pilot_id, 10)) {
-                        index = j;
-                        break;
-                    }
-                } else { // locally added crew - search by name (id should by -1)
-
-                    if ((pilotName_resCSV === curCnt.name) && (pilotID_resCSV === -1)) {
-                        index = j;
-                        break;
-                    }
-                }
             }
 
             if (index === -1 && resultsCSV[j].length > 1) {
