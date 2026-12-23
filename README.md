@@ -40,8 +40,8 @@ To add a crew by hand, right-click the crew table and click **Create crew**.
    last fix: the crews share loggers, so one file can have more flights. A file that cannot be read shows "Cannot read"
    instead of the first fix; a file without fixes has a count of 0. The list fills while the files are read.
 2. Check the **Category**, the **Start time**, and the **Speed**. All three change the score.
-3. To evaluate all crews, click **Results > Evaluate all** (`Ctrl+R`). To evaluate one crew again, right-click it and click
-   **Recalculate**.
+3. To evaluate all crews, click **Results > Evaluate all** (`Ctrl+R`). It scores every crew again, also a crew with a
+   stored score, and shows how many crews are done. To evaluate one crew again, right-click it and click **Recalculate**.
 
 The viewer doesn't count a gate that the crew crossed more than five minutes before the start time.
 

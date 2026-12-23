@@ -160,6 +160,7 @@ if(Python3_Interpreter_FOUND)
 endif()
 
 add_ui_test(evaluate_again)
+add_ui_test(evaluate_in_code)
 add_ui_test(safe_file_names)
 add_ui_test(refresh_crew)
 add_ui_test(start_window)

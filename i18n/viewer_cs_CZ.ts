@@ -614,6 +614,10 @@
         <source>Computing...</source>
         <translation>Počítám skóre...</translation>
     </message>
+    <message id="computing-status-progress">
+        <source>Computing score: crew %1 of %2</source>
+        <translation>Počítám skóre: posádka %1 z %2</translation>
+    </message>
     <message id="generating-results-status-title">
         <source>Generating results...</source>
         <translation>Generuji výsledky...</translation>

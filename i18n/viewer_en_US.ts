@@ -619,6 +619,10 @@
         <source>Computing...</source>
         <translation>Computing score...</translation>
     </message>
+    <message id="computing-status-progress">
+        <source>Computing score: crew %1 of %2</source>
+        <translation>Computing score: crew %1 of %2</translation>
+    </message>
     <message id="generating-results-status-title">
         <source>Generating results...</source>
         <translation>Generating results...</translation>

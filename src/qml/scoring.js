@@ -4,7 +4,8 @@
 
 // Scoring of one crew without the user interface: gate geometry from the track, the flight evaluation
 // over the IGC fixes, and the points. It runs in the QML engine and in node (tests/scoring/run.js).
-// It gives the same points as the viewer, bugs included. The viewer does not call it yet; the parts come from:
+// It gives the same points as the viewer, bugs included. The viewer uses buildTpInfos for its scoring; the parts
+// come from:
 // - buildTpInfos: the gate list part of PinchMap.qml Canvas.onPaint (filterCupData 2)
 // - evaluateFlight: the automatic part of main.qml computeScore (fix loop, sections)
 // - scoreCrew: the rest of computeScore, recalculateContestnatManualScoreValues and getTotalScore

@@ -1,0 +1,16 @@
+# Evaluate all scores the crews in code (task 88): no crew is selected, the map paints the gates once per category,
+# and every crew is scored again, also one with a wrong stored score and its picture.
+js Qt.createQmlObject('import QtQuick; Item { objectName: "evaluateCounter"; width: 1; height: 1; property int selections: 0; property int paints: 0 }', applicationWindow.contentItem)
+js var o = JSON.parse(JSON.stringify(contestantsListModel.get(0))); o.name = "Second crew"; o.fullName = "Second crew"; contestantsListModel.append(o); o.name = "Third crew"; o.fullName = "Third crew"; contestantsListModel.append(o)
+js contestantsListModel.setProperty(0, "scorePoints", 5); contestantsListModel.setProperty(0, "tgScoreSum", 1)
+js var c = __steps.item("evaluateCounter"); c.paints = map.paintCount; contestantsTable.selection.selectionChanged.connect(function() { var n = 0; contestantsTable.selection.forEach(function() { n++; }); if (n > 0) c.selections++; })
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js console.log("selections " + __steps.item("evaluateCounter").selections + ", map paints " + (map.paintCount - __steps.item("evaluateCounter").paints))
+expect __steps.item("evaluateCounter").selections === 0
+expect map.paintCount - __steps.item("evaluateCounter").paints <= 1
+expect contestantsListModel.get(0).scorePoints === 2472 && contestantsListModel.get(0).tgScoreSum === 572
+expect contestantsListModel.get(1).scorePoints === 2472 && contestantsListModel.get(2).scorePoints === 2472
+expect file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/Third crew.png"))
+expect file_reader.file_exists(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/" + F.getContestantResultFileName("Third crew", contestantsListModel.get(2).category) + ".html"))
+expect String(file_reader.read(Qt.resolvedUrl(pathConfiguration.resultsFolder + "/results.csv"))).indexOf("Third crew") >= 0

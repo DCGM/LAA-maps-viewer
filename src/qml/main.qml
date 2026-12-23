@@ -8,6 +8,7 @@ import "functions.js" as F
 import "geom.js" as G
 import "csv.js" as CSVJS
 import "md5.js" as MD5
+import "scoring.js" as Scoring
 import "./components"
 
 ApplicationWindow {
@@ -22,6 +23,7 @@ ApplicationWindow {
     property variant tracks;
     property variant trItem;
     property variant ctnt;
+    property bool allCrewsScored: false // by Evaluate all: results.csv is written also without a selected crew
 
     property variant tracksVbtTimes;
     property variant tracksPrepTimes;
@@ -1095,19 +1097,7 @@ ApplicationWindow {
 
                     var contestant = contestantsListModel.get(row);
 
-                    // create contestant html file
-                    results_creator.createContestantResultsHTML((pathConfiguration.resultsFolder + "/" + F.getContestantResultFileName(contestant.name, contestant.category)),
-                                                                JSON.stringify(contestant),
-                                                                pathConfiguration.competitionName,
-                                                                pathConfiguration.getCompetitionTypeString(parseInt(pathConfiguration.competitionType)),
-                                                                pathConfiguration.competitionDirector,
-                                                                pathConfiguration.competitionDirectorAvatar,
-                                                                pathConfiguration.competitionArbitr,
-                                                                pathConfiguration.competitionArbitrAvatar,
-                                                                pathConfiguration.competitionDate,
-                                                                pathConfiguration.competitionRound,
-                                                                pathConfiguration.competitionGroupName,
-                                                                applicationWindow.utc_offset_sec);
+                    createContestantResults(row);
 
                     // open results
                     if (showOnFinished) {
@@ -1585,7 +1575,12 @@ ApplicationWindow {
                     anchors.topMargin: 30
                     font.pixelSize: 15
                     visible: busyIndicator.visible
-                    text: mText
+                    //% "Computing score: crew %1 of %2"
+                    text: (evaluateTimer.running && evaluateTimer.phase === "score")
+                          ? qsTrId("computing-status-progress")
+                                .arg(Math.min(evaluateTimer.row + 1, contestantsListModel.count))
+                                .arg(contestantsListModel.count)
+                          : mText
 
                     property string mText: "";
 
@@ -1668,10 +1663,8 @@ ApplicationWindow {
                 selectedPoints: resultsDetailComponent.currentSelectedPositionsListAlias
 
                 onTpiComputedData: (tpi, polys) => {
-                    if (!updateContestantMenu.menuVisible && !resultsDetailComponent.visible && !resultsExporterTimer.running) {
-                        //computeScore(tpi, polys)
-                        computingTimer.tpi = tpi;
-                        computingTimer.polys = polys;
+                    if (!updateContestantMenu.menuVisible && !resultsDetailComponent.visible && !resultsExporterTimer.running
+                            && !evaluateTimer.running) {
                         computingTimer.filterCupCategory = map.filterCupCategory;
                         computingTimer.filterCupData = map.filterCupData;
 
@@ -1886,6 +1879,15 @@ ApplicationWindow {
     }
 
 
+    // the log of the crew that Evaluate all scores or draws; not shown
+    IgcFile {
+        id: igcEvaluate
+        property var fixes: []
+        onCountChanged: {
+            fixes = getFixes();
+        }
+    }
+
     IgcFile {
         id: igc
         // all fixes, read once per load: get() of each fix on every paint was slow
@@ -1903,6 +1905,7 @@ ApplicationWindow {
         width: 750;
         height: 530;
         visible: false;
+        property int crewRow: -1 // Evaluate all: the row of the picture with igcEvaluate; -1: the selected crew
         onVisibleChanged: {
             if (visible) {
                 printMap.requestUpdate();
@@ -1924,7 +1927,7 @@ ApplicationWindow {
             width: parent.width;
             height: parent.height;
 
-            gpsModel: igc;
+            gpsModel: (printMapWindow.crewRow < 0) ? igc : igcEvaluate;
             polygonCache: map.polygonCache
 
             onImageReady: {
@@ -1933,8 +1936,10 @@ ApplicationWindow {
                     return;
                 }
 
-                var current = -1;
-                contestantsTable.selection.forEach( function(rowIndex) { current = rowIndex; } )
+                var current = printMapWindow.crewRow;
+                if (current < 0) {
+                    contestantsTable.selection.forEach( function(rowIndex) { current = rowIndex; } )
+                }
                 if (current < 0) {
                     printMapWindow.visible = false;
                     return;
@@ -3608,7 +3613,26 @@ ApplicationWindow {
         return (contestant.score !== undefined) && (contestant.score !== "") && file_reader.file_exists(imagePath);
     }
 
-    function computeScore(tpiData, polys) {
+    // create contestant html file
+    function createContestantResults(row) {
+        var contestant = contestantsListModel.get(row);
+        var fileName = F.getContestantResultFileName(contestant.name, contestant.category);
+        var competitionType = pathConfiguration.getCompetitionTypeString(parseInt(pathConfiguration.competitionType));
+        results_creator.createContestantResultsHTML(pathConfiguration.resultsFolder + "/" + fileName,
+                                                    JSON.stringify(contestant),
+                                                    pathConfiguration.competitionName,
+                                                    competitionType,
+                                                    pathConfiguration.competitionDirector,
+                                                    pathConfiguration.competitionDirectorAvatar,
+                                                    pathConfiguration.competitionArbitr,
+                                                    pathConfiguration.competitionArbitrAvatar,
+                                                    pathConfiguration.competitionDate,
+                                                    pathConfiguration.competitionRound,
+                                                    pathConfiguration.competitionGroupName,
+                                                    applicationWindow.utc_offset_sec);
+    }
+
+    function computeScore() {
 
         console.log("computing score")
 
@@ -3635,11 +3659,29 @@ ApplicationWindow {
         }
 
 
-        if (tpiData.length > 0) {
+        var scored = evaluateCrew(current, igc);
+        if (scored.gates > 0) {
             printMapWindow.makeImage();
         } else {
             console.log("tpiData.length <= 0")
         }
+        recalculateScoresTo1000();
+
+        // save changes to CSV
+        writeAllRequest();
+
+        // gen new results sheet
+        genResultsDetailTimer.showOnFinished = false;   // dont open results automatically
+        genResultsDetailTimer.running = true;
+    }
+
+    // Scores the crew of this row from its log in igcFile (an IgcFile, may be empty), the track, the crew settings and
+    // the manual values; the map is not used. Sets the results on the row; returns the score string, the points and
+    // the number of gates.
+    function evaluateCrew(row, igcFile) {
+        var contestant = contestantsListModel.get(row);
+        var current = row;
+        var categoryIndex = -1;
 
         trItem = [];
 
@@ -3650,12 +3692,20 @@ ApplicationWindow {
 
                 if (tracks.tracks[t].name === contestant.category) {
                     trItem = tracks.tracks[t]
+                    categoryIndex = t;
                 }
             }
         }
+        var track = { "tpinfos": [], "sectorCache": [], "polys": [] };
+        if (categoryIndex >= 0) {
+            track = Scoring.buildTpInfos(tracks, categoryIndex);
+        }
+        var tpiData = track.tpinfos;
+        var polys = track.polys;
 
         // load manual values into list models - used when compute score
-        loadStringIntoListModel(wptNewScoreListManualValuesCache, (contestant.prevResultsWPT !== undefined) ? ctnt.prevResultsWPT : '', "; ");
+        loadStringIntoListModel(wptNewScoreListManualValuesCache,
+                                (contestant.prevResultsWPT !== undefined) ? contestant.prevResultsWPT : '', "; ");
         loadStringIntoListModel(speedSectionsScoreListManualValuesCache, contestant.prevResultsSpeedSec, "; ");
         loadStringIntoListModel(spaceSectionsScoreListManualValuesCache, contestant.prevResultsSpaceSec, "; ");
         loadStringIntoListModel(altSectionsScoreListManualValuesCache, contestant.prevResultsAltSec, "; ");
@@ -3683,7 +3733,7 @@ ApplicationWindow {
         var circling_results = [];
 
         var distance_cumul = 0;
-        var sectorCache =  map.sectorCache;
+        var sectorCache = track.sectorCache;
 
 
         for (j = 0; j < tpiData.length; j++) {
@@ -3815,13 +3865,13 @@ ApplicationWindow {
 
         console.log(contestant.name + " " + contestant.startTime)
 
-        if (igc.count > 0) {
+        if (igcFile.count > 0) {
 
             // each value of a fix is converted once: the loop runs for thousands of fixes
-            var fixes = igc.fixes;
+            var fixes = igcFile.fixes;
             igcnext = fixes[0];
             var next_seconds = F.timeToUnix(igcnext.time);
-            for (i = 1; i < igc.count; i++) {
+            for (i = 1; i < igcFile.count; i++) {
                 igcthis = igcnext
                 igcnext = fixes[i];
                 var this_seconds = next_seconds;
@@ -3846,7 +3896,7 @@ ApplicationWindow {
                         continue;
                     }
 
-                    var distance = igc.getDistanceTo(ti.lat, ti.lon, igcnext.lat, igcnext.lon);
+                    var distance = igcFile.getDistanceTo(ti.lat, ti.lon, igcnext.lat, igcnext.lon);
                     if (distance > (ti.radius + 500)) {
                         continue;
                     }
@@ -3867,7 +3917,7 @@ ApplicationWindow {
 
                         var angle_low = ti.angle + 180;
                         var angle_high = angle_low + 180;
-                        var flight_angle = igc.getBearingTo(this_lat, this_lon, next_lat, next_lon)
+                        var flight_angle = igcFile.getBearingTo(this_lat, this_lon, next_lat, next_lon)
                         var flight_angle2 = flight_angle + 360;
 
                         var angle_ok = (((angle_low < flight_angle) && (flight_angle < angle_high)) || ((angle_low < flight_angle2) && (flight_angle2 < angle_high)))
@@ -3984,7 +4034,7 @@ ApplicationWindow {
                                         }
 
                                         var proj = G.projectionPointToLineLatLon(point.lat, point.lon, prevPoint.lat, prevPoint.lon, this_lat, this_lon)
-                                        var distance = igc.getDistanceTo(proj[0], proj[1], this_lat, this_lon);
+                                        var distance = igcFile.getDistanceTo(proj[0], proj[1], this_lat, this_lon);
 
                                         mindistance = Math.min(distance, mindistance);
                                         prevPoint = point;
@@ -4115,7 +4165,7 @@ ApplicationWindow {
             //        entry_point_time = mainViewMenuClipIgc.checked ? entry_point_time : 0;
             //        exit_point_time = mainViewMenuClipIgc.checked  ? entry_point_time : 86400;
             //        circling_results = self_intersetion_calculate(entry_point_time, exit_point_time); // very slow implementation
-            circling_results = self_intersetion_calculate2(entry_point_time, exit_point_time);
+            circling_results = self_intersetion_calculate2(igcFile, entry_point_time, exit_point_time);
 
             console.timeEnd("self intersection")
         }
@@ -4441,7 +4491,6 @@ ApplicationWindow {
         var score = getTotalScore(current);
 
         contestantsListModel.setProperty(current, "scorePoints", score);
-        recalculateScoresTo1000();
 
         // save current results property
         contestantsListModel.setProperty(current, "prevResultsSpeed", contestant.speed);
@@ -4453,42 +4502,35 @@ ApplicationWindow {
         // set current values as prev results - used as cache when recomputing score
         saveCurrentResultValues(current, contestant);
 
-        // save changes to CSV
-        writeAllRequest();
-
-        // gen new results sheet
-        genResultsDetailTimer.showOnFinished = false;   // dont open results automatically
-        genResultsDetailTimer.running = true;
-
         console.timeEnd("computeScore")
-        return str;
+        return { "gates": tpiData.length, "score": str, "scorePoints": score };
     }
 
-    function self_intersetion_calculate2(entry_point_time, exit_point_time) {
+    function self_intersetion_calculate2(igcFile, entry_point_time, exit_point_time) {
 
         var circling_results = [];
-        if (igc.count > 60) {
+        if (igcFile.count > 60) {
             var i = 0, j = 0, k = 0, l = 0;
             var igck1, igck2, igcl1, igcl2;
             var STEP = 10; // 10 seconds
             var STEP_DISTANCE = STEP*60; // STEP*60m/s (216 km/h)
             var distance = 100000;
 
-            var igci = igc.get(0)
+            var igci = igcFile.get(0)
             var igci_time = F.timeToUnix(igci.time);
             var entry_point_fix = (entry_point_time > igci_time) ? (entry_point_time - igci_time) : 0;
             var exit_point_fix = entry_point_fix + (exit_point_time - entry_point_time);
-            var last_fix = igc.count - 60; // avoid check of minute after landing
+            var last_fix = igcFile.count - 60; // avoid check of minute after landing
             last_fix = (exit_point_fix < last_fix) ? exit_point_fix : last_fix;
 
 
             for (i = entry_point_fix; i < last_fix; i+= STEP) {
-                var igcnext = igc.get(i);
+                var igcnext = igcFile.get(i);
 
                 for (j = i; j < last_fix; j+= STEP) {
-                    var igc2next = igc.get(j);
+                    var igc2next = igcFile.get(j);
 
-                    distance = igc.getDistanceTo(igcnext.lat, igcnext.lon, igc2next.lat, igc2next.lon);
+                    distance = igcFile.getDistanceTo(igcnext.lat, igcnext.lon, igc2next.lat, igc2next.lon);
                     if (distance > STEP_DISTANCE) {
                         continue;
                     }
@@ -4497,18 +4539,18 @@ ApplicationWindow {
                     var k_last = ((i + STEP) < last_fix) ? (i + STEP) : last_fix
                     var l_first = ((j - STEP) > 0) ? j - STEP : 0;
                     var l_last = ((j + STEP) < last_fix) ? (j + STEP) : last_fix
-                    igck2 = igc.get(k_first);
+                    igck2 = igcFile.get(k_first);
 
                     for (k = k_first+1;  k < k_last; k++) {
                         igck1 = igck2;
-                        igck2 = igc.get(k);
+                        igck2 = igcFile.get(k);
 
-                        igcl2 = igc.get(l_first);
+                        igcl2 = igcFile.get(l_first);
                         for (l = l_first; l < l_last; l++) {
                             igcl1 = igcl2;
-                            igcl2 = igc.get(l)
+                            igcl2 = igcFile.get(l)
 
-                            distance = igc.getDistanceTo(igck1.lat, igck1.lon, igcl1.lat, igcl1.lon);
+                            distance = igcFile.getDistanceTo(igck1.lat, igck1.lon, igcl1.lat, igcl1.lon);
                             if (distance > 150) {
                                 continue;
                             }
@@ -4655,7 +4697,7 @@ ApplicationWindow {
     function writeScoreManulaValToCSV() {
         console.log("writeScoreManulaValToCSV()");
 
-        if (contestantsTable.currentRow < 0)
+        if (contestantsTable.currentRow < 0 && !allCrewsScored)
             return;
 
         //header - from office
@@ -5336,7 +5378,31 @@ ApplicationWindow {
         for (var i = 0; i < contestantsListModel.count; i++) {
             contestantsListModel.setProperty(i, "score", "");
         }
+        evaluateTimer.phase = "score";
+        evaluateTimer.row = 0;
+        evaluateTimer.category = -1;
         evaluateTimer.running = true;
+    }
+
+    // loads the log of the crew of this row as the crew selection does (clipped), or clears igcFile
+    function loadCrewLog(row, igcFile) {
+        var contestant = contestantsListModel.get(row);
+        var filePath = pathConfiguration.igcDirectory + "/" + contestant.filename;
+        if (file_reader.file_exists(Qt.resolvedUrl(filePath))) {
+            igcFile.load(file_reader.toLocal(Qt.resolvedUrl(filePath)), F.logStartTime(contestant.startTime), true);
+        } else {
+            igcFile.clear();
+        }
+    }
+
+    // index of the category in the track, -1 if it is not there
+    function trackCategoryIndex(category) {
+        for (var t = 0; t < tracks.tracks.length; t++) {
+            if (tracks.tracks[t].name === category) {
+                return t;
+            }
+        }
+        return -1;
     }
 
     function compareBy21thColumn(a, b) {
@@ -5423,8 +5489,6 @@ ApplicationWindow {
         repeat: false;
         running: false;
 
-        property variant tpi;
-        property variant polys;
         property int filterCupCategory;
         property int filterCupData;
         property bool nothingToScore: false
@@ -5435,7 +5499,7 @@ ApplicationWindow {
                 map.requestUpdate();
                 return;
             }
-            computeScore(tpi, polys);
+            computeScore();
             writeAllRequest();
             running = false;
         }
@@ -5537,6 +5601,7 @@ ApplicationWindow {
                 }
 
                 contestantsListModel.clear(); // avoid damaging of model by clearing list of classes
+                allCrewsScored = false;
 
                 // clear contestant in categories counters
                 var trackFileTracks = undefined;
@@ -5678,59 +5743,84 @@ ApplicationWindow {
     }
 
 
+    // Evaluate all without selecting the crews. Phase "score": every crew is scored from its log in igcEvaluate.
+    // Phase "pictures": per category the map paints the gates once, then the picture of each crew of the category.
+    // Phase "pages": the page of each crew, then the results of all categories. One crew per step.
     Timer {
         id: evaluateTimer
-        // evaluate all via timer;
-        interval: 50;
+        interval: 1;
         repeat: true;
         running: false;
+        property string phase: "score"
+        property int row: 0
+        property int category: -1 // phase "pictures": the category painted on the map
+        property int paints: 0 // map.paintCount before the category was painted
+
         onTriggered: {
+            var count = contestantsListModel.count;
 
-            if (contestantsListModel.count <= 0) {
-                running = false;
+            if (phase === "score") {
+                if (row < count) {
+                    if (trackCategoryIndex(contestantsListModel.get(row).category) >= 0) {
+                        loadCrewLog(row, igcEvaluate);
+                        evaluateCrew(row, igcEvaluate);
+                    }
+                    row++;
+                    return;
+                }
+                recalculateScoresTo1000();
+                phase = "pictures";
+                category = -1;
+                row = count;
                 return;
             }
 
-            var current = -1;
-            contestantsTable.selection.forEach( function(rowIndex) { current = rowIndex; } )
-
-            // select first item of list
-            if (current < 0) {
-                current = 0
-                contestantsTable.positionViewAtRow(current, ListView.Visible);
-                contestantsTable.selection.clear();
-                contestantsTable.selection.select(current)
-                contestantsTable.currentRow = current;
+            if (phase === "pictures") {
+                if (printMapWindow.visible) { // the picture of the previous crew is not saved yet
+                    return;
+                }
+                if (category >= 0 && map.paintCount === paints) { // the gates of the category are not painted yet
+                    return;
+                }
+                while (row < count && contestantsListModel.get(row).category !== tracks.tracks[category].name) {
+                    row++;
+                }
+                if (row < count) {
+                    loadCrewLog(row, igcEvaluate);
+                    printMapWindow.crewRow = row;
+                    printMapWindow.makeImage();
+                    row++;
+                    return;
+                }
+                // the next category with gates
+                category++;
+                while (category < tracks.tracks.length && (tracks.tracks[category].conn === undefined
+                                                           || tracks.tracks[category].conn.length === 0)) {
+                    category++;
+                }
+                if (category < tracks.tracks.length) {
+                    paints = map.paintCount;
+                    map.filterCupCategory = category;
+                    map.filterCupData = 2;
+                    map.requestUpdate();
+                    row = 0;
+                    return;
+                }
+                printMapWindow.crewRow = -1;
+                phase = "pages";
+                row = 0;
                 return;
             }
 
-            var item = contestantsListModel.get(current);
-
-            var imagePath = Qt.resolvedUrl(pathConfiguration.resultsFolder+"/"+F.fileName(item.fullName)+".png");
-
-            // a category that is not in the track gets no score and no picture: do not wait for them
-            var inTrack = false;
-            for (var t = 0; t < tracks.tracks.length; t++) {
-                if (tracks.tracks[t].name === item.category) {
-                    inTrack = true;
-                }
+            if (row < count) {
+                createContestantResults(row);
+                row++;
+                return;
             }
-
-            if (!inTrack || ((item.score !== "") && file_reader.file_exists(imagePath))) { // already computed
-                if (current + 1 == contestantsListModel.count) { // finsihed
-                    running = false;
-
-                    regenerateResultsFile(); // toto tu musi byt, pri tom generovani se asi neco nesyncne a pak se vysedku generuji z prazdneho listmodelu
-
-                } else { // go to next
-                    console.log("selecting: row[" + (current+1) + "]: " + item.fullName )
-                    contestantsTable.positionViewAtRow(current+1, ListView.Visible);
-                    contestantsTable.selection.clear();
-                    contestantsTable.selection.select(current + 1)
-                    contestantsTable.currentRow = current + 1;
-
-                }
-            }
+            allCrewsScored = true;
+            generateContinuousResults();
+            writeAllNow();
+            running = false;
         }
     }
 
