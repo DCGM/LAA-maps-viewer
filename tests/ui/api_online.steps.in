@@ -1,0 +1,24 @@
+# Settings, Online: choose the round from the test server (tests/apiserver/, fixture apiserver); OK loads its crews
+# and the competition details of the server.
+js config.set("api_base_url", "http://127.0.0.1:" + String(file_reader.read("file://@API_WORK_DIR@/port")).trim())
+js config.set("api_key", "referee-key")
+js file_reader.write("file://@DATA_DIR@/posadky.csv", "")
+mouse click (function() { var b = menuToolBar.itemAt(0); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor menuToolBar.menuAt(0).opened
+mouse click (function() { var it = menuToolBar.menuAt(0).itemAt(0); var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; })()
+waitfor pathConfiguration.visible && pathConfiguration.base_url.indexOf("http://127.0.0.1:") === 0
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (String(o).indexOf("RadioButton") === 0 && o.text === "Online" && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, 10, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+waitfor selectCompetitionOnlineDialog.visible && !selectCompetitionOnlineDialog.exportResultsMode
+waitfor (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } return find(selectCompetitionOnlineDialog.contentItem); })().model.count === 2 10000
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(selectCompetitionOnlineDialog.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, selectCompetitionOnlineDialog]; })()
+waitfor !selectCompetitionOnlineDialog.visible && pathConfiguration.contestantsDownloadedString !== "" 10000
+expect pathConfiguration.getEnviromentTabCompName() === "Test round"
+shotwindow online-settings pathConfiguration
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "OK" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+waitfor !pathConfiguration.visible
+waitfor contestantsListModel.count === 1 && !workingTimer.running 30000
+js console.log("online: " + pathConfiguration.selectedCompetition + " / " + pathConfiguration.competitionName + " / " + pathConfiguration.competitionDirector + " / " + pathConfiguration.competitionDate + " / " + pathConfiguration.competitionRound + " / " + pathConfiguration.competitionGroupName)
+expect pathConfiguration.selectedCompetition === "Test round" && pathConfiguration.competitionName === "Test round"
+expect pathConfiguration.competitionDate === "2026-05-23" && pathConfiguration.competitionDirector.indexOf("Director") !== -1
+expect String(file_reader.read("file://@DATA_DIR@/posadky.csv")).indexOf("\"Crew 1\";\"C-RAL1\";\"Crew 1_C-RAL1\";\"07:05:00\";\"crew-1.igc\";\"126\"") === 0
+expect contestantsListModel.get(0).name === "Crew 1" && contestantsListModel.get(0).aircraft_registration === "OK AAA 01"
