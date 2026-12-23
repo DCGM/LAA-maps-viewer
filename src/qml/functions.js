@@ -9,6 +9,9 @@ var alt_hysteresis = 20; // meters
 var gateScoreNumberKeys = ["tg_category_time_tolerance", "tg_category_max_score", "tg_category_penalty",
                            "tp_category_max_score", "sg_category_max_score", "category_alt_penalty"];
 
+// manual values the crew table can edit (menu Window > Manual values in the crew table)
+var manualValueRoles = ["markersOk", "markersNok", "markersFalse", "photosOk", "photosNok", "photosFalse", "landingScore"];
+
 function parseGateScore(text) {
     var gate = JSON.parse(text);
     for (var i = 0; i < gateScoreNumberKeys.length; i++) {

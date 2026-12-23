@@ -502,6 +502,17 @@ ApplicationWindow {
             }
 
             Action {
+                id: mainViewMenuManualColumns
+                //% "&Manual values in the crew table"
+                text: qsTrId("main-view-menu-manual-columns")
+                checkable: true;
+
+                onTriggered: {
+                    config.set("v2_mainViewMenuManualColumns_checked", checked ? "yes" : "no");
+                }
+            }
+
+            Action {
                 id: mainViewMenuAltChart
                 //% "&Altitude profile"
                 text: qsTrId("main-view-menu-altchart")
@@ -971,10 +982,27 @@ ApplicationWindow {
 
             }
 
+            // a manual value typed into the crew table: score it as the results dialog does
+            if (F.manualValueRoles.indexOf(role) !== -1) {
+
+                trItem = [];
+                if (tracks !== undefined && tracks.tracks !== undefined) {
+                    for (var tt = 0; tt < tracks.tracks.length; tt++) {
+                        if (tracks.tracks[tt].name === contestant.category) {
+                            trItem = tracks.tracks[tt]
+                        }
+                    }
+                }
+                recalculateContestnatManualScoreValues(row);
+                saveCurrentResultValues(row, contestantsListModel.get(row));
+                contestantsListModel.setProperty(row, "scorePoints", getTotalScore(row));
+                recalculateScoresTo1000();
+            }
+
             if (role === "startTime") sortListModelByStartTime();
 
-            // select row
-            if (prevRow === row) {
+            // select row; a manual value doesn't move the row, and a new selection would score the crew again
+            if (prevRow === row && F.manualValueRoles.indexOf(role) === -1) {
 
                 contestantsTable.selection.clear();
 
@@ -1218,6 +1246,56 @@ ApplicationWindow {
                     //% "Contestant"
                     title: qsTrId("filelist-table-contestants")
                     role: "name"
+                }
+                // the manual values of the other referees, typed in from their sheets
+                TableColumn {
+                    //% "Mark. OK"
+                    title: qsTrId("filelist-table-markersOk")
+                    role: "markersOk"
+                    width: 85
+                    visible: mainViewMenuManualColumns.checked
+                }
+                TableColumn {
+                    //% "Mark. wrong"
+                    title: qsTrId("filelist-table-markersNok")
+                    role: "markersNok"
+                    width: 85
+                    visible: mainViewMenuManualColumns.checked
+                }
+                TableColumn {
+                    //% "Mark. false"
+                    title: qsTrId("filelist-table-markersFalse")
+                    role: "markersFalse"
+                    width: 85
+                    visible: mainViewMenuManualColumns.checked
+                }
+                TableColumn {
+                    //% "Photo OK"
+                    title: qsTrId("filelist-table-photosOk")
+                    role: "photosOk"
+                    width: 85
+                    visible: mainViewMenuManualColumns.checked
+                }
+                TableColumn {
+                    //% "Photo wrong"
+                    title: qsTrId("filelist-table-photosNok")
+                    role: "photosNok"
+                    width: 85
+                    visible: mainViewMenuManualColumns.checked
+                }
+                TableColumn {
+                    //% "Photo false"
+                    title: qsTrId("filelist-table-photosFalse")
+                    role: "photosFalse"
+                    width: 85
+                    visible: mainViewMenuManualColumns.checked
+                }
+                TableColumn {
+                    //% "Landing"
+                    title: qsTrId("filelist-table-landingScore")
+                    role: "landingScore"
+                    width: 85
+                    visible: mainViewMenuManualColumns.checked
                 }
                 TableColumn {
                     //% "File name"
@@ -5693,6 +5771,7 @@ ApplicationWindow {
             mainViewMenuAltChart.checked = config.get("v2_mainViewMenuAltChart_checked", "no") === "yes" ? true : false;
             //            mainViewMenuContinuousResults.checked = config.get("v2_mainViewMenuContinuousResults_checked", "no") === "yes" ? true : false;
             mainViewMenuTables.checked = config.get("v2_mainViewMenuTables_checked", "yes") === "yes" ? true : false;
+            mainViewMenuManualColumns.checked = config.get("v2_mainViewMenuManualColumns_checked", "no") === "yes";
 
             // map view settings
             setMapView(config.get("v2_mapTypeExclusive", "main-map-menu-local"));

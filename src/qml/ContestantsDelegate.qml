@@ -218,6 +218,16 @@ Item {
                         changeModel(styleData.row, styleData.role, parseInt(value))
                         break;
 
+                    case "markersOk":
+                    case "markersNok":
+                    case "markersFalse":
+                    case "photosOk":
+                    case "photosNok":
+                    case "photosFalse":
+                    case "landingScore":
+                        changeModel(styleData.row, styleData.role, parseInt(value, 10))
+                        break;
+
                     default:
                         changeModel(styleData.row, styleData.role, value)
                         break;
@@ -240,7 +250,39 @@ Item {
                 styleData.role !== "aircraftRegistration" &&
                 styleData.role !== "classOrder"
              ) //&& (styleData.selected)
-            ? (styleData.role === "speed" ? igcListSpeed : igcListStartTime ) : null
+            ? (styleData.role === "speed" ? igcListSpeed :
+               (F.manualValueRoles.indexOf(styleData.role) !== -1 ? manualValueInput : igcListStartTime)) : null
+
+        // markers, photos and landing points from the sheets of the other referees; the typed value replaces the old one
+        Component {
+            id: manualValueInput
+
+            NativeTextInput {
+                id: textinput
+                validator: IntValidator{bottom: 0; top: 9999;}
+                signal newValue(string value);
+
+                color: styleData.textColor
+                text: getTextForRole(styleData.row, styleData.role, styleData.value);
+
+                onActiveFocusChanged: {
+                    if (activeFocus) {
+                        selectAll();
+                    }
+                }
+
+                onAccepted: {
+                    newValue(text);
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: {
+                        textinput.forceActiveFocus()
+                    }
+                }
+            }
+        }
 
         Component {
             id: igcListSpeed

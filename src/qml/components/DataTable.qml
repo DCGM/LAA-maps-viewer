@@ -74,18 +74,33 @@ FocusScope {
         onItemsChanged: selectionChanged()
     }
 
-    Component.onCompleted: {
+    // all TableColumn children, also the hidden ones
+    property var allColumns: []
+
+    function updateColumns() {
         var found = [];
         var widths = [];
-        for (var i = 0; i < resources.length; i++) {
-            var object = resources[i];
-            if (object.isTableColumn === true) {
-                found.push(object);
-                widths.push(object.width);
+        for (var i = 0; i < allColumns.length; i++) {
+            if (allColumns[i].visible) {
+                found.push(allColumns[i]);
+                widths.push(allColumns[i].width);
             }
         }
         columns = found;
         columnWidths = widths;
+    }
+
+    Component.onCompleted: {
+        var found = [];
+        for (var i = 0; i < resources.length; i++) {
+            var object = resources[i];
+            if (object.isTableColumn === true) {
+                found.push(object);
+                object.visibleChanged.connect(updateColumns);
+            }
+        }
+        allColumns = found;
+        updateColumns();
     }
 
     Component {
