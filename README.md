@@ -115,6 +115,9 @@ on the server. It also sends the track file and the logger files, so upload afte
   folder you start the viewer from. Attach it to a bug report.
 - If all times are one hour off, check the **Date** in the settings.
 - If a crew has no gates, check its **Category** and its logger file.
+- **Stored results** warning: the stored photos, markers and landing points of these crews match no crew in the
+  list (by pilot ID, or by name for a crew added in the viewer), usually because the crew list changed. Fix the
+  crew list, or enter the values again; the old values stay in `results.csv~` until the next save.
 
 ## Video tutorials (older version)
 

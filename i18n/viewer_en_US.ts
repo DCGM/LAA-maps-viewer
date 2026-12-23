@@ -158,6 +158,14 @@
         <oldsource>File %1 not found.</oldsource>
         <translation>File %1 not found!</translation>
     </message>
+    <message id="unmatched-results-dialog-title">
+        <source>Stored results</source>
+        <translation>Stored results</translation>
+    </message>
+    <message id="unmatched-results-dialog-text">
+        <source>The stored results of these crews match no crew in the list (pilot ID or name): %1. Their photos, markers and landing points are not used. The old file stays in %2 until the next save.</source>
+        <translation>The stored results of these crews match no crew in the list (pilot ID or name): %1. Their photos, markers and landing points are not used. The old file stays in %2 until the next save.</translation>
+    </message>
     <message id="regen-res-message-dialog-title">
         <source>Regenerate results message title</source>
         <translation>Settings changed</translation>

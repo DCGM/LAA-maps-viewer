@@ -156,6 +156,14 @@
         <oldsource>File %1 not found.</oldsource>
         <translation>Soubor %1 nebyl nalezen!</translation>
     </message>
+    <message id="unmatched-results-dialog-title">
+        <source>Stored results</source>
+        <translation>Uložené výsledky</translation>
+    </message>
+    <message id="unmatched-results-dialog-text">
+        <source>The stored results of these crews match no crew in the list (pilot ID or name): %1. Their photos, markers and landing points are not used. The old file stays in %2 until the next save.</source>
+        <translation>Uložené výsledky těchto posádek neodpovídají žádné posádce v seznamu (ID pilota nebo jméno): %1. Jejich fotky, značky a body za přistání se nepoužijí. Starý soubor zůstane v %2 do dalšího uložení.</translation>
+    </message>
     <message id="regen-res-message-dialog-title">
         <source>Regenerate results message title</source>
         <translation>Změna nastavení</translation>
