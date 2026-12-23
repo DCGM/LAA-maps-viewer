@@ -420,19 +420,19 @@ ApplicationWindow {
 
                                 name = copilotName == "" ? pilotName : pilotName + " – " + copilotName;
 
-                                var line = "\"" + F.addSlashes(name)
-                                        +"\";\""+ F.addSlashes(item.category_name)
-                                        +"\";\""+ F.addSlashes(name + "_" + item.category_name)
-                                        +"\";\""+ F.addSlashes(item.starttime)
-                                        +"\";\""+ F.addSlashes(item.igc)
-                                        +"\";\""+ F.addSlashes(item.speed)
-                                        +"\";\""+ F.addSlashes(item.aircraft_type)
-                                        +"\";\""+ F.addSlashes(item.aircraft_registration)
-                                        +"\";\""+ F.addSlashes(item.id)
-                                        +"\";\""+ F.addSlashes(item.pilot)
-                                        +"\";\""+ F.addSlashes(item.copilot)
-                                        +"\";\""+ F.addSlashes(item.pilot_avatar_thumb)
-                                        +"\";\""+ F.addSlashes(item.copilot_avatar_thumb) + "\""
+                                var line = "\"" + F.csvEscape(name)
+                                        +"\";\""+ F.csvEscape(item.category_name)
+                                        +"\";\""+ F.csvEscape(name + "_" + item.category_name)
+                                        +"\";\""+ F.csvEscape(item.starttime)
+                                        +"\";\""+ F.csvEscape(item.igc)
+                                        +"\";\""+ F.csvEscape(item.speed)
+                                        +"\";\""+ F.csvEscape(item.aircraft_type)
+                                        +"\";\""+ F.csvEscape(item.aircraft_registration)
+                                        +"\";\""+ F.csvEscape(item.id)
+                                        +"\";\""+ F.csvEscape(item.pilot)
+                                        +"\";\""+ F.csvEscape(item.copilot)
+                                        +"\";\""+ F.csvEscape(item.pilot_avatar_thumb)
+                                        +"\";\""+ F.csvEscape(item.copilot_avatar_thumb) + "\""
 
                                 str += line + "\n";
                             }

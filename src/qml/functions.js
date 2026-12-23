@@ -42,8 +42,9 @@ function basename(path) {
     return String(path).replace(/.*\/|\.[^.]*$/g, '');
 }
 
-function addSlashes(input) {
-    return String(input).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+// a field of the CSV files: a quote is written twice
+function csvEscape(input) {
+    return String(input).replace(/"/g, '""');
 }
 
 function removeSlashes(input) {
