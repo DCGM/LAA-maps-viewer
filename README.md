@@ -93,6 +93,8 @@ delete the corrected one and press `Enter`.
 - **Map** menu: choose the map. For work without internet, use **Local** (`Ctrl+2`): tiles in `Maps/OSM` next to the program
   or in your home folder.
 - **Window > Zoom to track** (`Ctrl+0`): fits the track on the map.
+- The position button above the **+** and **-** buttons zooms in and centers the map on the airplane. With no GPS log
+  loaded, it fits the track.
 - **Window > Altitude profile** (`Ctrl+A`): shows the altitude of the crew under the map.
 - **Window > Clip GPS log**: hides the part of the log earlier than five minutes before the start time. The
   evaluation always uses the clipped log.

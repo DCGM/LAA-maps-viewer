@@ -142,6 +142,7 @@ add_ui_test(summary_gates)
 add_ui_test(unmatched_results)
 add_ui_test(section_tabs)
 add_ui_test(manual_columns)
+add_ui_test(center_button)
 add_ui_test(screenshots)
 
 

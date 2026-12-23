@@ -1,0 +1,9 @@
+# The map button with the "my position" icon zooms in and centers the map on the airplane.
+js contestantsTable.selection.clear(); contestantsTable.currentRow = -1
+mouse click (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor igc.count > 100 && !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js map.currentPositionIndex = Math.floor(igc.count / 2)
+js map.setZoomLevel(9)
+mouse click (function() { var b = __steps.item("centerButton"); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y]; })()
+waitfor map.zoomLevel === 14 5000
+expect Math.abs(map.latitude - map.currentPositionLat) < 0.0001 && Math.abs(map.longitude - map.currentPositionLon) < 0.0001
