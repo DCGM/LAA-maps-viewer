@@ -114,6 +114,7 @@ Item {
         Component {
             id: contestantClassifyComboComponent
             ComboBox {
+                id: crewClassifyCombo
                 width: loaderCombobox.parent.width - 10;
 
                 signal categorySelected(string newVal);
@@ -122,6 +123,16 @@ Item {
 
                 model: scoreListClassifyListModel
                 textRole: "classify"
+                // the list of the popup is made when it opens, not for every row of the table
+                popup.contentItem: ListView {
+                    clip: true
+                    implicitHeight: contentHeight
+                    model: crewClassifyCombo.popup.visible ? crewClassifyCombo.delegateModel : null
+                    currentIndex: crewClassifyCombo.highlightedIndex
+                    highlightRangeMode: ListView.ApplyRange
+                    highlightMoveDuration: 0
+                    ScrollBar.vertical: ScrollBar {}
+                }
                 currentIndex: styleData.value === -1 ? 0 : styleData.value
 
                 // only a choice of the user: a new or reused row must not write its value
@@ -134,6 +145,7 @@ Item {
         Component {
             id: contestantCattegoryComboComponent
             ComboBox {
+                id: crewCategoryCombo
                 width: loaderCombobox.parent.width - 10;
 
                 signal categorySelected(string newVal);
@@ -144,6 +156,16 @@ Item {
                 model: competitionClassModel
                 textRole: "text"
                 currentIndex: getClassIndex(styleData.value);
+                // the list of the popup is made when it opens, not for every row of the table
+                popup.contentItem: ListView {
+                    clip: true
+                    implicitHeight: contentHeight
+                    model: crewCategoryCombo.popup.visible ? crewCategoryCombo.delegateModel : null
+                    currentIndex: crewCategoryCombo.highlightedIndex
+                    highlightRangeMode: ListView.ApplyRange
+                    highlightMoveDuration: 0
+                    ScrollBar.vertical: ScrollBar {}
+                }
 
                 property int prevIndex: -1
 

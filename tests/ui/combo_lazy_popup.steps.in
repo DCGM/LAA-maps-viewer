@@ -1,0 +1,22 @@
+# The Category and Classified combos of the crew table make the list of their popup only when it opens (task 80):
+# a list item for every category in every row made the crew table and the crew detail slow to open.
+js Qt.createQmlObject('import QtQuick; Item { objectName: "comboFinder"; width: 1; height: 1; function combos() { var r = []; (function f(o) { if (o.popup !== undefined && o.delegateModel !== undefined) r.push(o); var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(contestantsTable); return r; } function listItems() { var n = 0; var c = combos(); for (var i = 0; i < c.length; i++) n += c[i].popup.contentItem.count; return n; } }', applicationWindow.contentItem)
+expect __steps.item("comboFinder").combos().length === 2
+js console.log("popup list items: " + __steps.item("comboFinder").listItems())
+expect __steps.item("comboFinder").listItems() === 0
+# the crew detail and its tabs do not make them either
+mouse dclick (function() { var p = contestantsTable.mapToItem(null, 60, contestantsTable.headerHeight + 15); return [p.x, p.y]; })()
+waitfor resultsDetailComponent.visible
+js __steps.item("tabView").currentIndex = 2
+wait 500
+js resultsDetailComponent.visible = false
+waitfor !resultsDetailComponent.visible
+expect __steps.item("comboFinder").listItems() === 0
+# an open popup lists all categories, and a click on one chooses it
+mouse click (function() { var c = __steps.item("comboFinder").combos().filter(function(o) { return o.model === competitionClassModel; })[0]; var p = c.mapToItem(null, c.width / 2, c.height / 2); return [p.x, p.y]; })()
+waitfor __steps.item("comboFinder").combos().filter(function(o) { return o.model === competitionClassModel; })[0].popup.opened
+expect __steps.item("comboFinder").combos().filter(function(o) { return o.model === competitionClassModel; })[0].popup.contentItem.count === competitionClassModel.count
+shot combo-lazy-popup-open
+mouse click (function() { var c = __steps.item("comboFinder").combos().filter(function(o) { return o.model === competitionClassModel; })[0]; var it = c.popup.contentItem.itemAtIndex(competitionClassModel.categoryToIndex("C-RAL1")); var p = it.mapToItem(null, it.width / 2, it.height / 2); return [p.x, p.y]; })()
+waitfor !__steps.item("comboFinder").combos().filter(function(o) { return o.model === competitionClassModel; })[0].popup.visible
+expect contestantsListModel.get(0).category === "C-RAL1" && contestantsListModel.get(0).scorePoints === 2472
