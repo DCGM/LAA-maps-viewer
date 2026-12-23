@@ -1,0 +1,18 @@
+# The competition list (test server, tests/apiserver/): moving in the list and Cancel keep the selected competition;
+# Ok takes the competition of the current row.
+js pathConfiguration.base_url = "http://127.0.0.1:" + String(file_reader.read("file://@API_WORK_DIR@/port")).trim()
+js config.set("api_key", "referee-key"); selectCompetitionOnlineDialog.selectedCompetition = "Published round"; selectCompetitionOnlineDialog.selectedCompetitionId = 102; selectCompetitionOnlineDialog.show()
+waitfor (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var t = find(selectCompetitionOnlineDialog.contentItem); return t.model.count === 2 && t.currentRow === 1; })() 10000
+js (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } find(selectCompetitionOnlineDialog.contentItem).currentRow = 0; })()
+expect selectCompetitionOnlineDialog.selectedCompetitionId === 102
+mouse click (function() { var w = selectCompetitionOnlineDialog; function find(o) { if (o.text === "Cancel" && o.clicked !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var b = find(w.contentItem); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y, w]; })()
+waitfor !selectCompetitionOnlineDialog.visible
+expect selectCompetitionOnlineDialog.selectedCompetitionId === 102 && selectCompetitionOnlineDialog.selectedCompetition === "Published round"
+
+js selectCompetitionOnlineDialog.show()
+waitfor (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var t = find(selectCompetitionOnlineDialog.contentItem); return t.model.count === 2 && t.currentRow === 1; })() 10000
+js (function() { function find(o) { if (o.positionViewAtRow !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } find(selectCompetitionOnlineDialog.contentItem).currentRow = 0; })()
+js pathConfiguration.contestantsDownloadedString = ""
+mouse click (function() { var w = selectCompetitionOnlineDialog; function find(o) { if (o.highlighted === true && o.clicked !== undefined) return o; for (var i = 0; i < o.children.length; i++) { var r = find(o.children[i]); if (r) return r; } return null; } var b = find(w.contentItem); var p = b.mapToItem(null, b.width / 2, b.height / 2); return [p.x, p.y, w]; })()
+waitfor pathConfiguration.contestantsDownloadedString !== "" 10000
+expect selectCompetitionOnlineDialog.selectedCompetitionId === 101 && selectCompetitionOnlineDialog.selectedCompetition === "Test round"
