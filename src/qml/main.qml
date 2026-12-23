@@ -3717,15 +3717,15 @@ ApplicationWindow {
             }
             if (section_alt_start) {
                 section_alt_start_tid = ti.tid;
-                section_alt_threshold_max = ti.alt_max;
-                section_alt_threshold_min = ti.alt_min;
+                section_alt_threshold_max = Number(ti.alt_max); // text in some files
+                section_alt_threshold_min = Number(ti.alt_min);
                 startPointName = ti.name;
             }
             if (section_space_start) {
                 section_space_start_tid = ti.tid;
                 section_space_threshold = ti.radius;
-                section_space_alt_threshold_max = ti.alt_max;
-                section_space_alt_threshold_min = ti.alt_min;
+                section_space_alt_threshold_max = Number(ti.alt_max);
+                section_space_alt_threshold_min = Number(ti.alt_min);
                 startPointName = ti.name;
             }
 

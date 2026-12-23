@@ -1,0 +1,11 @@
+
+# An altitude section from the 2nd to the last gate with the category minimum. Some track files have the category
+# values as text: "640" counts the entries below the minimum as 640 does.
+js var t = tracks.tracks[0]; var a = t.conn[1]; var b = t.conn[t.conn.length - 1]; a.flags = ((a.flags >= 0) ? a.flags : t.default_flags) | 512; b.flags = ((b.flags >= 0) ? b.flags : t.default_flags) | 1024; a.alt_min = -1; a.alt_max = -1; t.default_alt_min = 640; t.default_alt_max = 8000
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js console.log("altitude section, number: " + contestantsListModel.get(0).altitudeSectionsScoreDetails); __steps.numberEntries = JSON.parse(contestantsListModel.get(0).altitudeSectionsScoreDetails.split("; ")[0]).altMinEntriesCount; if (!(__steps.numberEntries > 1)) throw new Error("entries below: " + __steps.numberEntries)
+js tracks.tracks[0].default_alt_min = "640"; tracks.tracks[0].default_alt_max = "8000"
+js evaluate_all_data()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+js console.log("altitude section, text: " + contestantsListModel.get(0).altitudeSectionsScoreDetails); var n = JSON.parse(contestantsListModel.get(0).altitudeSectionsScoreDetails.split("; ")[0]).altMinEntriesCount; if (n !== __steps.numberEntries) throw new Error("entries below with text values: " + n + ", with numbers: " + __steps.numberEntries)
