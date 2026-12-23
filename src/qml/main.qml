@@ -2541,16 +2541,16 @@ ApplicationWindow {
 
                     currentContestantsLocalCopy.remove(i); // remove ct from current list model
                 }
-
-                data.shift();                   // remove first item
             }
+
+            data.shift();                   // remove first item
         }
 
         // these crews exists only in current listmodel
-        for (var i = 0; i < currentContestantsLocalCopy.count; i++) {
+        while (currentContestantsLocalCopy.count > 0) {
 
-            addedContestants.append(currentContestantsLocalCopy.get(i));
-            currentContestantsLocalCopy.remove(i); // remove ct from current list model
+            addedContestants.append(currentContestantsLocalCopy.get(0));
+            currentContestantsLocalCopy.remove(0); // remove ct from current list model
         }
     }
 

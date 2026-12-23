@@ -1,0 +1,16 @@
+
+
+# Refresh of the crews: crews that exist only locally stay.
+js var c = createBlankUserObject(); c.name = "Local A"; c.crew_id = "101"; c.pilot_id = "101"; contestantsListModel.append(c)
+js var c = createBlankUserObject(); c.name = "Local B"; c.crew_id = "102"; c.pilot_id = "102"; contestantsListModel.append(c)
+js reloadContestants('"Crew 1";"C-RAL1";"Crew 1_C-RAL1";"07:05:00";"crew-1.igc";"126";"EV-97";"OK AAA 01";"1";"1";"-1";"";""')
+expect unmodifiedContestants.count === 1
+expect addedContestants.count === 2
+# A downloaded row with an empty name is skipped; it must not hang the app.
+js reloadContestants('"";"C-RAL1";"_C-RAL1";"07:10:00";"";"126";"";"";"7";"7";"-1";"";""\n"Crew 1";"C-RAL1";"Crew 1_C-RAL1";"07:05:00";"crew-1.igc";"126";"EV-97";"OK AAA 01";"1";"1";"-1";"";""')
+expect unmodifiedContestants.count === 1
+expect addedContestants.count === 2
+expect removedContestants.count === 0
+js refreshContestantsDialog.ok()
+waitfor !evaluateTimer.running && !computingTimer.running && !resultsExporterTimer.running && !workingTimer.running && !genResultsDetailTimer.running 60000
+expect contestantsListModel.count === 3
