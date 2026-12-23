@@ -1,0 +1,8 @@
+# Known bug Q12 (Agents/analysis/viewer-qt-review.md): Cancel in the settings keeps a new results folder.
+# Enable this test (CMakeLists.txt) with the fix.
+js pathConfiguration.show()
+waitfor pathConfiguration.visible
+js var before = pathConfiguration.resultsFolder; var r = null; (function f(o) { if (r) return; if (typeof o.selectAll === "function" && String(o.text) === before && o.visible) { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); r.text = before + "/other"
+mouse click (function() { var r = null; (function f(o) { if (r) return; if (o.text === "Cancel" && typeof o.clicked === "function") { r = o; return; } var k = o.children || []; for (var j = 0; j < k.length; j++) f(k[j]); })(pathConfiguration.contentItem); var p = r.mapToItem(null, r.width / 2, r.height / 2); return [p.x, p.y, pathConfiguration]; })()
+waitfor !pathConfiguration.visible
+expect pathConfiguration.resultsFolder === "file://@DATA_DIR@" && pathConfiguration.igcDirectory === "file://@DATA_DIR@"
